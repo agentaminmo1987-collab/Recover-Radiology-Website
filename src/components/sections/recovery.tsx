@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RECOVERY, MSK, team } from "@/lib/clinic";
+import { clinic, RECOVERY, MSK, team } from "@/lib/clinic";
 import { Section, SectionLabel, ButtonLink } from "@/components/ui";
 
 /**
@@ -26,7 +26,7 @@ export function Recovery() {
         <div>
           <SectionLabel>Injury and pain</SectionLabel>
           <h2 className="mt-4 max-w-[16ch] text-balance text-[clamp(1.8rem,3.8vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
-            We are called Recover for a reason
+            {clinic.tagline}
           </h2>
           <p className="mt-6 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
             Most of what we do is finding out why something hurts, and then
@@ -73,7 +73,7 @@ export function Recovery() {
       </div>
 
       <p className="mt-10 text-[0.97rem] text-fg-subtle">
-        Hurt at work or in a car accident?{" "}
+        WorkCover or a car accident?{" "}
         <Link href="/injury-and-pain" className="text-accent hover:underline">
           We bill ReturnToWorkSA and motor vehicle claims directly
         </Link>

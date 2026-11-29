@@ -1,5 +1,6 @@
 import { clinic, REPORT_TURNAROUND } from "@/lib/clinic";
 import { ButtonLink , CallButton} from "@/components/ui";
+import { GoogleRatingBadge } from "@/components/sections/google-reviews";
 import { HeroLogo } from "@/components/hero-logo";
 import { HeroVideo } from "@/components/hero-video";
 
@@ -77,12 +78,8 @@ export function Hero() {
         <div className="max-w-[36rem]">
           <HeroLogo />
 
-          <p className="mt-6 text-[0.95rem] font-medium tracking-[0.01em] text-accent [@media(max-height:620px)]:mt-4 md:mt-9">
-            {clinic.address.suburb} {clinic.address.state} &middot; Bulk billed
-          </p>
-
-          <h1 className="mt-4 text-balance md:mt-5 text-[clamp(2rem,7.4vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-            {clinic.tagline}
+          <h1 className="mt-6 text-balance [@media(max-height:620px)]:mt-4 md:mt-9 text-[clamp(2rem,7.4vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
+            {clinic.heroTitle}
           </h1>
 
           <p className="mt-5 text-pretty text-[1.02rem] leading-[1.45] text-fg-muted sm:text-[1.08rem] sm:leading-[1.5] md:mt-7 md:text-[1.3rem]">
@@ -112,6 +109,8 @@ export function Hero() {
             </a>
             , {clinic.hours.display.toLowerCase()}
           </p>
+
+          <GoogleRatingBadge className="mt-5 md:mt-6" />
         </div>
       </div>
     </section>

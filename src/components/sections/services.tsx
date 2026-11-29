@@ -1,6 +1,37 @@
 import Link from "next/link";
-import { modalities } from "@/lib/clinic";
-import { Section, SectionLabel, H2, Lead } from "@/components/ui";
+import { modalities, type ModalitySlug } from "@/lib/clinic";
+import { Section, H2 } from "@/components/ui";
+
+/**
+ * Each card shows the practice's own photograph (owner's choices, 29 Nov 2026).
+ * `widths` lists the sizes that exist; the default is 640, 1024 and 1600.
+ */
+const ROOM_PHOTO: Record<
+  ModalitySlug,
+  { src: string; alt: string; widths?: number[]; ext?: string[] }
+> = {
+  ultrasound: {
+    src: "/img/clinic/ultrasound-room",
+    alt: "Ultrasound room at Recover Radiology, with the examination bed and machine",
+  },
+  ct: {
+    src: "/img/clinic/ct-room",
+    alt: "CT scanner room at Recover Radiology, with a skylight above the scanner",
+  },
+  "x-ray": {
+    // The shoot's X-ray room with the radiographer at the desk replaced by a
+    // current team member, seen from behind (Higgsfield edit, 18 Nov 2026).
+    src: "/img/clinic/xray-room-staffed",
+    alt: "Digital X-ray room at Recover Radiology, with a radiographer at the control desk",
+  },
+  interventional: {
+    // The second ultrasound room, from the current live site. Only 650px wide
+    // there, so it ships at 640 and is not upscaled.
+    src: "/img/clinic/ultrasound-room-2",
+    alt: "Second ultrasound room at Recover Radiology, where image guided procedures are performed",
+    widths: [640],
+  },
+};
 
 /**
  * The four modalities.
@@ -9,23 +40,22 @@ import { Section, SectionLabel, H2, Lead } from "@/components/ui";
  * `data-slice` hooks so a background canvas could sync a per-modality treatment
  * to them; that canvas is gone and the hooks went with it.
  */
+const DEFAULT_WIDTHS = [640, 1024, 1600];
+
+function srcSet(slug: ModalitySlug, format: "avif" | "webp") {
+  const p = ROOM_PHOTO[slug];
+  return (p.widths ?? DEFAULT_WIDTHS).map((w) => `${p.src}-${w}.${format} ${w}w`).join(", ");
+}
+
 export function Services() {
   return (
     <Section id="services">
-      <SectionLabel>What we do</SectionLabel>
-      <H2 className="mt-4">Four ways to see inside</H2>
-      <Lead>
-        <span className="mt-4 block">
-          Every scan here answers a specific clinical question your doctor has
-          asked. Choose a service to see what it covers, how to prepare, and how
-          long it takes.
-        </span>
-      </Lead>
+      <H2>Our Services</H2>
 
       {/* rr-clip-lg, not overflow-hidden. overflow-hidden here made this list a
           scroll container, which froze the cards' view() timelines. See the
           class in globals.css. */}
-      <ul className="rr-clip-lg mt-14 grid gap-px rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-[var(--card-border)] md:grid-cols-2">
+      <ul className="rr-clip-lg mt-10 grid gap-px rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-[var(--card-border)] md:grid-cols-2">
         {modalities.map((m, i) => (
           <li
             key={m.slug}
@@ -46,48 +76,41 @@ export function Services() {
                   they arrive needing one. Removing them also lets the heading
                   sit flush with the copy and the figures below it, so each card
                   reads down a single left edge. */}
-              <h3 className="rr-hl__title text-[1.5rem] font-semibold tracking-[-0.01em] md:text-[1.75rem]">
+              <h3 className="rr-hl__title inline-flex items-center gap-2 text-[1.5rem] font-semibold tracking-[-0.01em] md:text-[1.75rem]">
                 {m.name}
+                <span
+                  aria-hidden
+                  className="text-accent transition-transform duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] group-hover:translate-x-1"
+                >
+                  &rarr;
+                </span>
               </h3>
 
               {/* The highlight. Wipes in beneath the name as the card comes up
                   the screen, matching the trust band above it. */}
               <span aria-hidden className="rr-hl__rule mt-4 block h-px w-full" />
 
-              <p className="mt-4 max-w-[46ch] text-pretty leading-[1.55] text-fg-muted">
-                {m.summary}
-              </p>
-
-              <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-[var(--card-border)] pt-6">
-                <div>
-                  <dt className="text-[0.78rem] tracking-[0.01em] text-fg-subtle">
-                    Time
-                  </dt>
-                  <dd className="tabular mt-1 text-[0.95rem] text-fg">
-                    {m.duration}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[0.78rem] tracking-[0.01em] text-fg-subtle">
-                    Billing
-                  </dt>
-                  <dd className="mt-1 text-[0.95rem] text-fg">
-                    {m.bulkBilled === "yes" && "Bulk billed"}
-                    {m.bulkBilled === "mostly" && "Usually bulk billed"}
-                    {m.bulkBilled === "exceptions" && "Bulk billed, with exceptions"}
-                  </dd>
-                </div>
-              </dl>
-
-              <span className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-semibold text-accent">
-                {m.name} details
-                <span
-                  aria-hidden
-                  className="transition-transform duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] group-hover:translate-x-1"
-                >
-                  &rarr;
-                </span>
-              </span>
+              {/* The practice's own room photograph, from the 2026-08-12 shoot. */}
+              <div className="mt-6 aspect-[16/10] overflow-hidden rounded-[var(--radius-md)] bg-surface-sunken">
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet={srcSet(m.slug, "avif")}
+                    sizes="(min-width: 768px) 560px, 100vw"
+                  />
+                  <img
+                    src={`${ROOM_PHOTO[m.slug].src}-${(ROOM_PHOTO[m.slug].widths ?? DEFAULT_WIDTHS).at(-1)}.webp`}
+                    srcSet={srcSet(m.slug, "webp")}
+                    sizes="(min-width: 768px) 560px, 100vw"
+                    alt={ROOM_PHOTO[m.slug].alt}
+                    width={1024}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-[var(--rr-dur-enter)] ease-[var(--rr-ease)] group-hover:scale-[1.03]"
+                  />
+                </picture>
+              </div>
             </Link>
           </li>
         ))}

@@ -11,6 +11,8 @@
 export const clinic = {
   name: "Recover Radiology",
   tagline: "Forming your road to recovery",
+  /** Home page hero heading, set by the owner on 29 Nov 2026. The tagline stays in the footer and schema. */
+  heroTitle: "Medical Imaging in Morphett Vale",
 
   address: {
     line1: "Suite 1-3, 1-7 Doctors Road",
@@ -38,12 +40,23 @@ export const clinic = {
    * suite or Google adjusting the pin. Verified 2026-08-12 as resolving to
    * "Recover Radiology, Suite 1-3 1/7 Doctors Rd, Morphett Vale SA 5162".
    *
-   * NOTE: the listing carries a star rating. Nothing from it may be reproduced
-   * on this site. AHPRA section 133 prohibits using testimonials or ratings to
-   * advertise a regulated health service, and quoting your own Google score is
-   * exactly that.
+   * NOTE: the listing carries a star rating. This site originally reproduced
+   * nothing from it, on the reading that AHPRA section 133 treats quoting your
+   * own score as advertising with a testimonial. On 29 Nov 2026 the owner
+   * asked for the rating on the home page, after that concern was raised. See
+   * `googleRating` below.
    */
   mapsUrl: "https://maps.google.com/?cid=10215540237414592139",
+
+  /**
+   * The Google listing's score, shown on the home page at the owner's request
+   * (29 Nov 2026). Read off the listing that day: 4.9 from 162 reviews.
+   * `countLabel` is rounded down ("160+") so it stays true as reviews arrive.
+   * Re-check it against the listing before each release; if the score drops,
+   * change it here, the only place it lives. Never emitted as aggregateRating
+   * markup: Google's own policy bars self-served review markup for a business.
+   */
+  googleRating: { score: "4.9", countLabel: "160+", checked: "2026-11-29" },
 
   /**
    * Where we send people to leave a review. Same listing, different intent.
@@ -288,7 +301,7 @@ export const RECOVERY = {
   /** Plain-language problems, each answerable by something already offered. */
   reasons: [
     {
-      title: "Hurt at work",
+      title: "WorkCover",
       body: "Back, shoulder, knee or wrist injuries from lifting, repetition or a single bad day. We bill ReturnToWorkSA directly for accepted claims.",
     },
     {
@@ -555,9 +568,19 @@ export const billing = {
  * a name does not.
  */
 export const team = {
-  practiceManager: { name: "Emily", role: "Practice Manager" },
-  clericalLead: { name: "Ashleigh", role: "Clerical Lead" },
-  clerical: [{ name: "Chilali" }, { name: "Melanie" }],
+  /*
+   * PHOTOS, added 29 Nov 2026 at the owner's request: the staff portraits
+   * published on the current live site, matched by its own captions. A `photo`
+   * is a path stem under /img/team with a -400 AVIF and WebP beside it.
+   * Anyone without one shows initials. When someone leaves, remove their photo
+   * in the same change as their name.
+   */
+  practiceManager: { name: "Emily", role: "Practice Manager", photo: "/img/team/emily" },
+  clericalLead: { name: "Ashleigh", role: "Clerical Lead", photo: "/img/team/ashleigh" },
+  clerical: [
+    { name: "Chilali", photo: "/img/team/chilali" },
+    { name: "Melanie", photo: "/img/team/melanie" },
+  ],
   /**
    * All five named and titled, completed 2026-08-17.
    *
@@ -609,17 +632,24 @@ export const team = {
         "ASA Sonographer of the Year, 2025",
         "Head Sonographer, Royal Adelaide Hospital",
       ],
+      photo: "/img/team/matt",
     },
-    { name: "David", role: "Senior Sonographer" },
-    { name: "Laura", role: "Senior Sonographer" },
-    { name: "Danny", role: "Senior Sonographer" },
-    { name: "Marko", role: "Senior Sonographer" },
+    { name: "David", role: "Senior Sonographer", photo: "/img/team/david" },
+    { name: "Laura", role: "Senior Sonographer", photo: "/img/team/laura" },
+    // Danny, Binh, Marlon and Brandon: the retouched cut-outs from the
+    // practice's player-cards shoot, set on the studio grey of the others.
+    { name: "Danny", role: "Senior Sonographer", photo: "/img/team/danny" },
+    // Added 29 Nov 2026 in Marko's place (owner). Title not yet confirmed, so
+    // plain "Sonographer" rather than assuming Senior.
+    { name: "Binh", role: "Sonographer", photo: "/img/team/binh" },
   ],
   /** Confirmed by the practice, 2026-08-12. They run X-ray and CT. */
   radiographers: [
     // Chief Radiographer, confirmed 2026-08-17.
-    { name: "Marlon Ledesma", role: "Chief Radiographer" },
-    { name: "Yasna", role: "Senior Radiographer" },
+    { name: "Marlon Ledesma", role: "Chief Radiographer", photo: "/img/team/marlon" },
+    // Yasna removed and Brandon added, 29 Nov 2026 (owner). Brandon's title not
+    // yet confirmed, so plain "Radiographer".
+    { name: "Brandon", role: "Radiographer", photo: "/img/team/brandon" },
   ],
   /**
    * Re-confirmed by the practice 2026-08-17 as over 50 years across the five
@@ -638,6 +668,16 @@ export const team = {
   sonographerCount: 5,
   radiographerCount: 2,
 } as const;
+
+/** "1 radiographer", "2 radiographers": counts in prose follow the roster. */
+export function countOf(n: number, word: string) {
+  return `${n} ${pluralOf(n, word)}`;
+}
+
+/** "Radiographer" for 1, "Radiographers" otherwise. */
+export function pluralOf(n: number, word: string) {
+  return `${word}${n === 1 ? "" : "s"}`;
+}
 
 /** What a referrer should include. Improves protocol selection. */
 export const referrerGuidance = [

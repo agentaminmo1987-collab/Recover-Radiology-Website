@@ -103,7 +103,7 @@ export default function InjuryAndPainPage() {
             <div>
               <SectionLabel>Injury and pain</SectionLabel>
               <h1 className="mt-4 max-w-[17ch] text-balance text-[clamp(2.2rem,5.6vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-                We are called Recover for a reason
+                {clinic.tagline}
               </h1>
               <p className="mt-6 max-w-[52ch] text-pretty text-[1.12rem] leading-[1.5] text-fg-muted">
                 Most of what we do is finding out why something hurts, and then

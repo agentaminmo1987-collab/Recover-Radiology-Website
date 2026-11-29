@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   clinic, team, modalities, billing, referrerGuidance,
-  ORIGIN, MSK, SAME_DAY, CAPACITY, REFERRING, SCAN_CAPABILITY, REPORT_TURNAROUND,
+  ORIGIN, MSK, SAME_DAY, CAPACITY, REFERRING, SCAN_CAPABILITY, REPORT_TURNAROUND, countOf, pluralOf,
 } from "@/lib/clinic";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -138,7 +138,7 @@ export default function ReferrersPage() {
               {[
                 [String(team.sonographerCount), "Sonographers"],
                 [team.combinedExperienceDisplay, "Combined experience"],
-                [String(team.radiographerCount), "Radiographers"],
+                [String(team.radiographerCount), pluralOf(team.radiographerCount, "Radiographer")],
                 [REPORT_TURNAROUND, "Ultrasound reports"],
               ].map(([v, l], i) => (
                 <div key={l} style={{ "--i": i } as React.CSSProperties}>
@@ -158,7 +158,7 @@ export default function ReferrersPage() {
             </p>
             <p className="text-pretty leading-[1.7] text-fg-muted">
               Imaging is performed by {team.sonographerCount} sonographers and{" "}
-              {team.radiographerCount} radiographers, none of them junior, and
+              {countOf(team.radiographerCount, "radiographer")}, and
               reported by radiologists who also perform the image guided
               procedures on our dedicated procedure days.
             </p>

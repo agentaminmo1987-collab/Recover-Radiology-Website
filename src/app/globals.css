@@ -574,3 +574,32 @@ summary {
   white-space: nowrap;
   border: 0;
 }
+
+/* Google reviews row (home page). The list is printed twice and slides by half
+   its width, so the loop is seamless. Pauses on hover or keyboard focus. */
+.rr-reviews {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.rr-reviews__track {
+  animation: rr-reviews-drift 90s linear infinite;
+}
+.rr-reviews:hover .rr-reviews__track,
+.rr-reviews:focus-within .rr-reviews__track {
+  animation-play-state: paused;
+}
+@keyframes rr-reviews-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rr-reviews {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .rr-reviews__track { animation: none; }
+  .rr-reviews__track > li { scroll-snap-align: start; }
+  .rr-reviews__track > li[aria-hidden] { display: none; }
+}

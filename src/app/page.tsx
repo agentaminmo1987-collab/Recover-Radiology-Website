@@ -9,6 +9,7 @@ import { HowItWorks } from "@/components/sections/how-it-works";
 import { Billing } from "@/components/sections/billing";
 import { Credibility } from "@/components/sections/credibility";
 import { LocationBook } from "@/components/sections/location-book";
+import { GoogleReviews } from "@/components/sections/google-reviews";
 
 /**
  * The landing page, §6 items 1 to 9 in order.
@@ -33,6 +34,7 @@ export default function Home() {
         <HowItWorks />
         <Billing />
         <Credibility />
+        <GoogleReviews />
         <LocationBook />
       </main>
       <SiteFooter />

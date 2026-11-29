@@ -548,7 +548,7 @@ test("the team page names radiographers as well as sonographers", async ({
 }) => {
   await page.goto("/our-team");
   const body = await page.locator("main").innerText();
-  for (const name of ["Matt", "David", "Laura", "Marlon", "Yasna"]) {
+  for (const name of ["Matt", "David", "Laura", "Binh", "Marlon", "Brandon"]) {
     expect(body, `missing ${name}`).toContain(name);
   }
   expect(body).toContain("Radiography");
@@ -596,9 +596,10 @@ test("map links point at the practice's own listing, and no rating is quoted", a
     }
   }
 
-  // AHPRA s133 prohibits using ratings or testimonials to advertise a regulated
-  // health service. The Google listing has a score; it must never appear here.
-  for (const path of ["/", "/contact", "/about", "/our-team"]) {
+  // The Google score appears once, on the home page, at the owner's request
+  // (29 Nov 2026), and only from clinic.googleRating. Other pages must not
+  // quote it, and no page may emit it as review markup.
+  for (const path of ["/contact", "/about", "/our-team"]) {
     await page.goto(path);
     const body = await page.locator("body").innerText();
     expect(body, `${path} quotes a star rating`).not.toMatch(
@@ -1095,7 +1096,7 @@ test("the injury and pain positioning is on the site and reachable", async ({
 
   // Who it is for, in plain language rather than modality names.
   for (const reason of [
-    "Hurt at work",
+    "WorkCover",
     "Sporting and weekend injuries",
     "Pain that has not settled",
     "After a car accident",
@@ -1250,15 +1251,29 @@ test("My Health Record is explained before it can surprise anyone", async ({
   await expect(page.locator('main a[href="/legal/privacy"]').first()).toBeVisible();
 });
 
-test("we ask for reviews but never publish one", async ({ page }) => {
-  // Asking is permitted. Publishing is not, under AHPRA s133. The distinction
-  // is the entire reason there is no widget on this site.
+test("home page reviews are service reviews, never clinical claims", async ({ page }) => {
+  // AHPRA s133: a review about clinical outcomes is a testimonial; one about
+  // service, staff, booking or the premises is not. Checks the published copy.
+  const { googleReviews, CLINICAL_CLAIM } = await import("../src/lib/reviews");
+  for (const r of googleReviews) {
+    expect(r.text, `clinical claim in review ${r.id}`).not.toMatch(CLINICAL_CLAIM);
+  }
+  await page.goto("/");
+  const section = page.locator("section[aria-labelledby=reviews-heading]");
+  await expect(section).toContainText("Google reviews");
+  expect(await page.content()).not.toContain("aggregateRating");
+});
+
+test("we ask for reviews, and only the home page shows any", async ({ page }) => {
+  // Asking is always permitted. Since 29 Nov 2026 the home page also shows
+  // service-only Google reviews and the listing score (owner's request); the
+  // other pages still quote neither.
   await page.goto("/contact");
   const link = page.locator('main a[href*="cid="]', { hasText: /review/i });
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute("rel", /noopener/);
 
-  for (const path of ["/", "/contact", "/our-team", "/about", "/referrers"]) {
+  for (const path of ["/contact", "/our-team", "/about", "/referrers"]) {
     await page.goto(path);
     const body = await page.locator("body").innerText();
     expect(body, `${path} quotes a rating`).not.toMatch(
