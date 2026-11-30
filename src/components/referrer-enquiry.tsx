@@ -15,7 +15,7 @@ import { Choice, IconDot, ErrorText, ChatIcon, fieldBase, primaryBtn } from "@/c
  * every step renders at once, so the form still submits as a plain POST.
  */
 const TOPIC_LIST: { value: Topic; label: string; hint: string }[] = [
-  { value: "pads", label: "Request referral pads", hint: "Printed pads posted to your practice." },
+  { value: "pads", label: "Request referral pads", hint: "Printed referral pads for your clinic." },
   { value: "portal", label: "Request portal access", hint: "View your patients' images and reports." },
   { value: "visit", label: "Book a practice visit", hint: "We come to you, or you come and look around." },
   { value: "general", label: "General enquiry", hint: "Anything else." },
@@ -23,11 +23,6 @@ const TOPIC_LIST: { value: Topic; label: string; hint: string }[] = [
 
 const STEPS = ["topic", "details", "send"] as const;
 
-const PADS = [
-  { value: "1", label: "1 pad" },
-  { value: "2-5", label: "2 to 5" },
-  { value: "6+", label: "6 or more" },
-];
 const VISIT = [
   { value: "morning", label: "Morning" },
   { value: "lunch", label: "Lunchtime" },
@@ -76,8 +71,6 @@ export function ReferrerEnquiry() {
   const [practice, setPractice] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [padsCount, setPadsCount] = useState("");
-  const [address, setAddress] = useState("");
   const [users, setUsers] = useState("");
   const [visitTime, setVisitTime] = useState("");
   const [message, setMessage] = useState("");
@@ -116,9 +109,8 @@ export function ReferrerEnquiry() {
   function nextFromDetails() {
     const e: Record<string, string> = {};
     if (name.trim().length < 2) e.name = "Tell us your name.";
-    if (practice.trim().length < 2) e.practice = "Tell us the practice name.";
+    if (practice.trim().length < 2) e.practice = "Tell us the clinic name.";
     if (phone.trim().length < 6) e.phone = "A contact number lets us call you back.";
-    if (topic === "pads" && address.trim().length < 5) e.address = "Where should we send the pads?";
     if (topic === "portal" && !email.trim()) e.email = "Portal logins go to an email address.";
     if (topic === "general" && message.trim().length < 2) e.message = "Tell us what your enquiry is about.";
     if (Object.keys(e).length) return setLocalErr(e);
@@ -134,7 +126,7 @@ export function ReferrerEnquiry() {
 
   if (state.ok) {
     const done: Record<Topic, string> = {
-      pads: "We will post your referral pads to the practice. Our practice manager will call if anything needs checking.",
+      pads: "Our practice manager will be in touch to get your referral pads to you.",
       portal: "Our practice manager will set up your portal access and email the login details.",
       visit: "Our practice manager will call you to find a time that suits.",
       general: "Our practice manager will come back to you.",
@@ -251,7 +243,7 @@ export function ReferrerEnquiry() {
               <ErrorText id="r-name-error">{err.name}</ErrorText>
             </div>
             <div>
-              <label htmlFor="r-practice" className={label}>Practice</label>
+              <label htmlFor="r-practice" className={label}>Clinic</label>
               <input id="r-practice" name="practice" autoComplete="organization" value={practice} onChange={(e) => setPractice(e.target.value)} className={`mt-2 ${fieldBase} ${border("practice")}`} />
               <ErrorText id="r-practice-error">{err.practice}</ErrorText>
             </div>
@@ -268,26 +260,6 @@ export function ReferrerEnquiry() {
               <ErrorText id="r-email-error">{err.email}</ErrorText>
             </div>
           </div>
-
-          {showTopic("pads") ? (
-            <div className="mt-6 space-y-5">
-              <div>
-                <p className={label}>How many pads?</p>
-                <div className="mt-2 grid grid-cols-3 gap-3">
-                  {PADS.map((p) => (
-                    <Choice key={p.value} id={`pads-${p.value}`} name="padsCount" value={p.value} checked={padsCount === p.value} onChange={() => setPadsCount(p.value)}>
-                      {p.label}
-                    </Choice>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <label htmlFor="r-address" className={label}>Deliver to</label>
-                <textarea id="r-address" name="address" rows={2} autoComplete="street-address" value={address} onChange={(e) => setAddress(e.target.value)} className={`mt-2 ${fieldBase} ${border("address")} resize-y`} />
-                <ErrorText id="r-address-error">{err.address}</ErrorText>
-              </div>
-            </div>
-          ) : null}
 
           {showTopic("portal") ? (
             <div className="mt-6">
@@ -336,11 +308,9 @@ export function ReferrerEnquiry() {
                 [
                   ["Request", topicLabel, 0],
                   ["Name", name, 1],
-                  ["Practice", practice, 1],
+                  ["Clinic", practice, 1],
                   ["Phone", phone, 1],
                   ["Email", email, 1],
-                  ["Pads", topic === "pads" ? PADS.find((p) => p.value === padsCount)?.label ?? "" : "", 1],
-                  ["Deliver to", topic === "pads" ? address : "", 1],
                   ["Access for", topic === "portal" ? users : "", 1],
                   ["Best time", topic === "visit" ? VISIT.find((v) => v.value === visitTime)?.label ?? "" : "", 1],
                   ["Message", message, 1],

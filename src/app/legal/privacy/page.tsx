@@ -7,7 +7,7 @@ import { Section, SectionLabel } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: `How ${clinic.name} handles your information, including referrals you upload and how we use My Health Record.`,
+  description: `How ${clinic.name} handles your information, including referrals you upload, WhatsApp messages and how we use My Health Record.`,
   alternates: { canonical: "/legal/privacy" },
 };
 
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
   const sections = [
     {
       h: "What we collect here",
-      p: "If you send an enquiry through this website we collect your name and phone number, plus your email address, preferred appointment time and message if you provide them. If you attach a referral, we collect that too.",
+      p: "If you send an enquiry through this website we collect your name and phone number, plus your email address, preferred appointment time and message if you provide them. If you attach a referral, we collect that too. If you are a referring practitioner using the enquiry form on our referrers page, we collect your name, clinic, phone number, and your email address and message if you provide them, to respond to your request.",
     },
     {
       h: "What we do with it",
@@ -99,9 +99,9 @@ export default function PrivacyPage() {
                 What not to send
               </h2>
               <p className="mt-3 leading-[1.7] text-fg-muted">
-                The form is for booking. It is not monitored outside business
-                hours and it is not a way to discuss results or get clinical
-                advice. For anything urgent, or for anything about a result, call
+                The form and WhatsApp are for booking. They are not monitored
+                outside business hours and they are not a way to discuss results
+                or get clinical advice. For anything urgent, or for anything about a result, call
                 us on{" "}
                 <a
                   href={clinic.phone.href}
@@ -110,6 +110,33 @@ export default function PrivacyPage() {
                   {clinic.phone.display}
                 </a>{" "}
                 or speak to your referring doctor.
+              </p>
+            </div>
+
+            {/* WHATSAPP (owner, 1 Dec 2026), added when the WhatsApp chat button
+                went on the site for phone visitors. Scoped to what is known:
+                Meta runs the service and its own terms apply, and it may handle
+                information outside Australia (APP 8). No retention figure is
+                stated, for the same reason as above. */}
+            <div>
+              <h2 className="text-[1.2rem] font-semibold">WhatsApp</h2>
+              <p className="mt-3 leading-[1.7] text-fg-muted">
+                On a phone you can message us on WhatsApp. If you do, we receive
+                your WhatsApp name, your phone number and what you send us, and
+                we use them only to answer you and to book your scan. Practice
+                staff read these messages during business hours.
+              </p>
+              <p className="mt-3 leading-[1.7] text-fg-muted">
+                WhatsApp is a service run by Meta, not by us. When you use it,
+                WhatsApp&rsquo;s own terms and privacy policy apply to your
+                messages, and Meta may store and process information outside
+                Australia. Messaging us on WhatsApp is optional: you can always
+                call us or use the booking form instead.
+              </p>
+              <p className="mt-3 leading-[1.7] text-fg-muted">
+                Please do not send a referral, results or your medical history
+                over WhatsApp. Attach a referral through the booking form, where
+                it is stored privately, or bring it with you to your appointment.
               </p>
             </div>
 

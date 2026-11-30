@@ -23,11 +23,11 @@ export function BookingBar({ audience = "patient" }: { audience?: "patient" | "r
           {clinic.phone.display}
         </a>
         <Link
-          href="/contact"
+          href={audience === "referrer" ? "/referrers#enquire" : "/contact"}
           className="flex min-h-[48px] flex-1 items-center justify-center rounded-[var(--radius-md)] bg-[var(--btn-primary-bg)] font-semibold text-[var(--btn-primary-text)]"
         >
           {/* Referrers get "Send an enquiry", never "Book a scan" (owner,
-              30 Nov 2026). Same /contact page. */}
+              30 Nov 2026), and it opens their own form on Referrers (1 Dec 2026). */}
           {audience === "referrer" ? "Send an enquiry" : "Book a scan"}
         </Link>
       </div>

@@ -1,3 +1,4 @@
+import { WhatsAppChat } from "@/components/whatsapp-chat";
 import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
 import { clinic, REPORT_TURNAROUND } from "@/lib/clinic";
@@ -142,6 +143,8 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        {/* Renders only once clinic.whatsapp.number is set. */}
+        <WhatsAppChat />
         <SmoothScroll />
         <StructuredData />
       </body>

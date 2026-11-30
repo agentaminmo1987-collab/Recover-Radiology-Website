@@ -24,9 +24,8 @@ const services = [
   { value: "ct", label: "CT" },
   { value: "x-ray", label: "X-ray" },
   { value: "interventional", label: "Interventional procedure" },
-  { value: "not-sure", label: "Not sure yet" },
-  // Not a scan: skips straight to a short enquiry form (owner, 30 Nov 2026).
-  { value: "general", label: "General enquiry" },
+  // Just the four scans (owner, 1 Dec 2026): "Not sure yet" and "General
+  // enquiry" removed. General questions go by email or phone.
 ] as const;
 
 /**
@@ -101,7 +100,8 @@ function nextReads(service: string): NextRead[] {
     COST,
     { href: "/our-clinic", label: "See the clinic", hint: "The rooms, the parking, and where to find the door." },
   ];
-  return reads.slice(0, 2);
+  // One article only (owner, 1 Dec 2026): how to prepare for the scan booked.
+  return reads.slice(0, 1);
 }
 
 /**
@@ -218,16 +218,6 @@ export function ChatIcon({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-function NotSureIcon({ className = "h-5 w-5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7" />
-      <path d="M12 17.2v.01" strokeWidth={2.2} />
-    </svg>
-  );
-}
-
 export function ErrorText({ id, children }: { id: string; children?: string }) {
   if (!children) return null;
   return (
@@ -237,7 +227,12 @@ export function ErrorText({ id, children }: { id: string; children?: string }) {
   );
 }
 
-export function EnquiryForm() {
+export function EnquiryForm({
+  initialService = "",
+}: {
+  /** Preselect the scan (service pages, owner 1 Dec 2026): starts at "when". */
+  initialService?: string;
+} = {}) {
   const [state, formAction, pending] = useActionState<EnquiryState, FormData>(
     submitEnquiry,
     {},
@@ -245,7 +240,7 @@ export function EnquiryForm() {
   const [startedAt, setStartedAt] = useState(0);
   /** null until mounted: render every step, so the form works without JS. */
   const [step, setStep] = useState<number | null>(null);
-  const [service, setService] = useState<string>("");
+  const [service, setService] = useState<string>(initialService);
   const [when, setWhen] = useState<"" | "asap" | "date">("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
@@ -276,7 +271,9 @@ export function EnquiryForm() {
     const limit = new Date(now);
     limit.setMonth(limit.getMonth() + 6);
     setBounds({ min: isoDay(now), max: isoDay(limit) });
-    setStep(0);
+    setStep(initialService ? 1 : 0);
+    // Mount-only: the preselected scan never changes after load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -442,7 +439,7 @@ export function EnquiryForm() {
     );
   }
 
-  const serviceLabel = services.find((s) => s.value === service)?.label ?? "Not sure yet";
+  const serviceLabel = services.find((s) => s.value === service)?.label ?? "";
   const whenLabel =
     when === "date" && date
       ? `${prettyDay(date)}${time ? `, ${times.find((t) => t.value === time)?.label.toLowerCase()}` : ""}`
@@ -532,8 +529,7 @@ export function EnquiryForm() {
           {heading(0, "What scan are you looking to book?")}
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {services.map((s) => {
-              const Icon =
-                s.value === "not-sure" ? NotSureIcon : s.value === "general" ? ChatIcon : serviceIcons[s.value];
+              const Icon = serviceIcons[s.value];
               return (
                 <Choice
                   key={s.value}
@@ -545,10 +541,7 @@ export function EnquiryForm() {
                     setService(s.value);
                     // Picking is the answer, so carry straight on.
                     if (!journey) return;
-                    if (s.value === "general") {
-                      returnTo.current = null;
-                      window.setTimeout(() => go(2), 220);
-                    } else window.setTimeout(() => next(1), 220);
+                    window.setTimeout(() => next(1), 220);
                   }}
                 >
                   <IconDot>

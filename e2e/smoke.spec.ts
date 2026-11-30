@@ -412,25 +412,13 @@ test("the hero service line fades to bulk billing, then same day, then back", as
   await expect(board.locator(".sr-only")).toContainText("Bulk billing and same day");
 });
 
-test("a general enquiry skips the scan questions and needs a message", async ({
-  page,
-}) => {
-  // Owner, 30 Nov 2026: an option on the first step for a plain enquiry.
+test("booking offers just the four scans", async ({ page }) => {
+  // Owner, 1 Dec 2026: "Not sure yet" and "General enquiry" removed.
   await page.goto("/contact");
-  await page.locator('label[for="service-general"]').click();
-  await expect(page.getByText("General enquiry", { exact: true }).first()).toBeVisible();
-  await expect(page.locator('input[name="name"]')).toBeVisible();
-  await expect(page.locator('input[name="phone"]')).toBeVisible();
-  await expect(page.locator('input[name="email"]')).toBeVisible();
-  await expect(page.locator('textarea[name="message"]')).toBeVisible();
-  // No date or referral questions on this path.
-  await expect(page.locator('input[name="preferredDate"]')).toBeHidden();
-  await expect(page.locator('input[name="referral"]')).toBeHidden();
-
-  await page.fill('input[name="name"]', "Test Person");
-  await page.fill('input[name="phone"]', "0400000000");
-  await page.getByRole("button", { name: "Send enquiry" }).click();
-  await expect(page.locator("#message-error")).toBeVisible();
+  const options = page.locator('input[name="service"]');
+  await expect(options).toHaveCount(4);
+  await expect(page.locator('label[for="service-general"]')).toHaveCount(0);
+  await expect(page.locator('label[for="service-not-sure"]')).toHaveCount(0);
 });
 
 test("the referral upload accepts documents and photos, not scripts", async ({
@@ -1109,16 +1097,15 @@ test("the enquiry confirmation sends people somewhere useful", async ({ page }) 
   const panel = page.locator("[data-confirm-lede]");
   await expect(panel).toBeVisible({ timeout: 15_000 });
 
-  // Matched to the scan booked (X-ray here). Two links only (owner, 30 Nov
-  // 2026), plus the radiography lead and "expect a call from Emily's team".
+  // Matched to the scan booked (X-ray here). One article only, how to
+  // prepare (owner, 1 Dec 2026), plus the radiography lead and "expect a call
+  // from Emily's team".
   await expect(panel).toContainText("Expect a call from Emily's team");
   await expect(page.getByText("look forward to meeting you")).toBeVisible();
   // The lead's card opens that team on the Our team page.
   await expect(page.locator('a[href="/our-team#radiography"]')).toBeVisible();
-  for (const href of [
-    "/x-ray#preparation",
-    "/insights/what-does-a-radiographer-do",
-  ]) {
+  await expect(page.locator('a[href="/insights/what-does-a-radiographer-do"]')).toHaveCount(0);
+  for (const href of ["/x-ray#preparation"]) {
     await expect(
       page.locator(`a[href="${href}"]`).last(),
       `confirmation should link to ${href}`,

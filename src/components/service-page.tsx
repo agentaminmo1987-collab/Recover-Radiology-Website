@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { EnquiryForm } from "@/components/enquiry-form";
 import { clinic, modalities, REPORT_TURNAROUND, SAME_DAY, type ModalitySlug } from "@/lib/clinic";
 import { procedures } from "@/lib/procedures";
 import { ultrasoundTypes } from "@/lib/ultrasound-types";
@@ -477,6 +478,25 @@ export function ServicePage({ slug }: { slug: ModalitySlug }) {
 
         {/* The people who perform this modality (owner, 30 Nov 2026). */}
         <ServiceTeam slug={slug} />
+
+        {/* Book straight from the page (owner, 1 Dec 2026): the booking
+            journey, open, with this scan already chosen. */}
+        <Section id="book-now">
+          <SectionLabel>Book</SectionLabel>
+          <h2 className="mt-4 max-w-[22ch] text-balance text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">
+            {m.bookLabel}
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-pretty leading-[1.6] text-fg-muted">
+            A few quick steps, or call{" "}
+            <a href={clinic.phone.href} className="tabular font-medium text-accent hover:underline">
+              {clinic.phone.display}
+            </a>
+            .
+          </p>
+          <div className="mt-10 max-w-[44rem]">
+            <EnquiryForm initialService={slug} />
+          </div>
+        </Section>
 
         {/* Common questions. Native <details>, so it works with no JavaScript,
             is keyboard accessible and screen-reader announced for free, and the

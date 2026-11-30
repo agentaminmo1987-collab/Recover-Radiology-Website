@@ -32,11 +32,9 @@ const schema = z
   .object({
     topic: z.enum(["pads", "portal", "visit", "general"]),
     name: z.string().trim().min(2, "Tell us your name.").max(120),
-    practice: z.string().trim().min(2, "Tell us the practice name.").max(160),
+    practice: z.string().trim().min(2, "Tell us the clinic name.").max(160),
     phone: z.string().trim().min(6, "A contact number lets us call you back.").max(40),
     email: z.email("Check the email address.").max(200).or(z.literal("")),
-    padsCount: z.enum(["", "1", "2-5", "6+"]).default(""),
-    address: z.string().trim().max(300).default(""),
     users: z.string().trim().max(200).default(""),
     visitTime: z.enum(["", "morning", "lunch", "afternoon", "any"]).default(""),
     message: z.string().trim().max(2000).default(""),
@@ -44,8 +42,6 @@ const schema = z
     startedAt: z.coerce.number().int().nonnegative().default(0),
   })
   .superRefine((v, ctx) => {
-    if (v.topic === "pads" && v.address.length < 5)
-      ctx.addIssue({ code: "custom", path: ["address"], message: "Where should we send the pads?" });
     if (v.topic === "portal" && !v.email)
       ctx.addIssue({ code: "custom", path: ["email"], message: "Portal logins go to an email address." });
     if (v.topic === "general" && v.message.length < 2)
@@ -76,8 +72,6 @@ export async function submitReferrerEnquiry(
     practice: get("practice"),
     phone: get("phone"),
     email: get("email"),
-    padsCount: get("padsCount"),
-    address: get("address"),
     users: get("users"),
     visitTime: get("visitTime"),
     message: get("message"),
@@ -94,11 +88,7 @@ export async function submitReferrerEnquiry(
   const elapsed = Date.now() - Number(d.startedAt || 0);
   if (d.website || (d.startedAt > 0 && elapsed < MIN_SUBMIT_MS)) return { ok: true };
 
-  const lines = [`[Referrer] ${TOPICS[d.topic]}`, `Practice: ${d.practice}`];
-  if (d.topic === "pads") {
-    if (d.padsCount) lines.push(`Pads: ${d.padsCount}`);
-    lines.push(`Deliver to: ${d.address}`);
-  }
+  const lines = [`[Referrer] ${TOPICS[d.topic]}`, `Clinic: ${d.practice}`];
   if (d.topic === "portal" && d.users) lines.push(`Who needs access: ${d.users}`);
   if (d.topic === "visit" && d.visitTime) lines.push(`Best time: ${VISIT_LABEL[d.visitTime]}`);
   if (d.message) lines.push(d.message);

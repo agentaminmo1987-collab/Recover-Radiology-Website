@@ -169,7 +169,12 @@ export function SiteHeader({ audience = "patient" }: { audience?: "patient" | "r
           >
             {clinic.phone.display}
           </a>
-          <ButtonLink href="/contact" echo className="hidden sm:inline-flex">
+          {/* Referrers go to their own enquiry form (owner, 1 Dec 2026). */}
+          <ButtonLink
+            href={audience === "referrer" ? "/referrers#enquire" : "/contact"}
+            echo
+            className="hidden sm:inline-flex"
+          >
             {audience === "referrer" ? "Enquire" : "Book"}
           </ButtonLink>
 

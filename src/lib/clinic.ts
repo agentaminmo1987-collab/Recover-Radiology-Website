@@ -93,6 +93,12 @@ export const clinic = {
 
   phone: { display: "08 7081 3078", href: "tel:+61870813078" },
   fax: { display: "08 7093 7169" },
+  /**
+   * WhatsApp Business (owner, 1 Dec 2026). International format, digits only,
+   * no plus or spaces (for example 61412345678). EMPTY UNTIL THE OWNER SUPPLIES
+   * THE NUMBER: while it is empty the WhatsApp button does not render at all.
+   */
+  whatsapp: { number: "61451435165" as string }, // owner, 1 Dec 2026 (WhatsApp Business profile)
   // Added by the owner, 30 Nov 2026.
   email: {
     display: "admin@recoverradiology.com.au",
