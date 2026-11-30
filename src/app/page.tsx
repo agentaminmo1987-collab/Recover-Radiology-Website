@@ -9,7 +9,8 @@ import { HowItWorks } from "@/components/sections/how-it-works";
 import { Billing } from "@/components/sections/billing";
 import { LocationBook } from "@/components/sections/location-book";
 import { GoogleReviews } from "@/components/sections/google-reviews";
-import { ReceptionPhoto } from "@/components/sections/reception-photo";
+import { ReceptionPhoto, ClinicPhoto } from "@/components/sections/reception-photo";
+import { PartnersStrip } from "@/components/sections/partners-strip";
 
 /**
  * The landing page, §6 items 1 to 9 in order.
@@ -28,13 +29,17 @@ export default function Home() {
         <TrustBand />
         <ReceptionPhoto />
         <Services />
-        {/* Owner's order, 30 Nov 2026 (latest): injury, cost, how it works,
+        {/* Owner's order, 30 Nov 2026 (latest): about us, how it works, cost,
             then the Google reviews just before booking. */}
         <Recovery />
-        <Billing />
         <HowItWorks />
+        <Billing />
         <GoogleReviews />
+        {/* The clinic frontage, full width, before the contact card (owner, 30 Nov 2026). */}
+        <ClinicPhoto />
         <LocationBook />
+        {/* Partners under the contact card too (owner, 30 Nov 2026). */}
+        <PartnersStrip />
       </main>
       <SiteFooter />
       <BookingBar />

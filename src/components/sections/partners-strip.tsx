@@ -1,6 +1,6 @@
 /**
  * Our partners, as a slow drifting row of logos at the foot of the Referrers
- * page (owner, 30 Nov 2026). The practice's major vendors.
+ * page and the home page, under the contact card (owner, 30 Nov 2026). The practice's major vendors.
  *
  * LOGOS. Official files, not redrawn: Philips, Canon and Bayer from Wikimedia
  * Commons (the companies' published marks), Intelerad and Kestral from the

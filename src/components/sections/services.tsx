@@ -51,7 +51,7 @@ function srcSet(slug: ModalitySlug, format: "avif" | "webp") {
 export function Services() {
   return (
     <Section id="services">
-      <H2>Our Services</H2>
+      <H2>Our Radiology Services</H2>
 
       {/* rr-clip-lg, not overflow-hidden. overflow-hidden here made this list a
           scroll container, which froze the cards' view() timelines. See the
