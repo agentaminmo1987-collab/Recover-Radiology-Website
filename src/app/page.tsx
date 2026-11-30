@@ -29,14 +29,12 @@ export default function Home() {
         <TrustBand />
         <ReceptionPhoto />
         <Services />
-        {/* Directly after the services grid, which is the right moment: the
-            reader has just seen what equipment exists, and this answers "so
-            which of those is for me". */}
+        {/* Reviews straight after the services (owner, 30 Nov 2026). */}
+        <GoogleReviews />
         <Recovery />
         <HowItWorks />
         <Billing />
         <Credibility />
-        <GoogleReviews />
         <LocationBook />
       </main>
       <SiteFooter />
