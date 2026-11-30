@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
 import { Section, SectionLabel, Card, ButtonLink , CallButton} from "@/components/ui";
+import { PhotoBand } from "@/components/sections/reception-photo";
 
 export const metadata: Metadata = {
   title: "Billing and bulk billing",
@@ -84,6 +85,8 @@ export default function BillingPage() {
             </p>
           </div>
         </Section>
+
+        <PhotoBand name="reception" alt="Reception desk at Recover Radiology, with the waiting area beyond" height={1067} />
 
         <Section tone="raised" className="border-y border-[var(--card-border)]">
           <h2 className="text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">

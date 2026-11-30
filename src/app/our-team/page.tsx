@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { clinic, team, REPORT_TURNAROUND } from "@/lib/clinic";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
 import { Section, SectionLabel, ButtonLink, CallButton } from "@/components/ui";
+import { PhotoBand } from "@/components/sections/reception-photo";
 
 export const metadata: Metadata = {
   title: "Our team",
@@ -211,21 +211,6 @@ export default function OurTeamPage() {
               </div>
             </div>
 
-            <figure className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)]">
-                <Image
-                  src="/img/clinic/reception-team-1600.avif"
-                  alt="Reception staff at Recover Radiology taking a booking at the front desk"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 52vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-3 text-[0.85rem] text-fg-subtle">
-                Reception, {clinic.address.suburb}.
-              </figcaption>
-            </figure>
           </div>
 
           <dl className="mt-16 grid gap-8 border-t border-[var(--card-border)] pt-10 sm:grid-cols-3">
@@ -245,6 +230,8 @@ export default function OurTeamPage() {
             ))}
           </dl>
         </Section>
+
+        <PhotoBand name="reception-team" alt="Reception staff at Recover Radiology taking a booking at the front desk" height={1067} />
 
         {/* Order (owner, 1 Dec 2026): reception and booking first, then
             sonography, then radiography. */}
@@ -419,22 +406,10 @@ export default function OurTeamPage() {
               </p>
             </div>
 
-            <figure>
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)]">
-                <Image
-                  src="/img/clinic/ct-operator-1600.avif"
-                  alt="Reading CT images on the diagnostic workstation at Recover Radiology"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-3 text-[0.85rem] text-fg-subtle">
-                Reporting, on the diagnostic workstation.
-              </figcaption>
-            </figure>
           </div>
         </Section>
+
+        <PhotoBand name="ct-operator" alt="Reading CT images on the diagnostic workstation at Recover Radiology" height={1067} />
 
         <Section>
           <h2 className="text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">

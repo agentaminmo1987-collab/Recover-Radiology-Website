@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   clinic, team, modalities, referrerGuidance,
@@ -19,6 +18,7 @@ import { procedures } from "@/lib/procedures";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { StickySection } from "@/components/sticky-section";
 import { Section, SectionLabel, Card, ButtonLink, CallButton } from "@/components/ui";
+import { PhotoBand } from "@/components/sections/reception-photo";
 
 export const metadata: Metadata = {
   title: "For referring doctors",
@@ -131,20 +131,10 @@ export default function ReferrersPage() {
               </div>
             </div>
 
-            <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)]">
-                <Image
-                  src="/img/clinic/exterior-1600.avif"
-                  alt="Recover Radiology on Doctors Road, Morphett Vale, with X-ray, CT, ultrasound and interventional signage"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 46vw"
-                  className="object-cover"
-                />
-              </div>
-            </figure>
           </div>
         </Section>
+
+        <PhotoBand name="ct-operator" alt="Reading CT images on the diagnostic workstation at Recover Radiology" height={1067} />
 
         {/* Section order (owner, 1 Dec 2026): who we are, what we can do,
             availability, why refer, how referring works, where, then hours. */}
@@ -492,32 +482,7 @@ export default function ReferrersPage() {
             </a>
           }
         >
-          <div className="grid gap-6 sm:grid-cols-2">
-            <figure>
-              <div className="relative aspect-[3/2] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)]">
-                <Image
-                  src="/img/clinic/signage-1600.avif"
-                  alt="Recover Radiology signage on frosted glass at the clinic entrance"
-                  fill
-                  sizes="(max-width: 640px) 100vw, 40vw"
-                  className="object-cover"
-                />
-              </div>
-            </figure>
-            <figure>
-              <div className="relative aspect-[3/2] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)]">
-                <Image
-                  src="/img/clinic/exterior-1600.avif"
-                  alt="Recover Radiology street frontage, with X-ray, CT scan, ultrasound and interventional signage above the entrance"
-                  fill
-                  sizes="(max-width: 640px) 100vw, 40vw"
-                  className="object-cover"
-                />
-              </div>
-            </figure>
-          </div>
-
-          <Card className="mt-6">
+          <Card>
             <dl className="space-y-4">
               {(
                 [
@@ -551,6 +516,8 @@ export default function ReferrersPage() {
             </p>
           </Card>
         </StickySection>
+
+        <PhotoBand name="exterior" alt="Recover Radiology street frontage, with X-ray, CT scan, ultrasound and interventional signage above the entrance" height={1073} />
         {/* 4. Hours and access */}
         <StickySection
           label="07"
@@ -585,6 +552,8 @@ export default function ReferrersPage() {
             ))}
           </div>
         </StickySection>
+
+        <PhotoBand name="signage" alt="The Recover Radiology logo on the clinic's glass door" height={1067} />
 
 
         <Section tone="sunken" className="border-t border-[var(--card-border)]">

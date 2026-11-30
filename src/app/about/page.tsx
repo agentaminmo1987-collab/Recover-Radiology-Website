@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { clinic, team, modalities, REPORT_TURNAROUND, countOf, CAPACITY, VALUES } from "@/lib/clinic";
 import { SiteHeader } from "@/components/site-header";
@@ -7,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Section, SectionLabel, Card, ButtonLink, CallButton } from "@/components/ui";
+import { PhotoBand } from "@/components/sections/reception-photo";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -68,18 +68,6 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)]">
-                <Image
-                  src="/img/clinic/exterior-1600.avif"
-                  alt="The Recover Radiology entrance on Doctors Road, Morphett Vale, with X-ray, CT, ultrasound and interventional signage above the door"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 46vw"
-                  className="object-cover"
-                />
-              </div>
-            </figure>
           </div>
 
           <dl className="mt-16 grid gap-8 border-t border-[var(--card-border)] pt-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -101,6 +89,8 @@ export default function AboutPage() {
             ))}
           </dl>
         </Section>
+
+        <PhotoBand name="exterior" alt="The Recover Radiology entrance on Doctors Road, Morphett Vale, with X-ray, CT, ultrasound and interventional signage above the door" height={1073} />
 
         {/* What is actually in the building. The most concrete credibility a
             practice has, and the thing a referring GP most wants to know. */}
@@ -194,19 +184,10 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <figure>
-              <div className="relative aspect-[3/2] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)]">
-                <Image
-                  src="/img/clinic/reception-team-1600.avif"
-                  alt="Reception staff at Recover Radiology taking a booking at the front desk"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                  className="object-cover"
-                />
-              </div>
-            </figure>
           </div>
         </Section>
+
+        <PhotoBand name="reception-team" alt="Reception staff at Recover Radiology taking a booking at the front desk" height={1067} />
 
         {/* Referrers. A GP checking a new practice is a real audience for this
             page, and they want different things from a patient. */}

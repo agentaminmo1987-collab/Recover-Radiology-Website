@@ -99,7 +99,9 @@ export default function OurClinicPage() {
                 className={r.wide ? "md:col-span-2" : undefined}
               >
                 <div
-                  className={`relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)] ${
+                  // Edge to edge on phones, framed in the grid from tablet up
+                  // (owner, 1 Dec 2026).
+                  className={`relative -mx-6 overflow-hidden md:mx-0 md:rounded-[var(--radius-lg)] md:border md:border-[var(--card-border)] ${
                     r.wide ? "aspect-[21/9]" : "aspect-[3/2]"
                   }`}
                 >

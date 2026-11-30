@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   clinic, team, modalities, MSK, RECOVERY, SAME_DAY, REPORT_TURNAROUND,
@@ -10,6 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Section, SectionLabel, Card, ButtonLink, CallButton } from "@/components/ui";
+import { PhotoBand } from "@/components/sections/reception-photo";
 
 export const metadata: Metadata = {
   title: "Injury and pain imaging",
@@ -126,20 +126,10 @@ export default function InjuryAndPainPage() {
               </p>
             </div>
 
-            <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)]">
-                <Image
-                  src="/img/clinic/ultrasound-room-1600.avif"
-                  alt="The ultrasound room at Recover Radiology, with the examination bed and machine"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 46vw"
-                  className="object-cover"
-                />
-              </div>
-            </figure>
           </div>
         </Section>
+
+        <PhotoBand name="ultrasound-room" alt="The ultrasound room at Recover Radiology, with the examination bed and machine" height={912} />
 
         {/* Who it is for, in their words rather than ours. */}
         <Section tone="raised" className="border-y border-[var(--card-border)]">

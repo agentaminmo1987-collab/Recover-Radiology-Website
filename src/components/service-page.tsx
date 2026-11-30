@@ -12,6 +12,7 @@ import { BookingBar } from "@/components/booking-bar";
 import { Section, SectionLabel, ButtonLink, Card, CallButton } from "@/components/ui";
 import { HeroVideo } from "@/components/hero-video";
 import { ServiceTeam } from "@/components/sections/service-team";
+import { PhotoBand } from "@/components/sections/reception-photo";
 
 /**
  * One template for all four modalities (§6: consistent structure, consistent
@@ -22,6 +23,14 @@ import { ServiceTeam } from "@/components/sections/service-team";
  * Everything rendered here comes from lib/clinic.ts. There is no prose in this
  * file that makes a clinical claim.
  */
+
+/** The room itself, full width after "What we scan" (owner, 1 Dec 2026).
+ *  Interventional has no room photo of its own, so it shows none. */
+const ROOM: Partial<Record<ModalitySlug, { name: string; alt: string; height: number; widths?: number[] }>> = {
+  ultrasound: { name: "ultrasound-room", alt: "The ultrasound room at Recover Radiology, with the examination bed and machine", height: 912 },
+  ct: { name: "ct-room", alt: "The CT scanner room at Recover Radiology, with a skylight above the scanner", height: 970 },
+  "x-ray": { name: "xray-room-staffed", alt: "Digital X-ray room at Recover Radiology, with a radiographer at the control desk", height: 953, widths: [640, 1024, 1600] },
+};
 
 const PLATE: Record<ModalitySlug, string> = {
   ultrasound: "/img/sections/ultrasound-waves-16x9",
@@ -438,6 +447,8 @@ export function ServicePage({ slug }: { slug: ModalitySlug }) {
             })}
           </ul>
         </Section>
+
+        {ROOM[slug] ? <PhotoBand {...ROOM[slug]!} /> : null}
 
         {/* Preparation. The most used content on any radiology site. */}
         <Section id="preparation">

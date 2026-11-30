@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
 import { Section, SectionLabel } from "@/components/ui";
+import { PhotoBand } from "@/components/sections/reception-photo";
 
 export const metadata: Metadata = {
   title: "Preparing for your scan",
@@ -83,6 +84,8 @@ export default function PatientInformationPage() {
             </ul>
           </nav>
         </Section>
+
+        <PhotoBand name="waiting-room" alt="Waiting area at Recover Radiology, with seating, natural timber flooring and plants" height={1067} />
 
         {modalities.map((m, i) => (
           <Section

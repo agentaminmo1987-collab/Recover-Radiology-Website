@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
 import { Section, SectionLabel, Card, ButtonLink, CallButton } from "@/components/ui";
+import { PhotoBand } from "@/components/sections/reception-photo";
 
 /**
  * One page per kind of ultrasound.
@@ -279,6 +280,8 @@ export default async function UltrasoundTypePage({
 
         {/* Book straight from the page (owner, 1 Dec 2026): the booking
             journey, open, with ultrasound already chosen. */}
+        <PhotoBand name="ultrasound-room" alt="The ultrasound room at Recover Radiology, with the examination bed and machine" height={912} />
+
         <Section id="book-now">
           <SectionLabel>Book</SectionLabel>
           <h2 className="mt-4 max-w-[22ch] text-balance text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">

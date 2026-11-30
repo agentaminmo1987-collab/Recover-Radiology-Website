@@ -55,105 +55,83 @@ export function Services() {
       <SectionLabel>Our services</SectionLabel>
       <H2 className="mt-4">Our Radiology Services</H2>
 
-      {/* rr-clip-lg, not overflow-hidden. overflow-hidden here made this list a
-          scroll container, which froze the cards' view() timelines. See the
-          class in globals.css. */}
-      <ul className="rr-clip-lg mt-10 grid gap-px rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-[var(--card-border)] md:grid-cols-2">
-        {modalities.map((m, i) => (
-          <li
-            key={m.slug}
-            // --i staggers the highlight across the four cards; --hl-to keeps
-            // the heading's resting colour as ink, so what travels is the
-            // sharpening from muted to full, not a recolour to green.
-            style={
-              { "--i": i, "--hl-to": "var(--fg)" } as React.CSSProperties
-            }
-            className="bg-[var(--card-bg)]"
-          >
-            <Link
-              href={`/${m.slug}`}
-              className="rr-svc-card group flex h-full flex-col p-6 transition-colors duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:bg-surface-sunken active:bg-surface-sunken sm:p-8 lg:p-10"
-            >
-              {/* No index numbers. They implied an order these four do not
-                  have: nobody works through ultrasound to X-ray in sequence,
-                  they arrive needing one. Removing them also lets the heading
-                  sit flush with the copy and the figures below it, so each card
-                  reads down a single left edge. */}
-              {/* Name on the left, billing tag on the right at every width, as
-                  on the Referrers page (owner, 30 Nov 2026). On phones the
-                  card padding, icon and name step down a size to make room,
-                  and a long name wraps rather than pushing the tag down. */}
-              {/* Two-column widths: the row is always as tall as a two-line
-                  name, so a long name (Interventional procedures) no longer
-                  pushes its photo below its neighbour's (owner, 30 Nov 2026). */}
-              <div className="flex items-center justify-between gap-3 md:min-h-[3.3rem] lg:min-h-[4.1rem] lg:gap-4">
-              <h3 className="flex min-w-0 items-center gap-2 text-[1.1rem] font-semibold leading-[1.15] tracking-[-0.01em] sm:gap-3 sm:text-[1.35rem] lg:text-[1.75rem]">
-                {/* Custom icon per service (owner, 30 Nov 2026). Its own
-                    accent colour, so the scroll highlight on the name does not
-                    recolour it. */}
-                <span
-                  aria-hidden
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-accent sm:h-11 sm:w-11 lg:h-12 lg:w-12"
-                >
-                  {(() => {
-                    const Icon = serviceIcons[m.slug];
-                    return <Icon className="h-5 w-5 sm:h-6 sm:w-6 lg:h-[26px] lg:w-[26px]" />;
-                  })()}
-                </span>
-                {/* Name and arrow wrap together, so the arrow always follows
-                    the last word. */}
-                <span className="min-w-0 [overflow-wrap:anywhere]">
-                  {m.name}
-                  <span
-                    aria-hidden
-                    className="ml-2 hidden text-accent transition-transform duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] group-hover:translate-x-1 lg:inline-block"
-                  >
-                    &rarr;
-                  </span>
-                </span>
-              </h3>
-
-              {/* Billing tag, the same one the Referrers page shows. Green
-                  outline when fully bulk billed. */}
-              <span
-                className={
-                  "inline-flex w-fit max-w-[5.5rem] shrink-0 rounded-[0.9rem] border px-2.5 py-1 text-center text-[0.72rem] font-semibold leading-tight sm:px-3 sm:text-[0.78rem] lg:max-w-none lg:whitespace-nowrap lg:rounded-[var(--radius-pill)] " +
-                  (m.bulkBilled === "yes"
-                    ? "border-accent text-accent"
-                    : "border-[var(--border-strong)] text-fg-muted")
-                }
+      {/* Redesign (owner, 1 Dec 2026): the photo IS the tile, not a framed
+          picture floating inside a card. Name, icon and billing tag sit on a
+          dark fade at the foot of the photo. Edge to edge and stacked on
+          phones, like the full width photos elsewhere; a 2 by 2 grid of
+          rounded tiles from tablet up. overflow-clip, never overflow-hidden:
+          hidden makes a scroll container and freezes the photos' view()
+          timelines (see globals.css). */}
+      <ul className="-mx-6 mt-10 grid gap-1 md:mx-0 md:grid-cols-2 md:gap-4">
+        {modalities.map((m) => {
+          const Icon = serviceIcons[m.slug];
+          return (
+            <li key={m.slug}>
+              <Link
+                href={`/${m.slug}`}
+                className="group relative block aspect-[4/3] overflow-clip bg-surface-sunken md:aspect-[16/11] md:rounded-[var(--radius-lg)]"
               >
-                {billingLabel(m.bulkBilled)}
-              </span>
-              </div>
-
-              {/* The practice's own room photograph. Static for now (owner,
-                  30 Nov 2026). */}
-              {/* The photo fills the frame absolutely, so a taller source file can
-                  never stretch one card's frame past its neighbour's. */}
-              <div className="relative mt-6 aspect-[16/10] overflow-clip rounded-[var(--radius-md)] bg-surface-sunken">
                 <picture className="absolute inset-0 block">
                   <source
                     type="image/avif"
                     srcSet={srcSet(m.slug, "avif")}
-                    sizes="(min-width: 768px) 560px, 100vw"
+                    sizes="(min-width: 768px) 50vw, 100vw"
                   />
                   <img
                     src={`${ROOM_PHOTO[m.slug].src}-${(ROOM_PHOTO[m.slug].widths ?? DEFAULT_WIDTHS).at(-1)}.webp`}
                     srcSet={srcSet(m.slug, "webp")}
-                    sizes="(min-width: 768px) 560px, 100vw"
+                    sizes="(min-width: 768px) 50vw, 100vw"
                     alt={ROOM_PHOTO[m.slug].alt}
                     width={1024}
                     height={640}
                     loading="lazy"
                     decoding="async"
-                    className="rr-svc-photo h-full w-full object-cover transition-transform duration-[var(--rr-dur-enter)] ease-[var(--rr-ease)] group-hover:scale-[1.03]"
+                    className="rr-svc-photo h-full w-full object-cover transition-transform duration-[var(--rr-dur-enter)] ease-[var(--rr-ease)] group-hover:scale-[1.04]"
                   />
                 </picture>
-              </div>
-            </Link>
-          </li>
-        ))}
+
+                {/* The fade that carries the white text. Deeper on hover. */}
+                <span
+                  aria-hidden
+                  className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.78)_0%,rgb(0_0_0/0.35)_38%,transparent_65%)] transition-opacity duration-[var(--rr-dur-base)] group-hover:opacity-90"
+                />
+
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-7">
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span
+                      aria-hidden
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm sm:h-11 sm:w-11"
+                    >
+                      <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                    </span>
+                    <h3 className="min-w-0 text-[1.3rem] font-semibold leading-[1.15] tracking-[-0.01em] text-white [overflow-wrap:anywhere] sm:text-[1.6rem]">
+                      {m.name}
+                      <span
+                        aria-hidden
+                        className="ml-2 inline-block transition-transform duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] group-hover:translate-x-1"
+                      >
+                        &rarr;
+                      </span>
+                    </h3>
+                  </span>
+
+                  {/* Billing tag, as on the Referrers page: solid when fully
+                      bulk billed, outlined otherwise. */}
+                  <span
+                    className={
+                      "inline-flex w-fit max-w-[6rem] shrink-0 rounded-[0.9rem] px-2.5 py-1 text-center text-[0.72rem] font-semibold leading-tight sm:max-w-none sm:whitespace-nowrap sm:rounded-full sm:px-3 sm:text-[0.78rem] " +
+                      (m.bulkBilled === "yes"
+                        ? "bg-white text-accent"
+                        : "border border-white/70 text-white")
+                    }
+                  >
+                    {billingLabel(m.bulkBilled)}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </Section>
   );

@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
 import { Section, SectionLabel, Card } from "@/components/ui";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { PhotoBand } from "@/components/sections/reception-photo";
 
 export const metadata: Metadata = {
   title: "Contact and location",
@@ -96,35 +97,13 @@ export default function ContactPage() {
 
               </Card>
 
-              {/* The clinic frontage, straight after Find us (owner, 30 Nov
-                  2026). The "Need to be seen today?", "Been here before?" and
-                  "X-ray without an appointment" cards and the suburbs line were
-                  removed here at the same time: too much on this page. The
-                  suburbs stay on other pages for search. */}
-              <picture className="block overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-surface-sunken">
-                <source
-                  type="image/avif"
-                  srcSet="/img/clinic/exterior-640.avif 640w, /img/clinic/exterior-1024.avif 1024w"
-                  sizes="(min-width: 1024px) 480px, 100vw"
-                />
-                <source
-                  type="image/webp"
-                  srcSet="/img/clinic/exterior-640.webp 640w, /img/clinic/exterior-1024.webp 1024w"
-                  sizes="(min-width: 1024px) 480px, 100vw"
-                />
-                <img
-                  src="/img/clinic/exterior-1024.webp"
-                  alt="Recover Radiology street frontage, with X-ray, CT scan, ultrasound and interventional signage above the entrance"
-                  width={1024}
-                  height={687}
-                  loading="lazy"
-                  decoding="async"
-                  className="block aspect-[3/2] h-auto w-full object-cover"
-                />
-              </picture>
             </div>
           </div>
         </Section>
+
+        {/* The clinic frontage, full width at the foot (owner, 1 Dec 2026; was
+            a boxed photo under Find us). */}
+        <PhotoBand name="exterior" alt="Recover Radiology street frontage, with X-ray, CT scan, ultrasound and interventional signage above the entrance" height={1073} />
       </main>
       <SiteFooter />
       <BookingBar />
