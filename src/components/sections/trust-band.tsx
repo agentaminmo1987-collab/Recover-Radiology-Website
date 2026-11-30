@@ -55,7 +55,7 @@ const facts: {
     mobileOrder: "order-2",
     href: "/contact",
     label: "Often available. X-ray walk-ins welcome.",
-    more: "Call or enquire",
+    more: "Call or book",
   },
   {
     value: "Locally owned",

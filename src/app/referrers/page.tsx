@@ -548,7 +548,7 @@ export default function ReferrersPage() {
               Image portal
             </ButtonLink>
             <ButtonLink href="/contact" size="lg" variant="ghost">
-              Send an enquiry
+              Book a scan
             </ButtonLink>
           </div>
         </Section>

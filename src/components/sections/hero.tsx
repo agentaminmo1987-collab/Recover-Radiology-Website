@@ -144,7 +144,9 @@ export function Hero() {
       <div className="absolute bottom-28 left-6 z-10 origin-bottom-left scale-[0.82] sm:hidden">
         {/* The entrance animates transform, so it sits on an inner wrapper
             and cannot undo the scale above. */}
-        <div style={{ "--d": 4 } as React.CSSProperties} className="rr-hero-in">
+        {/* --d 1: arrives with the title, so the stars fly in alongside it
+            (owner, 30 Nov 2026). */}
+        <div style={{ "--d": 1 } as React.CSSProperties} className="rr-hero-in">
           <GoogleRatingBadge flyStars />
         </div>
       </div>

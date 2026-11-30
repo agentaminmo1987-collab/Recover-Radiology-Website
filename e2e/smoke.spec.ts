@@ -843,7 +843,7 @@ test("each trust fact links to the page that substantiates it", async ({ page })
     .locator(".trust-item a")
     .evaluateAll((els) => els.map((e) => (e.textContent ?? "").trim()));
   expect(names[0]).toContain("What is covered");
-  expect(names[2]).toContain("Call or enquire");
+  expect(names[2]).toContain("Call or book");
 });
 
 test("the trust highlight is driven by scroll position, not a timer", async ({

@@ -726,15 +726,15 @@ summary {
 }
 
 /* ── Rating stars fly in (owner, 30 Nov 2026) ──────────────────────────────
-   Phone hero badge only, once per load. Once the badge has faded up, each
-   star drops in from above the copy, swings round the score and lands in its
+   Phone hero badge only, once per load. The badge arrives with the title and
+   each star drops in from above the copy, swings round the score and lands in its
    slot with a small bounce, one after another. Positions come from inline
    vars (FLY_PATHS in google-reviews.tsx). Skipped under reduced motion, and a
    touch or scroll (.rr-hero-now) lands them at once like the rest. */
 @media (prefers-reduced-motion: no-preference) {
   .rr-star-fly {
     animation: rr-star-fly 1500ms cubic-bezier(0.45, 0, 0.25, 1) both;
-    animation-delay: calc(2300ms + var(--i, 0) * 150ms);
+    animation-delay: calc(1260ms + var(--i, 0) * 150ms); /* with the title (--d 1) */
   }
   .rr-hero-now .rr-star-fly {
     animation: none;

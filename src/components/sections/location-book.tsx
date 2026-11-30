@@ -29,10 +29,12 @@ export function LocationBook() {
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <CallButton />
-            <ButtonLink href="/contact" size="lg" variant="ghost" echo>
-              Send an enquiry
+            {/* Same pair as every other page: Book a scan first, Call beside
+                it (owner, 30 Nov 2026: no "Send an enquiry" CTAs). */}
+            <ButtonLink href="/contact" size="lg" echo>
+              Book a scan
             </ButtonLink>
+            <CallButton variant="ghost" />
           </div>
 
           <p className="tabular mt-6 text-[0.95rem] text-fg-subtle">
