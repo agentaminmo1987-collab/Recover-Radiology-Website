@@ -222,16 +222,16 @@ export default function AboutPage() {
                 Practice details
               </h3>
               <dl className="mt-6 space-y-4">
-                {[
+                {([
                   ["Address", clinic.address.full],
-                  ["Hours", clinic.hours.display],
+                  ["Hours", <>{clinic.hours.dayRange}<br />{clinic.hours.timeRange}</>],
                   ["Phone", clinic.phone.display],
                   ["Fax", clinic.fax.display],
-                  ["Email", clinic.email.display],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex justify-between gap-6">
+                  ["Email", <>{clinic.email.display.split("@")[0]}@<wbr />{clinic.email.display.split("@")[1]}</>],
+                ] as [string, React.ReactNode][]).map(([k, v]) => (
+                  <div key={k} className="flex justify-between gap-6 max-sm:grid max-sm:grid-cols-[5.5rem_1fr] max-sm:items-baseline max-sm:gap-4">
                     <dt className="shrink-0 text-[0.95rem] text-fg-subtle">{k}</dt>
-                    <dd className="tabular max-w-[24ch] text-right text-[0.95rem] text-fg">
+                    <dd className="tabular min-w-0 text-right text-[0.95rem] text-fg [overflow-wrap:break-word] max-sm:text-left">
                       {v}
                     </dd>
                   </div>

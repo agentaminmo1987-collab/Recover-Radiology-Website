@@ -58,7 +58,9 @@ export default function ContactPage() {
                   </a>
                 </p>
                 <p className="tabular mt-3 text-[0.97rem] text-fg-muted">
-                  {clinic.hours.display}
+                  {clinic.hours.dayRange}
+                  <br />
+                  {clinic.hours.timeRange}
                 </p>
                 <p className="tabular mt-1 text-[0.92rem] text-fg-subtle">
                   Fax {clinic.fax.display}

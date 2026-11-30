@@ -107,6 +107,10 @@ export const clinic = {
 
   hours: {
     display: "Monday to Friday, 8:30am to 5:30pm",
+    // The two halves, for cards that set days and times on separate lines
+    // (owner, 1 Dec 2026).
+    dayRange: "Monday to Friday",
+    timeRange: "8:30am to 5:30pm",
     opens: "08:30",
     closes: "17:30",
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const,

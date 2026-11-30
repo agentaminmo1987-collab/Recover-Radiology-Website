@@ -80,7 +80,9 @@ export function SiteFooter() {
             </address>
 
             <p className="tabular mt-4 text-[0.95rem] text-fg-muted">
-              {clinic.hours.display}
+              {clinic.hours.dayRange}
+              <br />
+              {clinic.hours.timeRange}
             </p>
           </div>
 

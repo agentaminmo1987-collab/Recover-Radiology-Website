@@ -141,7 +141,9 @@ export default function OurClinicPage() {
                 </p>
               </address>
               <p className="tabular mt-4 text-[1rem] text-fg-muted">
-                {clinic.hours.display}
+                {clinic.hours.dayRange}
+                <br />
+                {clinic.hours.timeRange}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <CallButton />

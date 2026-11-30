@@ -38,7 +38,9 @@ export function LocationBook() {
           </div>
 
           <p className="tabular mt-6 text-[0.95rem] text-fg-subtle">
-            {clinic.hours.display}
+            {clinic.hours.dayRange}
+            <br />
+            {clinic.hours.timeRange}
           </p>
         </div>
 
@@ -59,7 +61,9 @@ export function LocationBook() {
             <div className="flex justify-between gap-6 max-sm:grid max-sm:grid-cols-[5.5rem_1fr] max-sm:items-baseline max-sm:gap-4">
               <dt className="text-[0.95rem] text-fg-subtle">Hours</dt>
               <dd className="tabular text-right max-sm:text-left text-[0.95rem] text-fg">
-                {clinic.hours.display}
+                {clinic.hours.dayRange}
+                <br />
+                {clinic.hours.timeRange}
               </dd>
             </div>
             <div className="flex justify-between gap-6 max-sm:grid max-sm:grid-cols-[5.5rem_1fr] max-sm:items-baseline max-sm:gap-4">
