@@ -146,7 +146,7 @@ export const procedures: Procedure[] = [
       PROCEDURE_UNIVERSAL_RISK,
     ],
     aftercare: [
-      "Avoid strenuous activity and prolonged weight bearing for the rest of the day.",
+      "Rest the treated joint for 48 hours, and avoid high impact or strenuous activity in that time (owner, 30 Nov 2026). For a knee, hip or ankle, no running or jogging for 48 hours.",
       "The effect builds across the course rather than arriving after the first injection, so it is worth completing all three.",
       "Book the next injection in the series before you leave.",
       "Tell your referring doctor if the joint becomes hot, very swollen or increasingly painful.",
@@ -213,7 +213,7 @@ export const procedures: Procedure[] = [
     ],
     howItIsPerformed: [
       "The area is scanned so the radiologist can see the target and plan a path to it.",
-      "The skin is cleaned with antiseptic and numbed with local anaesthetic.",
+      "The skin is cleaned with antiseptic.",
       "The needle is advanced under live image guidance, so its tip is watched the whole way in.",
       "For a fine needle aspiration, cells are drawn back through the needle. For a core biopsy, a spring loaded device takes a small core of tissue, which makes a sharp click you will hear.",
       "More than one sample is usually taken, to give the laboratory enough to work with.",

@@ -43,7 +43,7 @@ const rooms = [
     src: "/img/clinic/waiting-room",
     alt: "Waiting area with seating, natural timber flooring and plants",
     title: "Waiting area",
-    body: "Most people are not waiting long. Most appointments are done within 20 minutes.",
+    body: "Most people are not waiting long. Most scans are completed within 20 minutes.",
   },
   {
     src: "/img/clinic/ct-room",

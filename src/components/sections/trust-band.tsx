@@ -54,7 +54,7 @@ const facts: {
     value: SAME_DAY.claim,
     mobileOrder: "order-2",
     href: "/contact",
-    label: "Often available. X-ray walk-ins welcome.",
+    label: "Available. X-ray walk-ins welcome.",
     more: "Call or book",
   },
   {

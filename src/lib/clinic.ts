@@ -341,9 +341,10 @@ export const RECOVERY = {
 
 export const SAME_DAY = {
   claim: "Same day appointments",
-  short: "Same day appointments are often available. Call us to book one.",
+  // Owner, 30 Nov 2026: "Same day appointments available" (was "often").
+  short: "Same day appointments available. Call us to book one.",
   long:
-    "Same day appointments are often available across our services. They are booked over the phone rather than through the form, so call us and our clerical team will find you the earliest time.",
+    "Same day appointments are available for ultrasound, CT and X-ray. They are booked over the phone rather than through the form, so call us and our clerical team will find you the earliest time.",
 } as const;
 
 export type ModalitySlug = "ultrasound" | "ct" | "x-ray" | "interventional";
@@ -382,9 +383,9 @@ export const modalities: Modality[] = [
     bookLabel: "Book an ultrasound",
     faqNoun: { noun: "ultrasound", article: "an" },
     summary:
-      "Sound waves build a live image. No radiation, and most appointments are finished inside 30 minutes.",
+      "Sound waves build a live image. No radiation, and most scans are completed within 20 minutes.",
     referrerSummary: "Sound waves build a live image, with no radiation.",
-    duration: "Most appointments 30 minutes or less",
+    duration: "Most scans completed within 20 minutes", // owner, 30 Nov 2026
     bulkBilled: "exceptions",
     bulkBilledNote: "Obstetric scans are not bulk billed.",
     types: [

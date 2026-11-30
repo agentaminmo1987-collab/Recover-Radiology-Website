@@ -54,6 +54,7 @@ const PAIN_PROCEDURES = [
   "hydrodilatation",
   "facet-joint-injection",
   "nerve-root-block",
+  "epidural-injection",
   "medial-branch-block",
 ];
 

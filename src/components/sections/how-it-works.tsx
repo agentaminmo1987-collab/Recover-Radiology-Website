@@ -16,13 +16,13 @@ const steps = [
     n: "02",
     title: "Book your scan",
     // Owner's wording, 30 Nov 2026.
-    body: "Call us to book. We can generally get you in the same day, if not the next day.",
+    body: "Call us to book. Same day appointments available.",
   },
   {
     n: "03",
     title: "Come in for your scan",
     // Owner's wording, 30 Nov 2026 (was "most ultrasound ... inside 30 minutes").
-    body: "Follow any preparation on your service page. Most appointments are done within 20 minutes.",
+    body: "Follow any preparation on your service page. Most scans are completed within 20 minutes.",
   },
   {
     n: "04",

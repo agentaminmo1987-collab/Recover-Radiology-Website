@@ -20,7 +20,7 @@ const values = [
   },
   {
     title: "Within reach",
-    body: "Most services are bulk billed, and same day appointments are often available.",
+    body: "Most services are bulk billed, and same day appointments are available.",
   },
 ];
 

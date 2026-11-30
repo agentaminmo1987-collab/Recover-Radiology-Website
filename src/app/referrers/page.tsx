@@ -443,7 +443,7 @@ export default function ReferrersPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {[
               { h: "Opening hours", p: clinic.hours.display, sub: "Closed weekends and public holidays." },
-              { h: "Same day", p: "Often available", sub: "Booked by phone. Call and we will find the earliest time." },
+              { h: "Same day", p: "Appointments available", sub: "Booked by phone. Call and we will find the earliest time." },
               { h: "X-ray walk-ins", p: "During business hours", sub: "Usually same day. No appointment needed." },
               { h: "Procedures", p: "Dedicated days each fortnight", sub: "Image guided injections and blocks. Booking ahead is necessary." },
             ].map((x, i) => (

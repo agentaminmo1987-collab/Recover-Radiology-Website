@@ -462,7 +462,7 @@ export const posts: Post[] = [
       { ul: [
         "No ionising radiation at all.",
         "Both sides can be compared in the same appointment, which is often how a subtle abnormality becomes obvious.",
-        "It is usually quick, and most appointments are finished within thirty minutes.",
+        "It is usually quick, and most scans are completed within 20 minutes.",
         "Where treatment is appropriate, the same imaging can guide an injection to exactly the right spot.",
       ]},
 
