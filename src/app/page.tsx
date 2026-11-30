@@ -7,7 +7,6 @@ import { Services } from "@/components/sections/services";
 import { Recovery } from "@/components/sections/recovery";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Billing } from "@/components/sections/billing";
-import { Credibility } from "@/components/sections/credibility";
 import { LocationBook } from "@/components/sections/location-book";
 import { GoogleReviews } from "@/components/sections/google-reviews";
 import { ReceptionPhoto } from "@/components/sections/reception-photo";
@@ -36,7 +35,6 @@ export default function Home() {
         <HowItWorks />
         <Billing />
         <Recovery />
-        <Credibility />
         <LocationBook />
       </main>
       <SiteFooter />
