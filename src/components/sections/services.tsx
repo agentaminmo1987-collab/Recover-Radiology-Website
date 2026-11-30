@@ -1,6 +1,38 @@
 import Link from "next/link";
-import { modalities } from "@/lib/clinic";
-import { Section, SectionLabel, H2, Lead } from "@/components/ui";
+import { billingLabel, modalities, type ModalitySlug } from "@/lib/clinic";
+import { Section, H2 } from "@/components/ui";
+import { serviceIcons } from "@/components/service-icons";
+
+/**
+ * Each card shows the practice's own photograph (owner's choices, 29 Nov 2026).
+ * `widths` lists the sizes that exist; the default is 640, 1024 and 1600.
+ */
+const ROOM_PHOTO: Record<
+  ModalitySlug,
+  { src: string; alt: string; widths?: number[]; ext?: string[] }
+> = {
+  ultrasound: {
+    src: "/img/clinic/ultrasound-room",
+    alt: "Ultrasound room at Recover Radiology, with the examination bed and machine",
+  },
+  ct: {
+    src: "/img/clinic/ct-room",
+    alt: "CT scanner room at Recover Radiology, with a skylight above the scanner",
+  },
+  "x-ray": {
+    // The shoot's X-ray room with the radiographer at the desk replaced by a
+    // current team member, seen from behind (Higgsfield edit, 18 Nov 2026).
+    src: "/img/clinic/xray-room-staffed",
+    alt: "Digital X-ray room at Recover Radiology, with a radiographer at the control desk",
+  },
+  interventional: {
+    // The second ultrasound room, from the current live site. Only 650px wide
+    // there, so it ships at 640 and is not upscaled.
+    src: "/img/clinic/ultrasound-room-2",
+    alt: "Second ultrasound room at Recover Radiology, where image guided procedures are performed",
+    widths: [640],
+  },
+};
 
 /**
  * The four modalities.
@@ -9,23 +41,22 @@ import { Section, SectionLabel, H2, Lead } from "@/components/ui";
  * `data-slice` hooks so a background canvas could sync a per-modality treatment
  * to them; that canvas is gone and the hooks went with it.
  */
+const DEFAULT_WIDTHS = [640, 1024, 1600];
+
+function srcSet(slug: ModalitySlug, format: "avif" | "webp") {
+  const p = ROOM_PHOTO[slug];
+  return (p.widths ?? DEFAULT_WIDTHS).map((w) => `${p.src}-${w}.${format} ${w}w`).join(", ");
+}
+
 export function Services() {
   return (
     <Section id="services">
-      <SectionLabel>What we do</SectionLabel>
-      <H2 className="mt-4">Four ways to see inside</H2>
-      <Lead>
-        <span className="mt-4 block">
-          Every scan here answers a specific clinical question your doctor has
-          asked. Choose a service to see what it covers, how to prepare, and how
-          long it takes.
-        </span>
-      </Lead>
+      <H2>Our Services</H2>
 
       {/* rr-clip-lg, not overflow-hidden. overflow-hidden here made this list a
           scroll container, which froze the cards' view() timelines. See the
           class in globals.css. */}
-      <ul className="rr-clip-lg mt-14 grid gap-px rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-[var(--card-border)] md:grid-cols-2">
+      <ul className="rr-clip-lg mt-10 grid gap-px rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-[var(--card-border)] md:grid-cols-2">
         {modalities.map((m, i) => (
           <li
             key={m.slug}
@@ -39,55 +70,80 @@ export function Services() {
           >
             <Link
               href={`/${m.slug}`}
-              className="group flex h-full flex-col p-8 transition-colors duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:bg-surface-sunken md:p-10"
+              className="group flex h-full flex-col p-6 transition-colors duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:bg-surface-sunken sm:p-8 lg:p-10"
             >
               {/* No index numbers. They implied an order these four do not
                   have: nobody works through ultrasound to X-ray in sequence,
                   they arrive needing one. Removing them also lets the heading
                   sit flush with the copy and the figures below it, so each card
                   reads down a single left edge. */}
-              <h3 className="rr-hl__title text-[1.5rem] font-semibold tracking-[-0.01em] md:text-[1.75rem]">
-                {m.name}
-              </h3>
-
-              {/* The highlight. Wipes in beneath the name as the card comes up
-                  the screen, matching the trust band above it. */}
-              <span aria-hidden className="rr-hl__rule mt-4 block h-px w-full" />
-
-              <p className="mt-4 max-w-[46ch] text-pretty leading-[1.55] text-fg-muted">
-                {m.summary}
-              </p>
-
-              <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-[var(--card-border)] pt-6">
-                <div>
-                  <dt className="text-[0.78rem] tracking-[0.01em] text-fg-subtle">
-                    Time
-                  </dt>
-                  <dd className="tabular mt-1 text-[0.95rem] text-fg">
-                    {m.duration}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[0.78rem] tracking-[0.01em] text-fg-subtle">
-                    Billing
-                  </dt>
-                  <dd className="mt-1 text-[0.95rem] text-fg">
-                    {m.bulkBilled === "yes" && "Bulk billed"}
-                    {m.bulkBilled === "mostly" && "Usually bulk billed"}
-                    {m.bulkBilled === "exceptions" && "Bulk billed, with exceptions"}
-                  </dd>
-                </div>
-              </dl>
-
-              <span className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-semibold text-accent">
-                {m.name} details
+              {/* Name on the left, billing tag on the right at every width, as
+                  on the Referrers page (owner, 30 Nov 2026). On phones the
+                  card padding, icon and name step down a size to make room,
+                  and a long name wraps rather than pushing the tag down. */}
+              <div className="flex items-center justify-between gap-3 lg:gap-4">
+              <h3 className="flex min-w-0 items-center gap-2 text-[1.1rem] font-semibold tracking-[-0.01em] sm:gap-3 sm:text-[1.35rem] lg:text-[1.75rem]">
+                {/* Custom icon per service (owner, 30 Nov 2026). Its own
+                    accent colour, so the scroll highlight on the name does not
+                    recolour it. */}
                 <span
                   aria-hidden
-                  className="transition-transform duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] group-hover:translate-x-1"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-accent sm:h-11 sm:w-11 lg:h-12 lg:w-12"
                 >
-                  &rarr;
+                  {(() => {
+                    const Icon = serviceIcons[m.slug];
+                    return <Icon className="h-5 w-5 sm:h-6 sm:w-6 lg:h-[26px] lg:w-[26px]" />;
+                  })()}
                 </span>
+                {/* Name and arrow wrap together, so the arrow always follows
+                    the last word. */}
+                <span className="min-w-0 [overflow-wrap:anywhere]">
+                  {m.name}
+                  <span
+                    aria-hidden
+                    className="ml-2 hidden text-accent transition-transform duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] group-hover:translate-x-1 lg:inline-block"
+                  >
+                    &rarr;
+                  </span>
+                </span>
+              </h3>
+
+              {/* Billing tag, the same one the Referrers page shows. Green
+                  outline when fully bulk billed. */}
+              <span
+                className={
+                  "inline-flex w-fit max-w-[5.5rem] shrink-0 rounded-[0.9rem] border px-2.5 py-1 text-center text-[0.72rem] font-semibold leading-tight sm:px-3 sm:text-[0.78rem] lg:max-w-none lg:whitespace-nowrap lg:rounded-[var(--radius-pill)] " +
+                  (m.bulkBilled === "yes"
+                    ? "border-accent text-accent"
+                    : "border-[var(--border-strong)] text-fg-muted")
+                }
+              >
+                {billingLabel(m.bulkBilled)}
               </span>
+              </div>
+
+              {/* The practice's own room photograph. Static for now (owner,
+                  30 Nov 2026). */}
+              <div className="mt-6 aspect-[16/10] overflow-clip rounded-[var(--radius-md)] bg-surface-sunken">
+                <picture className="block h-full">
+                  <source
+                    type="image/avif"
+                    srcSet={srcSet(m.slug, "avif")}
+                    sizes="(min-width: 768px) 560px, 100vw"
+                  />
+                  <img
+                    src={`${ROOM_PHOTO[m.slug].src}-${(ROOM_PHOTO[m.slug].widths ?? DEFAULT_WIDTHS).at(-1)}.webp`}
+                    srcSet={srcSet(m.slug, "webp")}
+                    sizes="(min-width: 768px) 560px, 100vw"
+                    alt={ROOM_PHOTO[m.slug].alt}
+                    width={1024}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-[var(--rr-dur-enter)] ease-[var(--rr-ease)] group-hover:scale-[1.03]"
+                  />
+                </picture>
+              </div>
             </Link>
           </li>
         ))}

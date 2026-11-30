@@ -11,6 +11,8 @@
 export const clinic = {
   name: "Recover Radiology",
   tagline: "Forming your road to recovery",
+  /** Home page hero heading, set by the owner on 29 Nov 2026. The tagline stays in the footer and schema. */
+  heroTitle: "Medical Imaging for Adelaide's southern suburbs",
 
   address: {
     line1: "Suite 1-3, 1-7 Doctors Road",
@@ -38,12 +40,23 @@ export const clinic = {
    * suite or Google adjusting the pin. Verified 2026-08-12 as resolving to
    * "Recover Radiology, Suite 1-3 1/7 Doctors Rd, Morphett Vale SA 5162".
    *
-   * NOTE: the listing carries a star rating. Nothing from it may be reproduced
-   * on this site. AHPRA section 133 prohibits using testimonials or ratings to
-   * advertise a regulated health service, and quoting your own Google score is
-   * exactly that.
+   * NOTE: the listing carries a star rating. This site originally reproduced
+   * nothing from it, on the reading that AHPRA section 133 treats quoting your
+   * own score as advertising with a testimonial. On 29 Nov 2026 the owner
+   * asked for the rating on the home page, after that concern was raised. See
+   * `googleRating` below.
    */
   mapsUrl: "https://maps.google.com/?cid=10215540237414592139",
+
+  /**
+   * The Google listing's score, shown on the home page at the owner's request
+   * (29 Nov 2026). Read off the listing that day: 4.9 from 162 reviews.
+   * `countLabel` is rounded down ("160+") so it stays true as reviews arrive.
+   * Re-check it against the listing before each release; if the score drops,
+   * change it here, the only place it lives. Never emitted as aggregateRating
+   * markup: Google's own policy bars self-served review markup for a business.
+   */
+  googleRating: { score: "4.9", countLabel: "160+", checked: "2026-11-29" },
 
   /**
    * Where we send people to leave a review. Same listing, different intent.
@@ -79,6 +92,14 @@ export const clinic = {
   serviceArea: "Adelaide's southern suburbs",
 
   /**
+   * Main roads beside the clinic, for the home hero. Measured on OpenStreetMap
+   * from the Google pin (geo above) on 30 Nov 2026: Main South Road and Beach
+   * Road are each about 250 m away. The Southern Expressway is about 1.9 km,
+   * too far to call "just off".
+   */
+  keyRoads: "Main South Road and Beach Road",
+
+  /**
    * Neighbouring suburbs, for local search.
    *
    * GEOGRAPHY, NOT A CLAIM. These are the suburbs adjacent to Morphett Vale in
@@ -112,8 +133,8 @@ export const clinic = {
   instagram: "https://instagram.com/recoverradiology",
 } as const;
 
-/** Report turnaround, stated on the existing site for ultrasound. */
-export const REPORT_TURNAROUND = "24 to 48 hours";
+/** Report turnaround. Owner set 24 hours site-wide on 30 Nov 2026 (was "24 to 48 hours"). */
+export const REPORT_TURNAROUND = "24 hours";
 
 /**
  * Same day appointments. Confirmed by the practice 2026-08-17.
@@ -168,13 +189,19 @@ export const MSK = {
 export const SCAN_CAPABILITY = {
   claim:
     "All five sonographers are qualified across every ultrasound type we offer, including the complex studies.",
+  // Order and additions set by the owner, 30 Nov 2026: female pelvic first,
+  // pelvic floor after endometriosis, varicose veins after vascular, and
+  // paediatric added.
   complex: [
-    "Endometriosis assessment",
-    "Shear wave elastography",
-    "Advanced vascular studies",
     "Female pelvic imaging",
     "Musculoskeletal",
+    "Endometriosis assessment",
+    "Pelvic floor",
+    "Shear wave elastography",
+    "Advanced vascular studies",
+    "Varicose veins",
     "Obstetric",
+    "Paediatric imaging",
   ],
 } as const;
 
@@ -270,7 +297,7 @@ export const REFERRING = {
     },
     {
       h: "Report back to you sooner",
-      p: "Urgent reports come back the same day and routine ultrasound reports within 24 to 48 hours. The scan happening sooner is what makes the report arrive sooner.",
+      p: "Urgent reports come back the same day and routine ultrasound reports within 24 hours. The scan happening sooner is what makes the report arrive sooner.",
     },
   ],
   outcome:
@@ -288,7 +315,7 @@ export const RECOVERY = {
   /** Plain-language problems, each answerable by something already offered. */
   reasons: [
     {
-      title: "Hurt at work",
+      title: "WorkCover",
       body: "Back, shoulder, knee or wrist injuries from lifting, repetition or a single bad day. We bill ReturnToWorkSA directly for accepted claims.",
     },
     {
@@ -326,6 +353,9 @@ export interface Modality {
    * whole phrase is authored.
    */
   bookLabel: string;
+  /** Summary for the referrer page, where set: drops patient detail such as
+   *  appointment length (owner, 30 Nov 2026). */
+  referrerSummary?: string;
   /** One line, patient facing. Voice: answer the question first. */
   summary: string;
   duration: string;
@@ -344,6 +374,7 @@ export const modalities: Modality[] = [
     bookLabel: "Book an ultrasound",
     summary:
       "Sound waves build a live image. No radiation, and most appointments are finished inside 30 minutes.",
+    referrerSummary: "Sound waves build a live image, with no radiation.",
     duration: "Most appointments 30 minutes or less",
     bulkBilled: "exceptions",
     bulkBilledNote: "Obstetric scans are not bulk billed.",
@@ -367,6 +398,17 @@ export const modalities: Modality[] = [
         name: "General",
         detail:
           "Abdomen, pelvis, thyroid and soft tissues. Used for gallstones, kidney issues and similar.",
+      },
+      // Added by the owner, 30 Nov 2026. Paediatric skull is NOT listed until
+      // the practice confirms it offers it; only hips were confirmed.
+      {
+        name: "Female health",
+        detail:
+          "Pelvic ultrasound, endometriosis assessment, adenomyosis and the pelvic floor.",
+      },
+      {
+        name: "Paediatric",
+        detail: "Ultrasound for babies and children, including paediatric hips.",
       },
     ],
     preparation: [
@@ -396,7 +438,7 @@ export const modalities: Modality[] = [
     summary:
       "A series of cross sections rebuilt into a detailed volume, at the lowest radiation dose consistent with image quality.",
     duration: "About 15 minutes, or 30 minutes with contrast",
-    bulkBilled: "mostly",
+    bulkBilled: "yes", // owner, 30 Nov 2026: CT is bulk billed (was "mostly")
     types: [
       { name: "CT Angiogram", detail: "Blood vessels." },
       { name: "CT Head", detail: "Brain and skull." },
@@ -463,7 +505,7 @@ export const modalities: Modality[] = [
       "Image guided injections and blocks, performed by experienced radiologists on dedicated procedure days each fortnight.",
     duration: "Varies by procedure. Some require a short observation period",
     bulkBilled: "exceptions",
-    bulkBilledNote: "Some interventional procedures are not bulk billed.",
+    bulkBilledNote: "Aspirations and biopsies are not bulk billed.", // owner, 30 Nov 2026
     types: [
       { name: "Cortisone Injection", detail: "" },
       // Named by what it treats, not by brand. Confirmed by the practice
@@ -495,6 +537,18 @@ export const modalities: Modality[] = [
   },
 ];
 
+/**
+ * The billing tag for a modality, in one place so the Referrers page and the
+ * home page's service cards always use the same words.
+ */
+export function billingLabel(b: Modality["bulkBilled"]): string {
+  return b === "yes"
+    ? "Bulk billed"
+    : b === "mostly"
+      ? "Usually bulk billed"
+      : "Mostly bulk billed"; // owner, 30 Nov 2026 (was "Bulk billed, with exceptions")
+}
+
 /** The safety line for a modality, so pages can repeat it without restating it. */
 export function getModalityMustKnow(slug: ModalitySlug): string | undefined {
   return modalities.find((m) => m.slug === slug)?.mustKnow;
@@ -507,6 +561,9 @@ export function getModalityMustKnow(slug: ModalitySlug): string | undefined {
  */
 export const billing = {
   headline: "Most services are bulk billed.",
+  /** Home page line (owner, 30 Nov 2026). Exceptions live on /billing. */
+  homeSummary:
+    "Most of our services, including ultrasound, CT and X-ray, are bulk billed with a valid Medicare or concession card. We bill Medicare directly, so there is no gap fee and nothing for you to pay.",
   exceptions:
     "Obstetric scans and some interventional procedures are the exceptions.",
   whatBulkBilledMeans:
@@ -541,7 +598,7 @@ export const billing = {
     },
   ],
   payment: "We accept EFTPOS and credit card. We do not accept AMEX.",
-  feesNote: "Our clerical team will tell you the fee when you book.",
+  feesNote: "Our clerical team will tell you about any fee when you book.",
 } as const;
 
 /**
@@ -555,9 +612,19 @@ export const billing = {
  * a name does not.
  */
 export const team = {
-  practiceManager: { name: "Emily", role: "Practice Manager" },
-  clericalLead: { name: "Ashleigh", role: "Clerical Lead" },
-  clerical: [{ name: "Chilali" }, { name: "Melanie" }],
+  /*
+   * PHOTOS, added 29 Nov 2026 at the owner's request: the staff portraits
+   * published on the current live site, matched by its own captions. A `photo`
+   * is a path stem under /img/team with a -400 AVIF and WebP beside it.
+   * Anyone without one shows initials. When someone leaves, remove their photo
+   * in the same change as their name.
+   */
+  practiceManager: { name: "Emily", role: "Practice Manager", photo: "/img/team/emily" },
+  clericalLead: { name: "Ashleigh", role: "Clerical Lead", photo: "/img/team/ashleigh" },
+  clerical: [
+    { name: "Chilali", photo: "/img/team/chilali" },
+    { name: "Melanie", photo: "/img/team/melanie" },
+  ],
   /**
    * All five named and titled, completed 2026-08-17.
    *
@@ -595,7 +662,7 @@ export const team = {
     // QUESTIONS.md; the field is here so it is ready, not so it ships unasked.
     {
       name: "Matt Le",
-      role: "Chief Sonographer",
+      role: "Head of Ultrasound",
       // Stated quietly, as lines under a name. Not badges, not a callout.
       // Each is a position held or an award received, which is verifiable fact
       // rather than a superlative, so it sits inside AHPRA section 133 where
@@ -609,17 +676,24 @@ export const team = {
         "ASA Sonographer of the Year, 2025",
         "Head Sonographer, Royal Adelaide Hospital",
       ],
+      photo: "/img/team/matt",
     },
-    { name: "David", role: "Senior Sonographer" },
-    { name: "Laura", role: "Senior Sonographer" },
-    { name: "Danny", role: "Senior Sonographer" },
-    { name: "Marko", role: "Senior Sonographer" },
+    { name: "David", role: "Senior Sonographer", photo: "/img/team/david" },
+    { name: "Laura", role: "Senior Sonographer", photo: "/img/team/laura" },
+    // Danny, Binh, Marlon and Brandon: the retouched cut-outs from the
+    // practice's player-cards shoot, set on the studio grey of the others.
+    { name: "Danny", role: "Senior Sonographer", photo: "/img/team/danny" },
+    // Added 29 Nov 2026 in Marko's place (owner). Title not yet confirmed, so
+    // plain "Sonographer" rather than assuming Senior.
+    { name: "Binh", role: "Sonographer", photo: "/img/team/binh" },
   ],
   /** Confirmed by the practice, 2026-08-12. They run X-ray and CT. */
   radiographers: [
     // Chief Radiographer, confirmed 2026-08-17.
-    { name: "Marlon Ledesma", role: "Chief Radiographer" },
-    { name: "Yasna", role: "Senior Radiographer" },
+    { name: "Marlon Ledesma", role: "Chief Radiographer", photo: "/img/team/marlon" },
+    // Yasna removed and Brandon added, 29 Nov 2026 (owner). Brandon's title not
+    // yet confirmed, so plain "Radiographer".
+    { name: "Brandon", role: "Radiographer", photo: "/img/team/brandon" },
   ],
   /**
    * Re-confirmed by the practice 2026-08-17 as over 50 years across the five
@@ -638,6 +712,16 @@ export const team = {
   sonographerCount: 5,
   radiographerCount: 2,
 } as const;
+
+/** "1 radiographer", "2 radiographers": counts in prose follow the roster. */
+export function countOf(n: number, word: string) {
+  return `${n} ${pluralOf(n, word)}`;
+}
+
+/** "Radiographer" for 1, "Radiographers" otherwise. */
+export function pluralOf(n: number, word: string) {
+  return `${word}${n === 1 ? "" : "s"}`;
+}
 
 /** What a referrer should include. Improves protocol selection. */
 export const referrerGuidance = [

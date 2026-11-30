@@ -104,15 +104,21 @@ test("every interactive target clears 44px, inline links excepted", async ({
 test("the bulk billing exception is never separated from the claim", async ({
   page,
 }) => {
-  // The single most compliance-sensitive statement on the site. If the headline
-  // ever ships without the exception beside it, that is misleading advertising
-  // by a regulated health service.
-  for (const path of ["/", "/billing"]) {
-    await page.goto(path);
-    const body = await page.locator("main").innerText();
-    expect(body).toContain("Most services are bulk billed");
-    expect(body.toLowerCase()).toContain("obstetric");
-  }
+  // The single most compliance-sensitive statement on the site. The billing
+  // page must state the exceptions beside the claim.
+  await page.goto("/billing");
+  const body = await page.locator("main").innerText();
+  expect(body).toContain("Most services are bulk billed");
+  expect(body.toLowerCase()).toContain("obstetric");
+
+  // The home page was simplified by the owner (30 Nov 2026) after this was
+  // flagged: no exceptions listed there. It must still qualify the claim with
+  // "most", say the fee is confirmed at booking, and link to the full detail.
+  await page.goto("/");
+  const home = page.locator("#billing");
+  await expect(home).toContainText("Most services are bulk billed");
+  await expect(home).toContainText("any fee when you book");
+  await expect(home.locator('a[href="/billing"]')).toBeVisible();
 });
 
 test("enquiry form works with JavaScript disabled", async ({ browser }) => {
@@ -318,10 +324,109 @@ test("the enquiry form asks for a preferred date and time", async ({ page }) => 
   await expect(date).toHaveAttribute("max", /^\d{4}-\d{2}-\d{2}$/);
 
   // Time is a fixed set of options, never free text. A typed "10:15am" would
-  // read to the patient as a slot they had secured.
-  const time = page.locator('select[name="preferredTime"]');
-  await expect(time).toBeVisible();
-  expect(await time.locator("option").count()).toBeGreaterThan(3);
+  // read to the patient as a slot they had secured. Since the journey redesign
+  // (30 Nov 2026) these are radio choices, not a select.
+  const time = page.locator('input[type="radio"][name="preferredTime"]');
+  expect(await time.count()).toBeGreaterThan(3);
+});
+
+test("booking is a step-by-step journey: scan, when, details, referral, send", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+  await expect(page.getByText("Step 1 of 5")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What scan are you looking to book?" })).toBeVisible();
+
+  // Picking a scan is the answer, so the journey moves on by itself.
+  await page.locator('label[for="service-ultrasound"]').click();
+  await expect(page.getByText("Step 2 of 5")).toBeVisible();
+
+  // A preferred date is required once that option is chosen.
+  await page.locator('label[for="when-date"]').click();
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await expect(page.locator("#preferredDate-error")).toBeVisible();
+  await page.locator('label[for="when-asap"]').click();
+  await page.getByRole("button", { name: /Continue/ }).click();
+
+  await expect(page.getByText("Step 3 of 5")).toBeVisible();
+  await page.fill('input[name="name"]', "Test Person");
+  await page.fill('input[name="phone"]', "0400000000");
+  await page.getByRole("button", { name: /Continue/ }).click();
+
+  await expect(page.getByText("Step 4 of 5")).toBeVisible();
+  await page.getByRole("button", { name: /Skip/ }).click();
+
+  await expect(page.getByText("Step 5 of 5")).toBeVisible();
+  await expect(page.locator("form dl")).toContainText("As soon as possible");
+  await expect(page.locator("form dl")).toContainText("Bringing it on the day");
+});
+
+test("the hero copy fades in after the video, and a touch shows it at once", async ({
+  page,
+}) => {
+  // Owner, 30 Nov 2026: video first, then the title and services appear;
+  // touching or scrolling shows everything immediately.
+  await page.goto("/");
+  const h1 = page.locator("h1");
+  const early = Number(await h1.evaluate((e) => getComputedStyle(e).opacity));
+  expect(early, "hidden while the video has the screen").toBeLessThan(0.5);
+  await expect
+    .poll(async () => Number(await h1.evaluate((e) => getComputedStyle(e).opacity)), {
+      timeout: 4000,
+    })
+    .toBe(1);
+
+  await page.goto("/");
+  await page.mouse.wheel(0, 10);
+  await expect
+    .poll(async () => Number(await h1.evaluate((e) => getComputedStyle(e).opacity)), {
+      timeout: 400,
+    })
+    .toBe(1);
+});
+
+test("the hero service line fades to bulk billing, then same day, then back", async ({
+  page,
+}) => {
+  // Owner, 30 Nov 2026: a plain fade (split-flap dropped). Services (as links) for 15s,
+  // then "Bulk billing available", then "Same day appointments available".
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const board = page.locator("[data-ticker]").locator("..");
+  await expect(board.locator('a[href="/ct"]')).toBeVisible();
+  const oneLine = () => board.evaluate((b) => b.scrollWidth <= b.clientWidth + 1);
+  expect(await oneLine(), "services fit one line").toBe(true);
+
+  await expect(board).toContainText("Bulk billing available", { timeout: 19_000 });
+  expect(await oneLine(), "bulk billing fits one line").toBe(true);
+  await expect(board).toContainText("Same day appointments available", { timeout: 8_000 });
+  expect(await oneLine(), "same day fits one line").toBe(true);
+  await expect(board.locator('a[href="/ct"]')).toBeVisible({ timeout: 8_000 });
+
+  // Screen readers get the message once, quietly, not the moving board.
+  await expect(board.locator(".sr-only")).toContainText("Bulk billing and same day");
+});
+
+test("a general enquiry skips the scan questions and needs a message", async ({
+  page,
+}) => {
+  // Owner, 30 Nov 2026: an option on the first step for a plain enquiry.
+  await page.goto("/contact");
+  await page.locator('label[for="service-general"]').click();
+  await expect(page.getByText("General enquiry", { exact: true }).first()).toBeVisible();
+  await expect(page.locator('input[name="name"]')).toBeVisible();
+  await expect(page.locator('input[name="phone"]')).toBeVisible();
+  await expect(page.locator('input[name="email"]')).toBeVisible();
+  await expect(page.locator('textarea[name="message"]')).toBeVisible();
+  // No date or referral questions on this path.
+  await expect(page.locator('input[name="preferredDate"]')).toBeHidden();
+  await expect(page.locator('input[name="referral"]')).toBeHidden();
+
+  await page.fill('input[name="name"]', "Test Person");
+  await page.fill('input[name="phone"]', "0400000000");
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await expect(page.locator("#message-error")).toBeVisible();
 });
 
 test("the referral upload accepts documents and photos, not scripts", async ({
@@ -548,7 +653,7 @@ test("the team page names radiographers as well as sonographers", async ({
 }) => {
   await page.goto("/our-team");
   const body = await page.locator("main").innerText();
-  for (const name of ["Matt", "David", "Laura", "Marlon", "Yasna"]) {
+  for (const name of ["Matt", "David", "Laura", "Binh", "Marlon", "Brandon"]) {
     expect(body, `missing ${name}`).toContain(name);
   }
   expect(body).toContain("Radiography");
@@ -596,9 +701,10 @@ test("map links point at the practice's own listing, and no rating is quoted", a
     }
   }
 
-  // AHPRA s133 prohibits using ratings or testimonials to advertise a regulated
-  // health service. The Google listing has a score; it must never appear here.
-  for (const path of ["/", "/contact", "/about", "/our-team"]) {
+  // The Google score appears once, on the home page, at the owner's request
+  // (29 Nov 2026), and only from clinic.googleRating. Other pages must not
+  // quote it, and no page may emit it as review markup.
+  for (const path of ["/contact", "/about", "/our-team"]) {
     await page.goto(path);
     const body = await page.locator("body").innerText();
     expect(body, `${path} quotes a star rating`).not.toMatch(
@@ -619,9 +725,9 @@ test("map links point at the practice's own listing, and no rating is quoted", a
 test("the booking CTA is on screen without scrolling, on a phone", async ({
   browser,
 }) => {
-  // It rendered fine and clicked fine; it was simply below the fold at load, so
-  // a phone user landed on the home page with no visible booking button. The
-  // fixed bottom bar covers the last ~73px, which the hero did not account for.
+  // On phones the hero has no Call/Book buttons (30 Nov 2026: the fixed bottom
+  // bar already carries both), so the booking CTA is the bar's own link. It
+  // must be on screen at load, and the hero must not repeat it.
   const sizes: [number, number, string][] = [
     [320, 568, "small phone"],
     [390, 664, "iPhone"],
@@ -638,18 +744,16 @@ test("the booking CTA is on screen without scrolling, on a phone", async ({
     await page.waitForTimeout(600);
 
     const r = await page.evaluate(() => {
-      const el = document.querySelector('main a[href="/contact"]')!;
-      const rect = el.getBoundingClientRect();
-      const bar = document.querySelector(".fixed.inset-x-0.bottom-0");
-      const barTop = bar ? bar.getBoundingClientRect().top : window.innerHeight;
-      return { top: rect.top, bottom: rect.bottom, barTop };
+      const bar = document.querySelector(".fixed.inset-x-0.bottom-0")!;
+      const rect = bar.querySelector('a[href="/contact"]')!.getBoundingClientRect();
+      const heroCta = document.querySelector('main section a[href="/contact"]');
+      const heroShown = !!heroCta && (heroCta as HTMLElement).offsetParent !== null;
+      return { top: rect.top, bottom: rect.bottom, heroShown };
     });
 
-    expect(r.top, `${label}: CTA above the viewport`).toBeGreaterThanOrEqual(0);
-    expect(
-      r.bottom,
-      `${label}: CTA bottom ${Math.round(r.bottom)} is under the booking bar at ${Math.round(r.barTop)}`,
-    ).toBeLessThanOrEqual(r.barTop);
+    expect(r.top, `${label}: bar CTA above the viewport`).toBeGreaterThanOrEqual(0);
+    expect(r.bottom, `${label}: bar CTA below the viewport`).toBeLessThanOrEqual(height);
+    expect(r.heroShown, `${label}: hero repeats the bar's Book button`).toBe(false);
     await ctx.close();
   }
 });
@@ -739,7 +843,7 @@ test("each trust fact links to the page that substantiates it", async ({ page })
     .locator(".trust-item a")
     .evaluateAll((els) => els.map((e) => (e.textContent ?? "").trim()));
   expect(names[0]).toContain("What is covered");
-  expect(names[2]).toContain("Call or enquire");
+  expect(names[2]).toContain("Call or book");
 });
 
 test("the trust highlight is driven by scroll position, not a timer", async ({
@@ -828,12 +932,12 @@ test("trust band text is never mid-fade unreadable, and reduced motion keeps mea
   await ctx.close();
 });
 
-test("the trust link affordance is visible on touch, where hover never fires", async ({
+test("each trust tile is one whole link, with its arrow visible on touch", async ({
   browser,
 }) => {
-  // An opacity-0-until-hover affordance is invisible forever on a phone. This
-  // also guards the Tailwind arbitrary-variant trap: the media-query variant
-  // compiled to zero rules and the markup looked correct the whole time.
+  // The whole cell is the target (owner, 30 Nov 2026), so the link must fill
+  // its tile. The arrow is the only visible cue, so it must show on a phone,
+  // where hover never fires.
   const touch = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -843,9 +947,17 @@ test("the trust link affordance is visible on touch, where hover never fires", a
   await p1.goto("/");
   await p1.waitForTimeout(600);
   const onTouch = await p1
-    .locator(".trust-item__more")
+    .locator(".trust-item__arrow")
     .evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
+  expect(onTouch.length).toBe(4);
   expect(onTouch.every((o) => o === "1"), JSON.stringify(onTouch)).toBe(true);
+  const fills = await p1.locator(".trust-item").evaluateAll((els) =>
+    els.map((li) => {
+      const a = li.querySelector("a")!;
+      return Math.abs(a.getBoundingClientRect().height - li.getBoundingClientRect().height) < 2;
+    }),
+  );
+  expect(fills.every(Boolean), JSON.stringify(fills)).toBe(true);
   await touch.close();
 
   const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -853,56 +965,22 @@ test("the trust link affordance is visible on touch, where hover never fires", a
   await p2.goto("/");
   const link = p2.locator('.trust-item a[href="/billing"]');
   await link.scrollIntoViewIfNeeded();
-  const more = p2.locator('.trust-item a[href="/billing"] .trust-item__more');
-  expect(await more.evaluate((e) => getComputedStyle(e).opacity)).toBe("0");
+  const arrow = p2.locator('.trust-item a[href="/billing"] .trust-item__arrow');
+  expect(Number(await arrow.evaluate((e) => getComputedStyle(e).opacity))).toBeLessThan(1);
   await link.hover();
   await p2.waitForTimeout(400);
-  expect(await more.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+  expect(await arrow.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
   await desktop.close();
 });
 
-test("the service cards and the cost list highlight on scroll too", async ({
-  page,
-}) => {
+test("the service cards are static: no scroll lines or reveal", async ({ page }) => {
+  // Owner, 30 Nov 2026: static photos for now.
   await page.goto("/");
-  await page.waitForTimeout(800);
-  const supported = await page.evaluate(() =>
-    CSS.supports("animation-timeline: view()"),
+  await expect(page.locator("#services .rr-hl__rule")).toHaveCount(0);
+  const anims = await page.locator("#services img").evaluateAll((els) =>
+    els.map((e) => (e.parentElement ? getComputedStyle(e.parentElement).animationName : "none")),
   );
-  test.skip(!supported, "no scroll-driven animation support in this browser");
-
-  for (const [label, sel] of [
-    ["service cards", "#services li"],
-    ["cost list", "#billing dl > div"],
-  ] as const) {
-    const top = await page.evaluate((s) => {
-      const el = document.querySelector(s)!;
-      return el.getBoundingClientRect().top + window.scrollY;
-    }, sel);
-
-    const read = async (y: number) => {
-      await page.evaluate((v) => window.scrollTo(0, v), y);
-      await page.waitForTimeout(450);
-      return page.evaluate(
-        (s) =>
-          [...document.querySelectorAll(s)].map((it) => {
-            const r = it.querySelector(".rr-hl__rule")!;
-            return new DOMMatrixReadOnly(getComputedStyle(r).transform).a;
-          }),
-        sel,
-      );
-    };
-
-    const before = await read(Math.max(0, top - 1400));
-    expect(Math.max(...before), `${label}: dark before it arrives`).toBeLessThan(0.1);
-
-    const mid = await read(top - 520);
-    expect(mid[0], `${label}: first leads`).toBeGreaterThan(mid[mid.length - 1]);
-
-    // Scroll-linked, so going back up must reverse it.
-    const again = await read(Math.max(0, top - 1400));
-    expect(Math.max(...again), `${label}: reverses`).toBeLessThan(0.1);
-  }
+  expect(anims.every((a) => a === "none"), JSON.stringify(anims)).toBe(true);
 });
 
 test("no ancestor of a scroll timeline creates a scroll container", async ({
@@ -1011,8 +1089,14 @@ test("the enquiry confirmation sends people somewhere useful", async ({ page }) 
   // The confirmation is the moment a visitor is most engaged, and it used to be
   // a dead end. Rendered here by driving the real form.
   await page.goto("/contact");
+  // Through the booking journey (30 Nov 2026).
+  await page.locator('label[for="service-x-ray"]').click();
+  await page.locator('label[for="when-asap"]').click();
+  await page.getByRole("button", { name: /Continue/ }).click();
   await page.fill('input[name="name"]', "Test Person");
   await page.fill('input[name="phone"]', "0400000000");
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await page.getByRole("button", { name: /Skip/ }).click();
   // The action rejects anything submitted faster than MIN_SUBMIT_MS.
   await page.waitForTimeout(3200);
   await page.click('button[type="submit"]');
@@ -1020,7 +1104,13 @@ test("the enquiry confirmation sends people somewhere useful", async ({ page }) 
   const panel = page.locator("[data-confirm-lede]");
   await expect(panel).toBeVisible({ timeout: 15_000 });
 
-  for (const href of ["/patient-information", "/billing", "/our-clinic"]) {
+  // Matched to the scan booked (X-ray here) and, with no referral attached,
+  // the last link explains referrals.
+  for (const href of [
+    "/x-ray#preparation",
+    "/insights/what-does-a-radiographer-do",
+    "/insights/do-i-need-a-referral-for-a-scan",
+  ]) {
     await expect(
       page.locator(`a[href="${href}"]`).last(),
       `confirmation should link to ${href}`,
@@ -1086,16 +1176,17 @@ test("the injury and pain positioning is on the site and reachable", async ({
   // The practice is called Recover and the tagline is about recovery, but a
   // visitor could previously read the whole home page without learning that
   // injury and pain is most of what the clinic does. The name was decorative.
+  // Since 30 Nov 2026 the home page section under the tagline is "about us"
+  // (owner); injury and pain is reached from the header, checked below.
   await page.goto("/");
-  await expect(page.locator("main")).toContainText("We are called Recover");
-  await expect(page.locator('main a[href="/injury-and-pain"]').first()).toBeVisible();
+  await expect(page.locator("#recovery")).toContainText("locally owned imaging practice");
 
   await page.goto("/injury-and-pain");
   const body = await page.locator("main").innerText();
 
   // Who it is for, in plain language rather than modality names.
   for (const reason of [
-    "Hurt at work",
+    "WorkCover",
     "Sporting and weekend injuries",
     "Pain that has not settled",
     "After a car accident",
@@ -1250,15 +1341,29 @@ test("My Health Record is explained before it can surprise anyone", async ({
   await expect(page.locator('main a[href="/legal/privacy"]').first()).toBeVisible();
 });
 
-test("we ask for reviews but never publish one", async ({ page }) => {
-  // Asking is permitted. Publishing is not, under AHPRA s133. The distinction
-  // is the entire reason there is no widget on this site.
+test("home page reviews are service reviews, never clinical claims", async ({ page }) => {
+  // AHPRA s133: a review about clinical outcomes is a testimonial; one about
+  // service, staff, booking or the premises is not. Checks the published copy.
+  const { googleReviews, CLINICAL_CLAIM } = await import("../src/lib/reviews");
+  for (const r of googleReviews) {
+    expect(r.text, `clinical claim in review ${r.id}`).not.toMatch(CLINICAL_CLAIM);
+  }
+  await page.goto("/");
+  const section = page.locator("section[aria-labelledby=reviews-heading]");
+  await expect(section).toContainText("Google reviews");
+  expect(await page.content()).not.toContain("aggregateRating");
+});
+
+test("we ask for reviews, and only the home page shows any", async ({ page }) => {
+  // Asking is always permitted. Since 29 Nov 2026 the home page also shows
+  // service-only Google reviews and the listing score (owner's request); the
+  // other pages still quote neither.
   await page.goto("/contact");
   const link = page.locator('main a[href*="cid="]', { hasText: /review/i });
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute("rel", /noopener/);
 
-  for (const path of ["/", "/contact", "/our-team", "/about", "/referrers"]) {
+  for (const path of ["/contact", "/our-team", "/about", "/referrers"]) {
     await page.goto(path);
     const body = await page.locator("body").innerText();
     expect(body, `${path} quotes a rating`).not.toMatch(
@@ -1280,22 +1385,18 @@ test("the privacy notice is reachable at the point of collection", async ({
   const links = page.locator('a[href="/legal/privacy"]');
   expect(await links.count(), "contact page should link it more than once").toBeGreaterThan(2);
 
-  // Specifically beside the upload field, above the submit button.
-  const upload = page.locator('input[name="referral"]');
-  const notice = await upload.evaluate((el) => {
-    const field = el.closest("div")?.parentElement;
-    return field?.textContent ?? "";
-  });
-  expect(notice.toLowerCase(), "no privacy notice at the upload field").toContain(
-    "health information",
-  );
+  // Specifically beside the upload field. Since the booking journey (30 Nov
+  // 2026) that is the referral step, which comes before the send step, so the
+  // notice is always read before anything can be submitted.
+  const referralStep = page.locator("fieldset", { has: page.locator('input[name="referral"]') });
+  await expect(referralStep).toContainText("health information");
+  await expect(referralStep.locator('a[href="/legal/privacy"]')).toHaveCount(1);
 
-  const submitTop = await page
-    .locator('button[type="submit"]')
-    .evaluate((e) => e.getBoundingClientRect().top);
-  const noticeTop = await page
-    .locator('a[href="/legal/privacy"]')
-    .first()
-    .evaluate((e) => e.getBoundingClientRect().top);
-  expect(noticeTop, "the notice must sit above the submit button").toBeLessThan(submitTop);
+  const order = await page.evaluate(() => {
+    const steps = [...document.querySelectorAll("form fieldset")];
+    const ref = steps.findIndex((f) => f.querySelector('input[name="referral"]'));
+    const send = steps.findIndex((f) => f.querySelector('button[type="submit"]'));
+    return { ref, send };
+  });
+  expect(order.ref, "the referral step must come before the send step").toBeLessThan(order.send);
 });

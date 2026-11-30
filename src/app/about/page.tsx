@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { clinic, team, modalities, REPORT_TURNAROUND } from "@/lib/clinic";
+import { clinic, team, modalities, REPORT_TURNAROUND, countOf } from "@/lib/clinic";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
@@ -193,7 +193,7 @@ export default function AboutPage() {
               </h2>
               <p className="mt-6 max-w-[48ch] text-pretty leading-[1.65] text-fg-muted">
                 Your scan is performed by {team.sonographerCount} sonographers
-                and {team.radiographers.length} radiographers, and reported by
+                and {countOf(team.radiographers.length, "radiographer")}, and reported by
                 radiologists, the specialist doctors trained to read the images.
                 The same radiologists perform the image guided injections on our
                 procedure days.

@@ -22,8 +22,6 @@ export const metadata: Metadata = {
  * marketing copy anywhere on this page.
  */
 export default function PatientInformationPage() {
-  const safetyItems = modalities.filter((m) => m.mustKnow);
-
   const faqs = [
     {
       q: "What should I bring?",
@@ -86,29 +84,6 @@ export default function PatientInformationPage() {
           </nav>
         </Section>
 
-        {/* Safety first, separated so it cannot be skimmed past. */}
-        {safetyItems.length > 0 ? (
-          <Section tone="raised" className="border-y border-[var(--card-border)]">
-            <h2 className="text-[0.8rem] font-semibold tracking-[0.01em] text-accent">
-              Tell us before your scan
-            </h2>
-            <ul className="mt-6 space-y-4">
-              {safetyItems.map((m) => (
-                <li
-                  key={m.slug}
-                  className="max-w-[62ch] border-l-4 border-accent pl-6 text-pretty text-[1.1rem] leading-[1.5] text-fg"
-                >
-                  {m.mustKnow}
-                </li>
-              ))}
-              <li className="max-w-[62ch] border-l-4 border-accent pl-6 text-pretty text-[1.1rem] leading-[1.5] text-fg">
-                Tell us if you have had a reaction to contrast before, or if you
-                have kidney problems, before a CT with contrast.
-              </li>
-            </ul>
-          </Section>
-        ) : null}
-
         {modalities.map((m, i) => (
           <Section
             key={m.slug}
@@ -128,10 +103,29 @@ export default function PatientInformationPage() {
                   href={`/${m.slug}`}
                   className="mt-5 inline-flex min-h-[44px] items-center gap-2 text-[0.97rem] font-semibold text-accent hover:underline"
                 >
-                  About {m.name.toLowerCase()} <span aria-hidden>&rarr;</span>
+                  About {m.slug === "ct" ? "CT" : m.name.toLowerCase()} <span aria-hidden>&rarr;</span>
                 </Link>
               </div>
 
+              <div>
+              {/* The safety point for this scan, inside its own section and
+                  above its preparation steps (owner, 30 Nov 2026), so it is
+                  read by the person it applies to rather than as a list of
+                  warnings at the top of the page. Still highlighted, so it
+                  cannot be skimmed past. */}
+              {m.mustKnow ? (
+                <div
+                  role="note"
+                  className="mb-6 max-w-[62ch] rounded-[var(--radius-md)] border-l-4 border-accent bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] px-5 py-4"
+                >
+                  <p className="text-[0.8rem] font-semibold tracking-[0.01em] text-accent">
+                    Tell us before your scan
+                  </p>
+                  <p className="mt-1.5 text-pretty text-[1.05rem] leading-[1.5] text-fg">
+                    {m.mustKnow}
+                  </p>
+                </div>
+              ) : null}
               <dl className="divide-y divide-[var(--card-border)] border-y border-[var(--card-border)]">
                 {m.preparation.map((p) => (
                   <div key={p.label} className="py-6">
@@ -145,6 +139,7 @@ export default function PatientInformationPage() {
                   </div>
                 ))}
               </dl>
+              </div>
             </div>
           </Section>
         ))}

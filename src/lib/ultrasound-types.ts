@@ -1,5 +1,6 @@
 /**
- * The four kinds of ultrasound, each as its own page.
+ * The kinds of ultrasound, each as its own page (female health and paediatric
+ * added by the owner, 30 Nov 2026).
  *
  * WHY THESE EXIST. Ultrasound is the practice's specialty and it was one page
  * with four bullet points. A patient referred for a shoulder scan and a patient
@@ -139,6 +140,54 @@ export const ultrasoundTypes: UltrasoundType[] = [
       "You may be asked to hold your breath briefly, which moves the organs into a better position.",
     ],
     preparationLabel: "Abdominal",
+  },
+  {
+    // Scope is exactly what the practice confirmed (clinic.ts, 30 Nov 2026):
+    // pelvic, endometriosis, adenomyosis and pelvic floor. Nothing else added.
+    slug: "female-health",
+    name: "Female health",
+    alsoCalled: "Pelvic ultrasound",
+    summary:
+      "Ultrasound of the uterus, ovaries and pelvic floor, including endometriosis and adenomyosis assessment.",
+    whatItIs:
+      "Female pelvic ultrasound looks at the uterus, the ovaries and the structures around them. It uses no radiation and shows soft tissue and fluid clearly, which is why it is usually the first imaging a doctor orders for pelvic symptoms. Our sonographers are qualified in the complex pelvic studies too, including endometriosis assessment and pelvic floor imaging, so these do not need a trip to a city centre.",
+    usedFor: [
+      "Pelvic pain and painful periods",
+      "Heavy or irregular bleeding",
+      "Endometriosis assessment",
+      "Adenomyosis",
+      "Ovarian cysts and other findings that need a closer look",
+      "Pelvic floor assessment",
+    ],
+    whatToExpect: [
+      "Most pelvic scans start on the lower abdomen with gel, which needs a full bladder. Check the preparation below when you book.",
+      "Some pelvic studies are done internally, because that gives a much clearer picture. If that applies it is explained first and only done with your consent, and you can say no.",
+      "You are welcome to bring a support person with you.",
+      "The sonographer performs the scan; the radiologist writes the report. Results go to your referring doctor.",
+    ],
+    preparationLabel: "Renal and pelvic",
+  },
+  {
+    // Only hips were confirmed by the practice. Paediatric skull and other
+    // named paediatric studies stay off until the practice confirms them.
+    slug: "paediatric",
+    name: "Paediatric",
+    alsoCalled: "Children's ultrasound",
+    summary:
+      "Ultrasound for babies and children, including baby hip scans. No radiation.",
+    whatItIs:
+      "Paediatric ultrasound is ultrasound adapted for babies and children. Because it uses sound waves rather than radiation, it is the gentlest way to image a child, and it can be repeated safely if your doctor needs to follow something over time. A common reason we see babies is a hip scan, which checks that the hip joint is forming properly.",
+    usedFor: [
+      "Baby hip scans, to check the hip joint is developing normally",
+      "Other ultrasound studies your child's doctor refers for",
+    ],
+    whatToExpect: [
+      "A parent or carer stays with your child for the whole scan.",
+      "Warm gel is applied and the probe is moved gently over the skin. It does not hurt.",
+      "For babies, a feed just before or during the scan often helps them settle. Bring a bottle, dummy or whatever comforts them.",
+      "For older children, a favourite toy or a tablet to watch can help them stay still.",
+    ],
+    preparationLabel: "Musculoskeletal, vascular and soft tissue",
   },
 ];
 

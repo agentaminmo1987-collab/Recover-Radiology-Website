@@ -3,11 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   clinic, team, modalities, billing, referrerGuidance,
-  ORIGIN, MSK, SAME_DAY, CAPACITY, REFERRING, SCAN_CAPABILITY, REPORT_TURNAROUND,
+  ORIGIN, MSK, SAME_DAY, CAPACITY, REFERRING, SCAN_CAPABILITY, REPORT_TURNAROUND, countOf, pluralOf,
+  billingLabel,
 } from "@/lib/clinic";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
+import { serviceIcons } from "@/components/service-icons";
+import { PartnersStrip } from "@/components/sections/partners-strip";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { StickySection } from "@/components/sticky-section";
 import { Section, Card, ButtonLink, CallButton } from "@/components/ui";
@@ -79,9 +82,6 @@ const reasons = [
 ];
 
 export default function ReferrersPage() {
-  const billingLabel = (b: string) =>
-    b === "yes" ? "Bulk billed" : b === "mostly" ? "Usually bulk billed" : "Bulk billed, with exceptions";
-
   return (
     <>
       <SiteHeader />
@@ -138,7 +138,7 @@ export default function ReferrersPage() {
               {[
                 [String(team.sonographerCount), "Sonographers"],
                 [team.combinedExperienceDisplay, "Combined experience"],
-                [String(team.radiographerCount), "Radiographers"],
+                [String(team.radiographerCount), pluralOf(team.radiographerCount, "Radiographer")],
                 [REPORT_TURNAROUND, "Ultrasound reports"],
               ].map(([v, l], i) => (
                 <div key={l} style={{ "--i": i } as React.CSSProperties}>
@@ -158,12 +158,12 @@ export default function ReferrersPage() {
             </p>
             <p className="text-pretty leading-[1.7] text-fg-muted">
               Imaging is performed by {team.sonographerCount} sonographers and{" "}
-              {team.radiographerCount} radiographers, none of them junior, and
+              {countOf(team.radiographerCount, "radiographer")}, and
               reported by radiologists who also perform the image guided
               procedures on our dedicated procedure days.
             </p>
             <p className="text-pretty leading-[1.7] text-fg-muted">
-              Our Chief Sonographer is also Head Sonographer at the Royal
+              Our Head of Ultrasound is also Head Sonographer at the Royal
               Adelaide Hospital, and hand picked the sonography team.
             </p>
           </div>
@@ -246,7 +246,7 @@ export default function ReferrersPage() {
               ))}
             </ul>
             <p className="mt-6 border-t border-[var(--card-border)] pt-5 text-pretty leading-[1.65] text-fg-muted">
-              Our Chief Sonographer, Matt Le, is also Head Sonographer at the
+              Our Head of Ultrasound, Matt Le, is also Head Sonographer at the
               Royal Adelaide Hospital and hand picked this team.
             </p>
           </div>
@@ -356,19 +356,34 @@ export default function ReferrersPage() {
               <li key={m.slug} style={{ "--i": i, "--hl-to": "var(--fg)" } as React.CSSProperties}>
                 <Link href={`/${m.slug}`} className="group block">
                   <Card className="transition-colors group-hover:border-accent">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                      <h3 className="rr-hl__title text-[1.2rem] font-semibold tracking-[-0.01em]">
-                        {m.name}
+                    {/* Tag on the right at every width (owner, 30 Nov 2026);
+                        a long name wraps instead of pushing it down. */}
+                    <div className="flex items-center justify-between gap-3 sm:gap-6">
+                      <h3 className="rr-hl__title flex min-w-0 items-center gap-2 text-[1.1rem] font-semibold tracking-[-0.01em] sm:gap-3 sm:text-[1.2rem]">
+                        {/* Same icons as the home page's service cards
+                            (owner, 30 Nov 2026). */}
                         <span
                           aria-hidden
-                          className="ml-2 inline-block text-accent transition-transform group-hover:translate-x-1"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-accent sm:h-10 sm:w-10"
                         >
-                          &rarr;
+                          {(() => {
+                            const Icon = serviceIcons[m.slug];
+                            return <Icon className="h-5 w-5 sm:h-[22px] sm:w-[22px]" />;
+                          })()}
+                        </span>
+                        <span className="min-w-0 [overflow-wrap:anywhere]">
+                          {m.name}
+                          <span
+                            aria-hidden
+                            className="ml-2 hidden text-accent transition-transform group-hover:translate-x-1 sm:inline-block"
+                          >
+                            &rarr;
+                          </span>
                         </span>
                       </h3>
                       <span
                         className={
-                          "shrink-0 rounded-[var(--radius-pill)] border px-3 py-1 text-[0.8rem] font-semibold " +
+                          "max-w-[5.5rem] shrink-0 rounded-[0.9rem] border px-2.5 py-1 text-center text-[0.72rem] font-semibold leading-tight sm:max-w-none sm:whitespace-nowrap sm:rounded-[var(--radius-pill)] sm:px-3 sm:text-[0.8rem] " +
                           (m.bulkBilled === "yes"
                             ? "border-accent text-accent"
                             : "border-[var(--border-strong)] text-fg-muted")
@@ -379,20 +394,16 @@ export default function ReferrersPage() {
                     </div>
                     <span aria-hidden className="rr-hl__rule mt-3 block h-px w-full" />
                     <p className="mt-3 max-w-[56ch] text-pretty leading-[1.6] text-fg-muted">
-                      {m.summary}
+                      {m.referrerSummary ?? m.summary}
                     </p>
-                    <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[0.9rem]">
-                      <div className="flex gap-2">
-                        <dt className="text-fg-subtle">Time</dt>
-                        <dd className="tabular text-fg">{m.duration}</dd>
-                      </div>
-                      {m.bulkBilledNote ? (
-                        <div className="flex gap-2">
-                          <dt className="text-fg-subtle">Note</dt>
-                          <dd className="text-fg">{m.bulkBilledNote}</dd>
-                        </div>
-                      ) : null}
-                    </dl>
+                    {/* No appointment times here (owner, 30 Nov 2026): referring
+                        doctors do not need them. Patient pages keep them. */}
+                    {m.bulkBilledNote ? (
+                      <p className="mt-4 flex gap-2 text-[0.9rem]">
+                        <span className="text-fg-subtle">Note</span>
+                        <span className="text-fg">{m.bulkBilledNote}</span>
+                      </p>
+                    ) : null}
                   </Card>
                 </Link>
               </li>
@@ -533,10 +544,13 @@ export default function ReferrersPage() {
               Image portal
             </ButtonLink>
             <ButtonLink href="/contact" size="lg" variant="ghost">
-              Send an enquiry
+              Book a scan
             </ButtonLink>
           </div>
         </Section>
+
+        {/* Major vendors, at the very bottom (owner, 30 Nov 2026). */}
+        <PartnersStrip />
       </main>
       <SiteFooter />
       <BookingBar />

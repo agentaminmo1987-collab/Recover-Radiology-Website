@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   // it mid-sentence, losing the report turnaround, which is the strongest
   // differentiator in the whole description.
   description:
-    "Bulk billed ultrasound, CT, X-ray and image guided procedures in Morphett Vale. Reports to your doctor in 24 to 48 hours. Call 08 7081 3078.",
+    "Bulk billed ultrasound, CT, X-ray and image guided procedures in Morphett Vale. Reports to your doctor within 24 hours. Call 08 7081 3078.",
   applicationName: clinic.name,
   alternates: { canonical: "/" },
   openGraph: {

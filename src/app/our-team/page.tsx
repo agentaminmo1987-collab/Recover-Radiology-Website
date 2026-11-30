@@ -82,24 +82,58 @@ function PersonCard({
   name,
   role,
   credentials,
+  photo,
 }: {
   name: string;
   role: string;
   credentials?: readonly string[];
+  photo?: string;
 }) {
+  const initials = name
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2);
   return (
-    <li className="rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-[var(--card-bg)] p-5">
-      <p className="text-[1.15rem] font-semibold tracking-[-0.01em]">{name}</p>
-      <p className="mt-1.5 text-[0.88rem] text-fg-subtle">{role}</p>
-      {credentials?.length ? (
-        <ul className="mt-3 space-y-1 border-t border-[var(--card-border)] pt-3">
-          {credentials.map((c) => (
-            <li key={c} className="text-[0.82rem] leading-[1.4] text-fg-subtle">
-              {c}
-            </li>
-          ))}
-        </ul>
-      ) : null}
+    <li className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-[var(--card-bg)]">
+      {/* Portrait from the practice's own staff shoot, or initials on the same
+          tile so a row with and without photos stays even. */}
+      <div className="aspect-[4/5] bg-surface-sunken">
+        {photo ? (
+          <picture>
+            <source type="image/avif" srcSet={`${photo}-400.avif`} />
+            <img
+              src={`${photo}-400.webp`}
+              alt={`${name}, ${role} at Recover Radiology`}
+              width={400}
+              height={500}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </picture>
+        ) : (
+          <div
+            aria-hidden
+            className="flex h-full w-full items-center justify-center text-[2rem] font-semibold tracking-[-0.02em] text-fg-subtle"
+          >
+            {initials}
+          </div>
+        )}
+      </div>
+      <div className="p-5">
+        <p className="text-[1.15rem] font-semibold tracking-[-0.01em]">{name}</p>
+        <p className="mt-1.5 text-[0.88rem] text-fg-subtle">{role}</p>
+        {credentials?.length ? (
+          <ul className="mt-3 space-y-1 border-t border-[var(--card-border)] pt-3">
+            {credentials.map((c) => (
+              <li key={c} className="text-[0.82rem] leading-[1.4] text-fg-subtle">
+                {c}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </li>
   );
 }
@@ -255,6 +289,7 @@ export default function OurTeamPage() {
                   name={s.name}
                   role={s.role}
                   credentials={"credentials" in s ? s.credentials : undefined}
+                  photo={"photo" in s ? s.photo : undefined}
                 />
               ))}
             </ul>
@@ -292,7 +327,7 @@ export default function OurTeamPage() {
 
             <ul className="grid gap-4 sm:grid-cols-2 lg:content-start">
               {team.radiographers.map((r) => (
-                <PersonCard key={r.name} name={r.name} role={r.role} />
+                <PersonCard key={r.name} name={r.name} role={r.role} photo={r.photo} />
               ))}
             </ul>
           </div>
@@ -317,33 +352,25 @@ export default function OurTeamPage() {
                   Billing
                 </ButtonLink>
               </div>
-
-              <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-                <PersonCard
-                  name={team.practiceManager.name}
-                  role={team.practiceManager.role}
-                />
-                <PersonCard
-                  name={team.clericalLead.name}
-                  role={team.clericalLead.role}
-                />
-                {team.clerical.map((c) => (
-                  <PersonCard key={c.name} name={c.name} role="Clerical" />
-                ))}
-              </ul>
             </div>
 
-            <figure>
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)]">
-                <Image
-                  src="/img/clinic/reception-1600.avif"
-                  alt="The reception desk and waiting area at Recover Radiology"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-              </div>
-            </figure>
+            {/* Headshots only, owner's request 29 Nov 2026 (the reception
+                photograph that sat here is gone). */}
+            <ul className="grid grid-cols-2 gap-4 lg:content-start">
+              <PersonCard
+                name={team.practiceManager.name}
+                role={team.practiceManager.role}
+                photo={team.practiceManager.photo}
+              />
+              <PersonCard
+                name={team.clericalLead.name}
+                role={team.clericalLead.role}
+                photo={team.clericalLead.photo}
+              />
+              {team.clerical.map((c) => (
+                <PersonCard key={c.name} name={c.name} role="Clerical" photo={c.photo} />
+              ))}
+            </ul>
           </div>
         </Section>
 

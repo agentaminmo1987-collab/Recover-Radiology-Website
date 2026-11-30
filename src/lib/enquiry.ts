@@ -44,7 +44,7 @@ export const enquirySchema = z.object({
     .max(40),
   email: z.email("Check the email address.").max(200).or(z.literal("")),
   service: z
-    .enum(["ultrasound", "ct", "x-ray", "interventional", "not-sure"])
+    .enum(["ultrasound", "ct", "x-ray", "interventional", "not-sure", "general"])
     .default("not-sure"),
   preferredDate: preferredDate.default(""),
   /**
@@ -60,6 +60,11 @@ export const enquirySchema = z.object({
   website: z.string().max(0).optional().default(""),
   /** Milliseconds since the form mounted. Bots submit near-instantly. */
   startedAt: z.coerce.number().int().nonnegative().default(0),
+}).superRefine((v, ctx) => {
+  // A general enquiry (owner, 30 Nov 2026) is only its message, so it needs one.
+  if (v.service === "general" && v.message.length < 2) {
+    ctx.addIssue({ code: "custom", path: ["message"], message: "Tell us what your enquiry is about." });
+  }
 });
 
 export type EnquiryInput = z.infer<typeof enquirySchema>;

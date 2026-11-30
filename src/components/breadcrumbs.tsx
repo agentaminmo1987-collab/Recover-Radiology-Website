@@ -62,7 +62,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
               {c.href ? (
                 <Link
                   href={c.href}
-                  className="inline-flex min-h-[32px] items-center rounded-[var(--radius-sm)] transition-colors hover:text-accent"
+                  className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] sm:min-h-[32px] transition-colors hover:text-accent"
                 >
                   {c.label}
                 </Link>

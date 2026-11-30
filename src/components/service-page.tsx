@@ -209,7 +209,7 @@ function billingPhrase(slug: ModalitySlug): string {
     case "x-ray":
       return "Bulk billed X-ray";
     case "ct":
-      return "Usually bulk billed CT";
+      return "Bulk billed CT";
     case "ultrasound":
       return "Bulk billed ultrasound, except obstetric";
     case "interventional":
@@ -247,7 +247,7 @@ function BillingLine({ slug }: { slug: ModalitySlug }) {
   if (m.bulkBilled === "mostly") return <>Usually bulk billed.</>;
   return (
     <>
-      Bulk billed, with exceptions. {m.bulkBilledNote}
+      Mostly bulk billed. {m.bulkBilledNote}
     </>
   );
 }

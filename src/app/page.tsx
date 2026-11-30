@@ -7,8 +7,9 @@ import { Services } from "@/components/sections/services";
 import { Recovery } from "@/components/sections/recovery";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Billing } from "@/components/sections/billing";
-import { Credibility } from "@/components/sections/credibility";
 import { LocationBook } from "@/components/sections/location-book";
+import { GoogleReviews } from "@/components/sections/google-reviews";
+import { ReceptionPhoto } from "@/components/sections/reception-photo";
 
 /**
  * The landing page, §6 items 1 to 9 in order.
@@ -25,14 +26,14 @@ export default function Home() {
       <main id="main" className="pb-[88px] sm:pb-0">
         <Hero />
         <TrustBand />
+        <ReceptionPhoto />
         <Services />
-        {/* Directly after the services grid, which is the right moment: the
-            reader has just seen what equipment exists, and this answers "so
-            which of those is for me". */}
+        {/* Owner's order, 30 Nov 2026 (latest): injury, cost, how it works,
+            then the Google reviews just before booking. */}
         <Recovery />
-        <HowItWorks />
         <Billing />
-        <Credibility />
+        <HowItWorks />
+        <GoogleReviews />
         <LocationBook />
       </main>
       <SiteFooter />

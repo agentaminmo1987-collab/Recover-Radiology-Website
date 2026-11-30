@@ -1,4 +1,4 @@
-import { clinic, modalities, billing, team, REPORT_TURNAROUND, SAME_DAY } from "@/lib/clinic";
+import { clinic, modalities, billing, team, REPORT_TURNAROUND, SAME_DAY, countOf } from "@/lib/clinic";
 
 /**
  * llms.txt
@@ -30,7 +30,7 @@ function body(): string {
           ? "Bulk billed."
           : m.bulkBilled === "mostly"
             ? "Usually bulk billed."
-            : `Bulk billed, with exceptions. ${m.bulkBilledNote ?? ""}`.trim();
+            : `Mostly bulk billed. ${m.bulkBilledNote ?? ""}`.trim();
       const prep = m.preparation
         .map((p) => `    - ${p.label}: ${p.instruction}`)
         .join("\n");
@@ -90,7 +90,7 @@ A radiologist reports the images and sends the result to the referring doctor, w
 ## Team
 
 - ${team.sonographerCount} sonographers with ${team.combinedExperience}
-- ${team.radiographers.length} radiographers, who perform X-ray and CT
+- ${countOf(team.radiographers.length, "radiographer")}, who perform X-ray and CT
 - Practice Manager: ${team.practiceManager.name}
 - Imaging is reported by radiologists, who also perform the interventional procedures
 

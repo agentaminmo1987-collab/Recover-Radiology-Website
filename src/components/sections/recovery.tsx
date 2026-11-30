@@ -1,84 +1,60 @@
-import Link from "next/link";
-import { RECOVERY, MSK, team } from "@/lib/clinic";
-import { Section, SectionLabel, ButtonLink } from "@/components/ui";
+import { clinic } from "@/lib/clinic";
+import { Section } from "@/components/ui";
 
 /**
- * The recovery section, on the home page.
- *
- * WHY IT IS HERE. The practice is called Recover and the tagline is about
- * recovery, but a visitor could read the entire home page and never learn that
- * injury and pain is most of what the clinic does. The name was decorative.
- *
- * It sits directly after the four services, which is the right moment: the
- * reader has just seen what equipment exists, and this answers "so which of
- * those is for me". It does not repeat the service cards; it reframes them
- * around a problem.
- *
- * Deliberately quiet in register. The audience is someone whose back has hurt
- * for six months, not someone shopping for a premium experience, and the
- * competitor already owns the "excellence" adjectives. Facts and plain language
- * do more work here, and AHPRA section 133 rules out the alternative anyway.
+ * About us, under the practice's tagline (owner, 30 Nov 2026). Was the injury
+ * and pain summary; now who we are and why we exist. Wording drawn from the
+ * current live site (patient centred care, local to Morphett Vale, everything
+ * on site, accessible billing and appointments) and the practice's origin in
+ * ORIGIN, without the live site's superlatives, which AHPRA section 133 rules
+ * out ("unmatched", "expert").
  */
+const values = [
+  {
+    title: "Care first",
+    body: "Comfort, clear communication and respect at every step, so you feel informed and at ease during your visit.",
+  },
+  {
+    title: "Close to home",
+    body: "Ultrasound, CT, X-ray and image guided procedures under one roof in Morphett Vale, so you are not sent across town.",
+  },
+  {
+    title: "Within reach",
+    body: "Most services are bulk billed, with same or next day appointments for most scans.",
+  },
+];
+
 export function Recovery() {
   return (
-    <Section id="recovery" tone="sunken" className="border-y border-[var(--card-border)]">
-      <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-        <div>
-          <SectionLabel>Injury and pain</SectionLabel>
-          <h2 className="mt-4 max-w-[16ch] text-balance text-[clamp(1.8rem,3.8vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
-            We are called Recover for a reason
+    <Section id="recovery">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+        <div className="max-w-[46rem]">
+          <h2 className="max-w-[16ch] text-balance text-[clamp(1.8rem,3.8vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
+            {clinic.tagline}
           </h2>
-          <p className="mt-6 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
-            Most of what we do is finding out why something hurts, and then
-            helping to settle it. Work injuries, sporting injuries, and pain that
-            has been there long enough that you have stopped mentioning it.
+          <p className="mt-6 max-w-[52ch] text-pretty text-[1.1rem] leading-[1.6] text-fg-muted">
+            Recover Radiology is a locally owned imaging practice in{" "}
+            {clinic.address.suburb}, here for {clinic.serviceArea}. We began by
+            providing imaging for the urgent care clinic at Morphett Vale, where the
+            patient is with the doctor now and the answer changes what happens
+            next. That still sets how we work: clear images, quickly, from
+            people who take the time to look after you.
           </p>
-          <p className="mt-4 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
-            {MSK.short} We also perform image guided injections on site, so
-            finding the problem and treating it do not need two referrals.
-            Between our {team.sonographerCount} sonographers there is{" "}
-            {team.combinedExperience.toLowerCase()}.
-          </p>
-          <div className="mt-8">
-            <ButtonLink href="/injury-and-pain" size="lg">
-              Injury and pain imaging
-            </ButtonLink>
-          </div>
         </div>
 
-        {/* The four reasons, as a plain list rather than cards. The section
-            beside it is already card-heavy, and a list reads faster when every
-            item is a sentence about the reader. */}
-        {/* rr-clip-lg, never overflow-hidden. overflow-hidden makes this a
-            scroll container, which freezes the view() timelines on the
-            highlight rules inside it. Caught by the guard test, having been
-            copied straight from the services grid before that grid was fixed. */}
-        <ul className="rr-clip-lg grid gap-px rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-[var(--card-border)] sm:grid-cols-2">
-          {RECOVERY.reasons.map((r, i) => (
-            <li
-              key={r.title}
-              style={{ "--i": i, "--hl-to": "var(--fg)" } as React.CSSProperties}
-              className="bg-[var(--card-bg)] p-6"
-            >
-              <h3 className="rr-hl__title text-[1.05rem] font-semibold tracking-[-0.01em]">
-                {r.title}
+        <ul className="grid gap-6 self-center">
+          {values.map((v) => (
+            <li key={v.title} className="border-l-2 border-accent pl-5">
+              <h3 className="text-[1.1rem] font-semibold tracking-[-0.01em] text-fg">
+                {v.title}
               </h3>
-              <span aria-hidden className="rr-hl__rule mt-3 block h-px w-full" />
-              <p className="mt-3 text-pretty text-[0.92rem] leading-[1.55] text-fg-muted">
-                {r.body}
+              <p className="mt-1.5 text-pretty text-[0.98rem] leading-[1.55] text-fg-muted">
+                {v.body}
               </p>
             </li>
           ))}
         </ul>
       </div>
-
-      <p className="mt-10 text-[0.97rem] text-fg-subtle">
-        Hurt at work or in a car accident?{" "}
-        <Link href="/injury-and-pain" className="text-accent hover:underline">
-          We bill ReturnToWorkSA and motor vehicle claims directly
-        </Link>
-        .
-      </p>
     </Section>
   );
 }

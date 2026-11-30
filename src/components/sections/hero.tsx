@@ -1,7 +1,11 @@
 import { clinic, REPORT_TURNAROUND } from "@/lib/clinic";
 import { ButtonLink , CallButton} from "@/components/ui";
+import { GoogleRatingBadge } from "@/components/sections/google-reviews";
 import { HeroLogo } from "@/components/hero-logo";
 import { HeroVideo } from "@/components/hero-video";
+import Link from "next/link";
+import { HeroSkip } from "@/components/hero-skip";
+import { HeroTicker } from "@/components/hero-ticker";
 
 /**
  * Hero.
@@ -47,7 +51,7 @@ export function Hero() {
         className="absolute inset-0 z-0 xl:hidden"
         style={{
           background:
-            "linear-gradient(to right, color-mix(in srgb, var(--surface) 93%, transparent) 0%, color-mix(in srgb, var(--surface) 92%, transparent) 70%, color-mix(in srgb, var(--surface) 84%, transparent) 88%, color-mix(in srgb, var(--surface) 58%, transparent) 100%)",
+            "linear-gradient(to right, color-mix(in srgb, var(--surface) 82%, transparent) 0%, color-mix(in srgb, var(--surface) 80%, transparent) 70%, color-mix(in srgb, var(--surface) 70%, transparent) 88%, color-mix(in srgb, var(--surface) 45%, transparent) 100%)",
         }}
       />
 
@@ -59,7 +63,7 @@ export function Hero() {
         className="absolute inset-0 z-0 hidden xl:block"
         style={{
           background:
-            "linear-gradient(to right, color-mix(in srgb, var(--surface) 84%, transparent) 0%, color-mix(in srgb, var(--surface) 82%, transparent) 42%, color-mix(in srgb, var(--surface) 72%, transparent) 54%, color-mix(in srgb, var(--surface) 32%, transparent) 66%, transparent 82%)",
+            "linear-gradient(to right, color-mix(in srgb, var(--surface) 78%, transparent) 0%, color-mix(in srgb, var(--surface) 76%, transparent) 42%, color-mix(in srgb, var(--surface) 64%, transparent) 54%, color-mix(in srgb, var(--surface) 26%, transparent) 66%, transparent 80%)",
         }}
       />
       {/* Soft lift at the base so the section hands over to the trust band
@@ -73,25 +77,39 @@ export function Hero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 py-7 [@media(max-height:620px)]:py-4 sm:py-10 md:px-10 md:py-[var(--rr-space-2xl)]">
+      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 py-7 max-sm:pb-28 [@media(max-height:620px)]:py-4 sm:py-10 md:px-10 md:py-[var(--rr-space-2xl)]">
+        {/* Entrance: the video plays alone for a moment, then each block fades
+            up in turn (owner, 30 Nov 2026). Touch, scroll or a key shows it
+            all at once (HeroSkip). See .rr-hero-in in globals.css. */}
+        <HeroSkip />
         <div className="max-w-[36rem]">
-          <HeroLogo />
+          <div className="rr-hero-in" style={{ "--d": 0 } as React.CSSProperties}>
+            <HeroLogo />
+          </div>
 
-          <p className="mt-6 text-[0.95rem] font-medium tracking-[0.01em] text-accent [@media(max-height:620px)]:mt-4 md:mt-9">
-            {clinic.address.suburb} {clinic.address.state} &middot; Bulk billed
-          </p>
-
-          <h1 className="mt-4 text-balance md:mt-5 text-[clamp(2rem,7.4vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-            {clinic.tagline}
+          <h1 style={{ "--d": 1 } as React.CSSProperties} className="rr-hero-in mt-6 text-balance [@media(max-height:620px)]:mt-4 md:mt-9 text-[clamp(2rem,7.4vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
+            {clinic.heroTitle}
           </h1>
 
-          <p className="mt-5 text-pretty text-[1.02rem] leading-[1.45] text-fg-muted sm:text-[1.08rem] sm:leading-[1.5] md:mt-7 md:text-[1.3rem]">
-            Ultrasound, CT, X-ray and image guided procedures in{" "}
-            {clinic.address.suburb}. Most services are bulk billed, and your
-            report reaches your doctor within {REPORT_TURNAROUND}.
+          {/* Phones only for now (owner, 30 Nov 2026: mobile first, leave
+              desktop; "strip back the text, just list the services"). Bulk
+              billing and same day sit in the trust band straight below. */}
+          {/* Each service is a link to its page; on hover it grows a little,
+              goes bolder and turns green (owner, 30 Nov 2026). All sizes. */}
+          {/* Split-flap board: services (as links), then bulk billing, then
+              same day appointments (owner, 30 Nov 2026). See HeroTicker. */}
+          <HeroTicker
+            style={{ "--d": 2 } as React.CSSProperties}
+            className="rr-hero-in mt-5 text-[clamp(0.8rem,4vw,1.05rem)] font-medium text-fg-muted md:mt-7 md:text-[1.25rem]"
+          />
+          <p style={{ "--d": 2 } as React.CSSProperties} className="rr-hero-in mt-3 hidden text-pretty text-fg-muted sm:block sm:text-[1.08rem] sm:leading-[1.5] md:text-[1.3rem]">
+            Most services are bulk billed, and your report reaches your doctor
+            within {REPORT_TURNAROUND}.
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 [@media(max-height:620px)]:mt-5 sm:flex-row sm:items-center md:mt-10">
+          {/* Tablet and desktop only: on phones the fixed BookingBar already
+              carries Call and Book, so repeating them here doubled up. */}
+          <div style={{ "--d": 3 } as React.CSSProperties} className="rr-hero-in mt-7 hidden gap-3 [@media(max-height:620px)]:mt-5 sm:flex sm:flex-row sm:items-center md:mt-10">
             <ButtonLink href="/contact" size="lg" echo>
               Book a scan
             </ButtonLink>
@@ -102,7 +120,9 @@ export function Hero() {
               rest, and the subtle token is the lightest on the ramp: it was
               measuring 4.13 against a 4.5 requirement even at 1440, where
               everything else passed comfortably. */}
-          <p className="tabular mt-5 text-[0.95rem] text-fg-muted md:mt-6">
+          {/* Hidden on phones (owner, 30 Nov 2026): the booking bar already
+              carries the number. */}
+          <p style={{ "--d": 3 } as React.CSSProperties} className="rr-hero-in tabular mt-5 hidden text-[0.95rem] text-fg-muted sm:block md:mt-6">
             Or call{" "}
             <a
               href={clinic.phone.href}
@@ -112,6 +132,22 @@ export function Hero() {
             </a>
             , {clinic.hours.display.toLowerCase()}
           </p>
+
+          <div style={{ "--d": 4 } as React.CSSProperties} className="rr-hero-in hidden sm:block">
+            <GoogleRatingBadge className="mt-5 md:mt-6" />
+          </div>
+        </div>
+      </div>
+
+      {/* Phones: the rating sits smaller, low in the bottom left corner of
+          the hero (owner, 30 Nov 2026). */}
+      <div className="absolute bottom-28 left-6 z-10 origin-bottom-left scale-[0.82] sm:hidden">
+        {/* The entrance animates transform, so it sits on an inner wrapper
+            and cannot undo the scale above. */}
+        {/* --d 1: arrives with the title, so the stars fly in alongside it
+            (owner, 30 Nov 2026). */}
+        <div style={{ "--d": 1 } as React.CSSProperties} className="rr-hero-in">
+          <GoogleRatingBadge flyStars />
         </div>
       </div>
     </section>
