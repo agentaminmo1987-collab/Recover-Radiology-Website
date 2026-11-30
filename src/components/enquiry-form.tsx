@@ -110,8 +110,11 @@ function nextReads(service: string): NextRead[] {
  * come from `team`, so a change there updates this too.
  */
 function leadFor(service: string) {
-  if (service === "ultrasound") return { person: team.sonographers[0], group: "ultrasound team" };
-  if (service === "ct" || service === "x-ray") return { person: team.radiographers[0], group: "radiography team" };
+  // Each opens that team on the Our team page (owner, 30 Nov 2026).
+  if (service === "ultrasound")
+    return { person: team.sonographers[0], group: "ultrasound team", href: "/our-team#sonography" };
+  if (service === "ct" || service === "x-ray")
+    return { person: team.radiographers[0], group: "radiography team", href: "/our-team#radiography" };
   return undefined;
 }
 
@@ -364,7 +367,10 @@ export function EnquiryForm() {
           if (!lead) return null;
           const first = lead.person.name.split(" ")[0];
           return (
-            <div className="mt-6 flex items-center gap-4 rounded-[var(--radius-md)] border border-[var(--card-border)] bg-[var(--card-bg)] p-4">
+            <a
+              href={lead.href}
+              className="group mt-6 flex items-center gap-4 rounded-[var(--radius-md)] border border-[var(--card-border)] bg-[var(--card-bg)] p-4 transition-colors hover:border-accent"
+            >
               <picture className="block h-16 w-16 shrink-0 overflow-hidden rounded-full border border-[var(--card-border)] bg-surface-sunken">
                 <source type="image/avif" srcSet={`${lead.person.photo}-400.avif`} />
                 <img
@@ -382,7 +388,10 @@ export function EnquiryForm() {
                 {first} and the {lead.group} look forward to meeting you and
                 caring for you.
               </p>
-            </div>
+              <span aria-hidden className="ml-auto shrink-0 text-accent transition-transform group-hover:translate-x-1">
+                &rarr;
+              </span>
+            </a>
           );
         })()}
 
@@ -426,13 +435,6 @@ export function EnquiryForm() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-[0.9rem] leading-[1.55] text-fg-subtle">
-            Been here before?{" "}
-            <a href={clinic.writeReviewUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">
-              Leave us a review on Google
-            </a>
-            . It genuinely helps other people in the area find us.
-          </p>
         </div>
       </div>
     );

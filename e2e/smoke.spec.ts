@@ -1113,6 +1113,8 @@ test("the enquiry confirmation sends people somewhere useful", async ({ page }) 
   // 2026), plus the radiography lead and "expect a call from Emily's team".
   await expect(panel).toContainText("Expect a call from Emily's team");
   await expect(page.getByText("look forward to meeting you")).toBeVisible();
+  // The lead's card opens that team on the Our team page.
+  await expect(page.locator('a[href="/our-team#radiography"]')).toBeVisible();
   for (const href of [
     "/x-ray#preparation",
     "/insights/what-does-a-radiographer-do",
@@ -1153,11 +1155,8 @@ test("same day appointments are stated, and always point at the phone", async ({
   await page.goto("/");
   await expect(page.locator("main")).toContainText("Same day appointments");
 
-  await page.goto("/contact");
-  const card = page.locator("main", { hasText: "Need to be seen today?" });
-  await expect(card).toBeVisible();
-  await expect(card).toContainText(PHONE);
-  await expect(card).toContainText("over the phone");
+  // The contact page's "Need to be seen today?" card was removed (owner, 30
+  // Nov 2026); the claim stays on the home and service pages.
 
   // Answered on every service page, not just X-ray. Before this, the only
   // same-day promise on the site was the X-ray walk-in, so a patient needing an

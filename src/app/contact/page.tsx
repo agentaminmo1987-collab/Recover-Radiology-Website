@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { clinic, SAME_DAY } from "@/lib/clinic";
+import { clinic } from "@/lib/clinic";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
@@ -94,75 +94,34 @@ export default function ContactPage() {
                   Open in Maps <span aria-hidden>&rarr;</span>
                 </a>
 
-                {/* The catchment, as real visible content rather than schema
-                    only. Markup a crawler can see but a person cannot is a
-                    liability: it drifts and nobody notices. This is also the
-                    honest version of what the suburb names are for. */}
-                <p className="mt-6 border-t border-[var(--card-border)] pt-5 text-pretty text-[0.92rem] leading-[1.6] text-fg-subtle">
-                  Patients come to us from across {clinic.serviceArea}, including{" "}
-                  {clinic.nearbySuburbs.slice(0, -1).join(", ")} and{" "}
-                  {clinic.nearbySuburbs[clinic.nearbySuburbs.length - 1]}.
-                </p>
               </Card>
 
-              {/* Placed above the walk-in card deliberately. Someone who needs
-                  to be seen today reads down until something says yes, and
-                  before this the first "yes" was X-ray only, so anyone needing
-                  an ultrasound or CT concluded they had to wait. */}
-              <Card>
-                <h2 className="text-[0.8rem] font-semibold tracking-[0.01em] text-fg-subtle">
-                  Need to be seen today?
-                </h2>
-                <p className="mt-4 text-pretty leading-[1.55] text-fg-muted">
-                  {SAME_DAY.long}
-                </p>
-                <p className="mt-5">
-                  <a
-                    href={clinic.phone.href}
-                    className="tabular inline-flex min-h-[44px] items-center gap-2 text-[1.25rem] font-semibold text-accent hover:underline"
-                  >
-                    {clinic.phone.display}
-                  </a>
-                </p>
-                <p className="tabular mt-1 text-[0.9rem] text-fg-subtle">
-                  {clinic.hours.display}
-                </p>
-              </Card>
-
-              {/* Asking for a review is permitted. Publishing reviews is not,
-                  under AHPRA s133, which is why no rating appears anywhere on
-                  this site. Volume and recency on the listing is also what
-                  actually moves local rank; a widget here would move nothing. */}
-              <Card>
-                <h2 className="text-[0.8rem] font-semibold tracking-[0.01em] text-fg-subtle">
-                  Been here before?
-                </h2>
-                <p className="mt-4 text-pretty leading-[1.55] text-fg-muted">
-                  If we looked after you well, a review on Google helps other
-                  people in {clinic.serviceArea} find us. It takes a minute.
-                </p>
-                <p className="mt-5">
-                  <a
-                    href={clinic.writeReviewUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-accent hover:underline"
-                  >
-                    Leave a Google review <span aria-hidden>&rarr;</span>
-                  </a>
-                </p>
-              </Card>
-
-              <Card>
-                <h2 className="text-[0.8rem] font-semibold tracking-[0.01em] text-fg-subtle">
-                  X-ray without an appointment
-                </h2>
-                <p className="mt-4 text-pretty leading-[1.55] text-fg-muted">
-                  Booking gives you the shortest wait, but we do accept X-ray
-                  walk-ins during business hours, usually same day. Bring your
-                  referral.
-                </p>
-              </Card>
+              {/* The clinic frontage, straight after Find us (owner, 30 Nov
+                  2026). The "Need to be seen today?", "Been here before?" and
+                  "X-ray without an appointment" cards and the suburbs line were
+                  removed here at the same time: too much on this page. The
+                  suburbs stay on other pages for search. */}
+              <picture className="block overflow-hidden rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-surface-sunken">
+                <source
+                  type="image/avif"
+                  srcSet="/img/clinic/exterior-640.avif 640w, /img/clinic/exterior-1024.avif 1024w"
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                />
+                <source
+                  type="image/webp"
+                  srcSet="/img/clinic/exterior-640.webp 640w, /img/clinic/exterior-1024.webp 1024w"
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                />
+                <img
+                  src="/img/clinic/exterior-1024.webp"
+                  alt="Recover Radiology street frontage, with X-ray, CT scan, ultrasound and interventional signage above the entrance"
+                  width={1024}
+                  height={687}
+                  loading="lazy"
+                  decoding="async"
+                  className="block aspect-[3/2] h-auto w-full object-cover"
+                />
+              </picture>
             </div>
           </div>
         </Section>

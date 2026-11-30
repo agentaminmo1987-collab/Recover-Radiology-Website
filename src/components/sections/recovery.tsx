@@ -12,7 +12,7 @@ import { Section } from "@/components/ui";
  */
 const values = [
   {
-    title: "Care first",
+    title: "Patient care first",
     body: "Comfort, clear communication and respect at every step, so you feel informed and at ease during your visit.",
   },
   {
