@@ -1104,12 +1104,13 @@ test("the enquiry confirmation sends people somewhere useful", async ({ page }) 
   const panel = page.locator("[data-confirm-lede]");
   await expect(panel).toBeVisible({ timeout: 15_000 });
 
-  // Matched to the scan booked (X-ray here) and, with no referral attached,
-  // the last link explains referrals.
+  // Matched to the scan booked (X-ray here). Two links only (owner, 30 Nov
+  // 2026), plus the radiography lead and "expect a call from Emily's team".
+  await expect(panel).toContainText("Expect a call from Emily's team");
+  await expect(page.getByText("look forward to meeting you")).toBeVisible();
   for (const href of [
     "/x-ray#preparation",
     "/insights/what-does-a-radiographer-do",
-    "/insights/do-i-need-a-referral-for-a-scan",
   ]) {
     await expect(
       page.locator(`a[href="${href}"]`).last(),

@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { submitEnquiry, type EnquiryState } from "@/app/contact/actions";
-import { clinic, getModalityMustKnow } from "@/lib/clinic";
+import { clinic, getModalityMustKnow, team } from "@/lib/clinic";
 import { ACCEPT_ATTR } from "@/lib/upload-constants";
 import { serviceIcons } from "@/components/service-icons";
 
@@ -67,18 +67,13 @@ const IMAGES: NextRead = {
   label: "What happens to your images after the scan?",
   hint: "Who reads them, and how the report reaches your doctor.",
 };
-const REFERRAL: NextRead = {
-  href: "/insights/do-i-need-a-referral-for-a-scan",
-  label: "Do I need a referral for a scan?",
-  hint: "Bring it on the day, or ask your doctor to send it ahead.",
-};
 
 /**
  * What to read while they wait, matched to the scan they booked (owner,
  * 30 Nov 2026). Preparation first, because getting it wrong costs a second
- * trip. If no referral was attached, the last slot explains referrals.
+ * trip. Two links only (owner, 30 Nov 2026).
  */
-function nextReads(service: string, hasReferral: boolean): NextRead[] {
+function nextReads(service: string): NextRead[] {
   const byScan: Record<string, NextRead[]> = {
     ultrasound: [
       { href: "/ultrasound#preparation", label: "How to prepare for your ultrasound", hint: "Some ultrasounds need fasting or a full bladder. Worth checking now." },
@@ -106,7 +101,18 @@ function nextReads(service: string, hasReferral: boolean): NextRead[] {
     COST,
     { href: "/our-clinic", label: "See the clinic", hint: "The rooms, the parking, and where to find the door." },
   ];
-  return hasReferral ? reads : [...reads.slice(0, 2), REFERRAL];
+  return reads.slice(0, 2);
+}
+
+/**
+ * The lead who will look after them, on the confirmation (owner, 30 Nov
+ * 2026): Matt for ultrasound, Marlon for CT and X-ray. Names, roles and photos
+ * come from `team`, so a change there updates this too.
+ */
+function leadFor(service: string) {
+  if (service === "ultrasound") return { person: team.sonographers[0], group: "ultrasound team" };
+  if (service === "ct" || service === "x-ray") return { person: team.radiographers[0], group: "radiography team" };
+  return undefined;
 }
 
 const isoDay = (d: Date) =>
@@ -336,15 +342,43 @@ export function EnquiryForm() {
       >
         <h3 className="text-[1.3rem] font-semibold">Thank you, we have that.</h3>
         <p className="mt-3 text-pretty leading-[1.6] text-fg-muted" data-confirm-lede>
+          {/* Owner, 30 Nov 2026: "expect a call from Emily's team". */}
           {service === "general"
-            ? "Our clerical team will get back to you about your enquiry. "
-            : "Our clerical team will be in touch to confirm a time. "}
+            ? `Expect a call from ${team.practiceManager.name}'s team about your enquiry. `
+            : `Expect a call from ${team.practiceManager.name}'s team to confirm a time. `}
           If it is urgent, calling is faster:{" "}
           <a href={clinic.phone.href} className="tabular font-medium text-accent hover:underline">
             {clinic.phone.display}
           </a>
           .
         </p>
+
+        {(() => {
+          const lead = leadFor(service);
+          if (!lead) return null;
+          const first = lead.person.name.split(" ")[0];
+          return (
+            <div className="mt-6 flex items-center gap-4 rounded-[var(--radius-md)] border border-[var(--card-border)] bg-[var(--card-bg)] p-4">
+              <picture className="block h-16 w-16 shrink-0 overflow-hidden rounded-full border border-[var(--card-border)] bg-surface-sunken">
+                <source type="image/avif" srcSet={`${lead.person.photo}-400.avif`} />
+                <img
+                  src={`${lead.person.photo}-400.webp`}
+                  alt={`${lead.person.name}, ${lead.person.role}`}
+                  width={64}
+                  height={80}
+                  className="h-full w-full object-cover object-top"
+                />
+              </picture>
+              <p className="text-pretty text-[0.97rem] leading-[1.5] text-fg-muted">
+                <span className="block font-semibold text-fg">
+                  {lead.person.name}, {lead.person.role}
+                </span>
+                {first} and the {lead.group} look forward to meeting you and
+                caring for you.
+              </p>
+            </div>
+          );
+        })()}
 
         {/* Ordered by what actually happens next. Preparation first, because
             some scans need fasting or a full bladder; cost second. */}
@@ -369,7 +403,7 @@ export function EnquiryForm() {
             While you wait to hear from us
           </h4>
           <ul className="mt-4 grid gap-3">
-            {nextReads(service, files.length > 0).map((l) => (
+            {nextReads(service).map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
