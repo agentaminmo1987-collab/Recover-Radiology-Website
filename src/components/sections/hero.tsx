@@ -88,7 +88,9 @@ export function Hero() {
             report reaches your doctor within {REPORT_TURNAROUND}.
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 [@media(max-height:620px)]:mt-5 sm:flex-row sm:items-center md:mt-10">
+          {/* Tablet and desktop only: on phones the fixed BookingBar already
+              carries Call and Book, so repeating them here doubled up. */}
+          <div className="mt-7 hidden gap-3 [@media(max-height:620px)]:mt-5 sm:flex sm:flex-row sm:items-center md:mt-10">
             <ButtonLink href="/contact" size="lg" echo>
               Book a scan
             </ButtonLink>

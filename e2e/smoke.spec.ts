@@ -620,9 +620,9 @@ test("map links point at the practice's own listing, and no rating is quoted", a
 test("the booking CTA is on screen without scrolling, on a phone", async ({
   browser,
 }) => {
-  // It rendered fine and clicked fine; it was simply below the fold at load, so
-  // a phone user landed on the home page with no visible booking button. The
-  // fixed bottom bar covers the last ~73px, which the hero did not account for.
+  // On phones the hero has no Call/Book buttons (30 Nov 2026: the fixed bottom
+  // bar already carries both), so the booking CTA is the bar's own link. It
+  // must be on screen at load, and the hero must not repeat it.
   const sizes: [number, number, string][] = [
     [320, 568, "small phone"],
     [390, 664, "iPhone"],
@@ -639,18 +639,16 @@ test("the booking CTA is on screen without scrolling, on a phone", async ({
     await page.waitForTimeout(600);
 
     const r = await page.evaluate(() => {
-      const el = document.querySelector('main a[href="/contact"]')!;
-      const rect = el.getBoundingClientRect();
-      const bar = document.querySelector(".fixed.inset-x-0.bottom-0");
-      const barTop = bar ? bar.getBoundingClientRect().top : window.innerHeight;
-      return { top: rect.top, bottom: rect.bottom, barTop };
+      const bar = document.querySelector(".fixed.inset-x-0.bottom-0")!;
+      const rect = bar.querySelector('a[href="/contact"]')!.getBoundingClientRect();
+      const heroCta = document.querySelector('main section a[href="/contact"]');
+      const heroShown = !!heroCta && (heroCta as HTMLElement).offsetParent !== null;
+      return { top: rect.top, bottom: rect.bottom, heroShown };
     });
 
-    expect(r.top, `${label}: CTA above the viewport`).toBeGreaterThanOrEqual(0);
-    expect(
-      r.bottom,
-      `${label}: CTA bottom ${Math.round(r.bottom)} is under the booking bar at ${Math.round(r.barTop)}`,
-    ).toBeLessThanOrEqual(r.barTop);
+    expect(r.top, `${label}: bar CTA above the viewport`).toBeGreaterThanOrEqual(0);
+    expect(r.bottom, `${label}: bar CTA below the viewport`).toBeLessThanOrEqual(height);
+    expect(r.heroShown, `${label}: hero repeats the bar's Book button`).toBe(false);
     await ctx.close();
   }
 });
