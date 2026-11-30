@@ -20,7 +20,7 @@ const values = [
     body: "Ultrasound, CT, X-ray and image guided procedures under one roof in Morphett Vale, so you are not sent across town.",
   },
   {
-    title: "Within reach",
+    title: "Accessible and affordable",
     body: "Most services are bulk billed, and same day appointments are available.",
   },
 ];

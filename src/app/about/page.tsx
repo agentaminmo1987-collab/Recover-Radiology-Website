@@ -71,7 +71,7 @@ export default function AboutPage() {
             <div>
               <SectionLabel>About</SectionLabel>
               <h1 className="mt-4 max-w-[18ch] text-balance text-[clamp(2.2rem,5.6vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-                Imaging for {clinic.serviceArea}
+                Radiology Services for {clinic.serviceArea}
               </h1>
               <p className="mt-6 max-w-[52ch] text-pretty text-[1.12rem] leading-[1.5] text-fg-muted">
                 {clinic.name} is a diagnostic imaging practice in{" "}
