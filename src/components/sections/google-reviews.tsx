@@ -74,7 +74,14 @@ export function GoogleReviews() {
  * the hero and above the reviews row; the figures live only in
  * clinic.googleRating.
  */
-export function GoogleRatingBadge({ className = "" }: { className?: string }) {
+export function GoogleRatingBadge({
+  className = "",
+  flyStars = false,
+}: {
+  className?: string;
+  /** Stars fly in once and land in place (phone hero only, owner 30 Nov 2026). */
+  flyStars?: boolean;
+}) {
   return (
     <a
       href={clinic.reviewUrl}
@@ -92,7 +99,7 @@ export function GoogleRatingBadge({ className = "" }: { className?: string }) {
           <span className="tabular text-[1.35rem] font-semibold leading-none tracking-[-0.01em]">
             <CountUp value={clinic.googleRating.score} />
           </span>
-          <Stars label={`Rated ${clinic.googleRating.score} out of 5`} />
+          <Stars label={`Rated ${clinic.googleRating.score} out of 5`} fly={flyStars} />
         </span>
         <span className="text-[0.8rem] leading-tight text-fg-muted">
           <CountUp value={clinic.googleRating.countLabel} /> Google reviews
@@ -103,11 +110,51 @@ export function GoogleRatingBadge({ className = "" }: { className?: string }) {
 }
 
 /** Five stars in the brand green. Not Google gold: the palette has no yellow. */
-function Stars({ label, className = "" }: { label: string; className?: string }) {
+/* Where each star starts and where it swings through on the way in (see
+   .rr-star-fly in globals.css): from above the hero copy, looping round the
+   score, then landing in its own slot. Pixels relative to the slot. */
+const FLY_PATHS = [
+  { x0: 150, y0: -260, x1: -70, y1: -110, x2: -40, y2: 40 },
+  { x0: 60, y0: -310, x1: 130, y1: -150, x2: -60, y2: 50 },
+  { x0: 220, y0: -230, x1: -90, y1: -70, x2: 60, y2: 45 },
+  { x0: 10, y0: -280, x1: 170, y1: -90, x2: -30, y2: 55 },
+  { x0: 180, y0: -340, x1: 20, y1: -170, x2: 90, y2: 40 },
+];
+
+function Stars({
+  label,
+  className = "",
+  fly = false,
+}: {
+  label: string;
+  className?: string;
+  fly?: boolean;
+}) {
   return (
     <span role="img" aria-label={label} className={`inline-flex gap-0.5 text-accent ${className}`}>
       {Array.from({ length: 5 }, (_, i) => (
-        <svg key={i} aria-hidden viewBox="0 0 20 20" className="h-4 w-4 fill-current">
+        <svg
+          key={i}
+          aria-hidden
+          viewBox="0 0 20 20"
+          // fill as an attribute: the fill-current utility was not being
+          // generated, which left every star black instead of brand green.
+          fill="currentColor"
+          className={`h-4 w-4${fly ? " rr-star-fly" : ""}`}
+          style={
+            fly
+              ? ({
+                  "--i": i,
+                  "--x0": `${FLY_PATHS[i].x0}px`,
+                  "--y0": `${FLY_PATHS[i].y0}px`,
+                  "--x1": `${FLY_PATHS[i].x1}px`,
+                  "--y1": `${FLY_PATHS[i].y1}px`,
+                  "--x2": `${FLY_PATHS[i].x2}px`,
+                  "--y2": `${FLY_PATHS[i].y2}px`,
+                } as React.CSSProperties)
+              : undefined
+          }
+        >
           <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" />
         </svg>
       ))}

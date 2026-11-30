@@ -145,7 +145,7 @@ export function Hero() {
         {/* The entrance animates transform, so it sits on an inner wrapper
             and cannot undo the scale above. */}
         <div style={{ "--d": 4 } as React.CSSProperties} className="rr-hero-in">
-          <GoogleRatingBadge />
+          <GoogleRatingBadge flyStars />
         </div>
       </div>
     </section>
