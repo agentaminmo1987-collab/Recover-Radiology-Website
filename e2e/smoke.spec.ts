@@ -827,12 +827,12 @@ test("trust band text is never mid-fade unreadable, and reduced motion keeps mea
   await ctx.close();
 });
 
-test("the trust link affordance is visible on touch, where hover never fires", async ({
+test("each trust tile is one whole link, with its arrow visible on touch", async ({
   browser,
 }) => {
-  // An opacity-0-until-hover affordance is invisible forever on a phone. This
-  // also guards the Tailwind arbitrary-variant trap: the media-query variant
-  // compiled to zero rules and the markup looked correct the whole time.
+  // The whole cell is the target (owner, 30 Nov 2026), so the link must fill
+  // its tile. The arrow is the only visible cue, so it must show on a phone,
+  // where hover never fires.
   const touch = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -842,9 +842,17 @@ test("the trust link affordance is visible on touch, where hover never fires", a
   await p1.goto("/");
   await p1.waitForTimeout(600);
   const onTouch = await p1
-    .locator(".trust-item__more")
+    .locator(".trust-item__arrow")
     .evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
+  expect(onTouch.length).toBe(4);
   expect(onTouch.every((o) => o === "1"), JSON.stringify(onTouch)).toBe(true);
+  const fills = await p1.locator(".trust-item").evaluateAll((els) =>
+    els.map((li) => {
+      const a = li.querySelector("a")!;
+      return Math.abs(a.getBoundingClientRect().height - li.getBoundingClientRect().height) < 2;
+    }),
+  );
+  expect(fills.every(Boolean), JSON.stringify(fills)).toBe(true);
   await touch.close();
 
   const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -852,11 +860,11 @@ test("the trust link affordance is visible on touch, where hover never fires", a
   await p2.goto("/");
   const link = p2.locator('.trust-item a[href="/billing"]');
   await link.scrollIntoViewIfNeeded();
-  const more = p2.locator('.trust-item a[href="/billing"] .trust-item__more');
-  expect(await more.evaluate((e) => getComputedStyle(e).opacity)).toBe("0");
+  const arrow = p2.locator('.trust-item a[href="/billing"] .trust-item__arrow');
+  expect(Number(await arrow.evaluate((e) => getComputedStyle(e).opacity))).toBeLessThan(1);
   await link.hover();
   await p2.waitForTimeout(400);
-  expect(await more.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+  expect(await arrow.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
   await desktop.close();
 });
 

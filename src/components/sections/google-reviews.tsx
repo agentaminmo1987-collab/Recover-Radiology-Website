@@ -19,7 +19,7 @@ export function GoogleReviews() {
   return (
     <section
       aria-labelledby="reviews-heading"
-      className="overflow-hidden bg-surface-sunken py-[var(--rr-space-2xl)]"
+      className="overflow-hidden py-[var(--rr-space-2xl)]"
     >
       <div className="mx-auto max-w-[1180px] px-6 text-center md:px-10">
         <GoogleRatingBadge />
@@ -73,7 +73,7 @@ export function GoogleReviews() {
 }
 
 /**
- * "G 4.9 ★★★★★ Based on 160+ Google reviews", linking to the listing. Used in
+ * "4.9 ★★★★★ / 160+ Google reviews" beside a G mark, linking to the listing. Used in
  * the hero and above the reviews row; the figures live only in
  * clinic.googleRating.
  */
@@ -83,15 +83,23 @@ export function GoogleRatingBadge({ className = "" }: { className?: string }) {
       href={clinic.reviewUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2 rounded-full border border-[var(--card-border)] bg-[var(--card-bg)] px-4 py-1.5 text-[0.85rem] font-medium text-fg transition-colors hover:bg-surface-sunken ${className}`}
+      className={`inline-flex min-h-11 items-center gap-3 rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] py-2.5 pl-2.5 pr-5 text-left text-fg transition-colors hover:bg-surface-sunken ${className}`}
     >
-      <GoogleG />
-      <span className="font-semibold">
-        <CountUp value={clinic.googleRating.score} />
+      {/* Stacked rather than one long pill, so it never wraps mid-sentence
+          on a phone: score and stars on top, the count underneath. */}
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--card-border)] bg-surface">
+        <GoogleG large />
       </span>
-      <Stars label={`Rated ${clinic.googleRating.score} out of 5`} />
-      <span>
-        Based on <CountUp value={clinic.googleRating.countLabel} /> Google reviews
+      <span className="flex flex-col gap-1">
+        <span className="flex items-center gap-2">
+          <span className="tabular text-[1.35rem] font-semibold leading-none tracking-[-0.01em]">
+            <CountUp value={clinic.googleRating.score} />
+          </span>
+          <Stars label={`Rated ${clinic.googleRating.score} out of 5`} />
+        </span>
+        <span className="text-[0.8rem] leading-tight text-fg-muted">
+          <CountUp value={clinic.googleRating.countLabel} /> Google reviews
+        </span>
       </span>
     </a>
   );
@@ -111,9 +119,9 @@ function Stars({ label, className = "" }: { label: string; className?: string })
 }
 
 /** Google's "G", in its own four colours, as Google's brand guidelines require. */
-function GoogleG({ small = false }: { small?: boolean }) {
+function GoogleG({ small = false, large = false }: { small?: boolean; large?: boolean }) {
   return (
-    <svg aria-hidden viewBox="0 0 48 48" className={small ? "h-3.5 w-3.5" : "h-4 w-4"}>
+    <svg aria-hidden viewBox="0 0 48 48" className={large ? "h-5 w-5" : small ? "h-3.5 w-3.5" : "h-4 w-4"}>
       <path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z" />
       <path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.8-12.3-9H4.4v5.7C8 41.1 15.4 46 24 46z" />
       <path fill="#FBBC05" d="M11.7 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.4C2.9 17 2 20.4 2 24s.9 7 2.4 10l7.3-5.7z" />

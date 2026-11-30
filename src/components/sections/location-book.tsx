@@ -19,7 +19,7 @@ const mapHref = clinic.mapsUrl;
 
 export function LocationBook() {
   return (
-    <Section id="book" tone="sunken">
+    <Section id="book">
       <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div>
           <H2 className="max-w-[14ch]">Ready when you are</H2>

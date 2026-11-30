@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SAME_DAY, clinic } from "@/lib/clinic";
+import { REPORT_TURNAROUND, SAME_DAY, clinic } from "@/lib/clinic";
 
 /**
  * Trust band. Every item here is substantiable from the verified fact set.
@@ -8,16 +8,13 @@ import { SAME_DAY, clinic } from "@/lib/clinic";
  * carousel. AHPRA section 133 prohibits that for a regulated health service,
  * so the band carries measured fact instead. See DESIGN-DECISIONS.md.
  *
- * SEPARATION WITHOUT FILL. The section has no opaque background, so the
- * reconstruction stays visible through it. It reads as its own band through
- * structure instead: hairline rules top and bottom, vertical dividers between
- * the columns, a tighter vertical rhythm than its neighbours, and the mono face
- * on the values. The result is a readout strip across the page, which is the
- * same instrument language the rest of the site speaks.
+ * ONE CONTINUOUS SURFACE (owner, 30 Nov 2026). No rules above, below or
+ * between the tiles; the band sits on the same background as the page.
  *
- * EACH ITEM IS NOW A DESTINATION. Every claim here is answered in full
- * somewhere else on the site, and a visitor who reads "Bulk billed" and wants
- * the detail should not have to go and find it. The claim is the link.
+ * EACH TILE IS ONE WHOLE LINK (owner, 30 Nov 2026). There is no separate
+ * "What is covered" line any more: the whole cell is the target, a small arrow
+ * beside the title says so, and on hover the tile lifts onto a card. The
+ * destination is still announced to screen readers via `more`.
  *
  * The highlight is scroll-linked, not time-based. See `.trust-item` in
  * globals.css for why that distinction matters here.
@@ -27,59 +24,58 @@ import { SAME_DAY, clinic } from "@/lib/clinic";
  * bulk billed, same day, reports, then the area. Tablet and desktop keep the
  * original order, so `mobileOrder` resets at sm.
  */
-const facts = [
+const facts: {
+  value: string;
+  mobileOrder: string;
+  href: string;
+  label: string;
+  /** Screen readers only: where the tile goes. */
+  more: string;
+}[] = [
   {
     value: "Bulk billed",
     mobileOrder: "order-1",
     href: "/billing",
-    label:
-      "Most services, billed directly to Medicare with no gap fee. Obstetric and some interventional are the exceptions.",
+    // The exceptions (obstetric, some interventional) are listed on /billing,
+    // one tap away. "A few exceptions" keeps the short line honest.
+    label: "No gap fee on most scans. A few exceptions apply.",
     more: "What is covered",
   },
   {
-    // Owner's wording, 30 Nov 2026. Says 24 hours, tighter than
-    // REPORT_TURNAROUND, which the hero and other pages still use.
     value: "Fast reports",
     mobileOrder: "order-3",
     href: "/ultrasound",
-    label: "Reports back to your referring doctor within 24 hours.",
+    label: `To your referring doctor within ${REPORT_TURNAROUND}.`,
     more: "About ultrasound",
   },
   {
-    // Was "Same day X-ray", which undersold it: same day applies across the
-    // services, not just X-ray. The walk-in stays in the label because it is
-    // the one case where you do not need to ring first.
+    // Same day applies across the services, not just X-ray. Walk-ins stay
+    // because they are the one case where you do not need to ring first.
     value: SAME_DAY.claim,
     mobileOrder: "order-2",
     href: "/contact",
-    label:
-      "Often available. Call to book one. X-ray also takes walk-ins during business hours.",
+    label: "Often available. X-ray walk-ins welcome.",
     more: "Call or enquire",
   },
   {
-    // Owner's wording, 30 Nov 2026 (was clinic.serviceArea).
     value: "Locally owned",
     mobileOrder: "order-4",
     href: "/contact",
-    label: `A Southern Adelaide business. ${clinic.address.line1}, ${clinic.address.suburb}.`,
+    label: `Southern Adelaide. ${clinic.address.line1}, ${clinic.address.suburb}.`,
     more: "Find us",
   },
 ];
 
 export function TrustBand() {
   return (
-    <section
-      aria-labelledby="trust-heading"
-      className="relative border-y border-[var(--card-border)]"
-    >
+    <section aria-labelledby="trust-heading" className="relative">
       {/* Scrim only, no fill. Enough to hold contrast, light enough that the
           reconstruction reads through it. */}
       <div
         aria-hidden
         className="absolute inset-0 backdrop-blur-[3px]"
         style={{
-          background:
-            "color-mix(in srgb, var(--surface) 46%, transparent)",
+          background: "color-mix(in srgb, var(--surface) 46%, transparent)",
         }}
       />
 
@@ -88,7 +84,9 @@ export function TrustBand() {
           Why patients are referred here
         </h2>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        {/* The negative margin lines the tile text up with the page edge while
+            the hover card still has room around it. */}
+        <ul className="-mx-4 grid grid-cols-1 gap-1 sm:-mx-5 sm:grid-cols-2 sm:gap-2 lg:grid-cols-4">
           {facts.map((f, i) => (
             <li
               key={f.value}
@@ -96,51 +94,29 @@ export function TrustBand() {
               // little later than the one before it, so the highlight travels
               // across the row as the band comes up the screen.
               style={{ "--i": i } as React.CSSProperties}
-              className={[
-                "trust-item group relative",
-                f.mobileOrder,
-                "sm:order-none",
-                // Column rules, not boxes. Suppressed on the first item of each
-                // row so the grid never opens with a stray edge.
-                "lg:border-l lg:border-[var(--card-border)]",
-                i === 0 ? "lg:border-l-0" : "",
-                "sm:[&:nth-child(odd)]:border-l-0",
-                "sm:border-l sm:border-[var(--card-border)]",
-                "border-b border-[var(--card-border)] last:border-b-0 sm:border-b-0",
-              ].join(" ")}
+              className={`trust-item group relative ${f.mobileOrder} sm:order-none`}
             >
               <Link
                 href={f.href}
-                className={[
-                  "block h-full py-6 transition-colors sm:px-6 sm:py-4 lg:px-8",
-                  i === 0 ? "lg:pl-0" : "",
-                  "sm:[&:nth-child(odd)]:pl-0",
-                ].join(" ")}
+                className="block h-full rounded-[var(--radius-lg)] border border-transparent px-4 py-5 transition-[background-color,border-color,box-shadow] duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:border-[var(--card-border)] hover:bg-[var(--card-bg)] hover:shadow-[0_8px_24px_-14px_rgb(0_0_0/0.18)] focus-visible:border-[var(--card-border)] focus-visible:bg-[var(--card-bg)] sm:px-5"
               >
-                <p className="tabular trust-item__value text-[1.35rem] font-medium leading-[1.15] md:text-[1.5rem]">
+                <p className="tabular trust-item__value flex items-baseline justify-between gap-3 text-[1.35rem] font-medium leading-[1.15] md:text-[1.5rem]">
                   {f.value}
+                  <span
+                    aria-hidden
+                    className="trust-item__arrow text-[1.05rem] text-accent"
+                  >
+                    &rarr;
+                  </span>
                 </p>
 
                 {/* The rule is the highlight. It wipes in from the left as the
                     item enters, then stays. */}
                 <span aria-hidden className="trust-item__rule mt-2.5 block h-px w-full" />
 
-                <p className="mt-2.5 max-w-[34ch] text-[0.92rem] leading-[1.5] text-fg-muted">
+                <p className="mt-2.5 text-pretty text-[0.92rem] leading-[1.5] text-fg-muted">
                   {f.label}
                 </p>
-
-                {/* Visible always on touch, hidden until hover on a mouse.
-                    Gated on (hover: hover) because a touch device fires no
-                    hover, so opacity-0-until-hover would simply never appear on
-                    a phone and the links would read as plain text. Decorative
-                    either way, so the accessible name carries it below. */}
-                <span
-                  aria-hidden
-                  className="trust-item__more mt-3 inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-accent"
-                >
-                  {f.more}
-                  <span>&rarr;</span>
-                </span>
                 <span className="sr-only">. {f.more}</span>
               </Link>
             </li>

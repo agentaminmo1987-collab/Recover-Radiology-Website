@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { modalities, type ModalitySlug } from "@/lib/clinic";
 import { Section, H2 } from "@/components/ui";
+import { serviceIcons } from "@/components/service-icons";
 
 /**
  * Each card shows the practice's own photograph (owner's choices, 29 Nov 2026).
@@ -76,7 +77,19 @@ export function Services() {
                   they arrive needing one. Removing them also lets the heading
                   sit flush with the copy and the figures below it, so each card
                   reads down a single left edge. */}
-              <h3 className="rr-hl__title inline-flex items-center gap-2 text-[1.5rem] font-semibold tracking-[-0.01em] md:text-[1.75rem]">
+              <h3 className="rr-hl__title inline-flex items-center gap-3 text-[1.5rem] font-semibold tracking-[-0.01em] md:text-[1.75rem]">
+                {/* Custom icon per service (owner, 30 Nov 2026). Its own
+                    accent colour, so the scroll highlight on the name does not
+                    recolour it. */}
+                <span
+                  aria-hidden
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-accent md:h-12 md:w-12"
+                >
+                  {(() => {
+                    const Icon = serviceIcons[m.slug];
+                    return <Icon className="h-6 w-6 md:h-[26px] md:w-[26px]" />;
+                  })()}
+                </span>
                 {m.name}
                 <span
                   aria-hidden

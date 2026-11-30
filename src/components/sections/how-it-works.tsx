@@ -31,7 +31,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <Section id="how-it-works" tone="sunken">
+    <Section id="how-it-works">
       <H2 className="max-w-[16ch]">From referral to result</H2>
 
       <ol className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">

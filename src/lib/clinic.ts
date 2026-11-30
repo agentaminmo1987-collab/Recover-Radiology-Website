@@ -133,8 +133,8 @@ export const clinic = {
   instagram: "https://instagram.com/recoverradiology",
 } as const;
 
-/** Report turnaround, stated on the existing site for ultrasound. */
-export const REPORT_TURNAROUND = "24 to 48 hours";
+/** Report turnaround. Owner set 24 hours site-wide on 30 Nov 2026 (was "24 to 48 hours"). */
+export const REPORT_TURNAROUND = "24 hours";
 
 /**
  * Same day appointments. Confirmed by the practice 2026-08-17.
@@ -291,7 +291,7 @@ export const REFERRING = {
     },
     {
       h: "Report back to you sooner",
-      p: "Urgent reports come back the same day and routine ultrasound reports within 24 to 48 hours. The scan happening sooner is what makes the report arrive sooner.",
+      p: "Urgent reports come back the same day and routine ultrasound reports within 24 hours. The scan happening sooner is what makes the report arrive sooner.",
     },
   ],
   outcome:

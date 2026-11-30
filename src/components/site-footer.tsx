@@ -41,7 +41,7 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--card-border)] bg-surface-sunken">
+    <footer>
       <div className="mx-auto w-full max-w-[1180px] px-6 py-[var(--rr-space-xl)] md:px-10">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>

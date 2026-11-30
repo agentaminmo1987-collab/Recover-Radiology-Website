@@ -48,7 +48,7 @@ export function Hero() {
         className="absolute inset-0 z-0 xl:hidden"
         style={{
           background:
-            "linear-gradient(to right, color-mix(in srgb, var(--surface) 93%, transparent) 0%, color-mix(in srgb, var(--surface) 92%, transparent) 70%, color-mix(in srgb, var(--surface) 84%, transparent) 88%, color-mix(in srgb, var(--surface) 58%, transparent) 100%)",
+            "linear-gradient(to right, color-mix(in srgb, var(--surface) 82%, transparent) 0%, color-mix(in srgb, var(--surface) 80%, transparent) 70%, color-mix(in srgb, var(--surface) 70%, transparent) 88%, color-mix(in srgb, var(--surface) 45%, transparent) 100%)",
         }}
       />
 
@@ -60,7 +60,7 @@ export function Hero() {
         className="absolute inset-0 z-0 hidden xl:block"
         style={{
           background:
-            "linear-gradient(to right, color-mix(in srgb, var(--surface) 84%, transparent) 0%, color-mix(in srgb, var(--surface) 82%, transparent) 42%, color-mix(in srgb, var(--surface) 72%, transparent) 54%, color-mix(in srgb, var(--surface) 32%, transparent) 66%, transparent 82%)",
+            "linear-gradient(to right, color-mix(in srgb, var(--surface) 78%, transparent) 0%, color-mix(in srgb, var(--surface) 76%, transparent) 42%, color-mix(in srgb, var(--surface) 64%, transparent) 54%, color-mix(in srgb, var(--surface) 26%, transparent) 66%, transparent 80%)",
         }}
       />
       {/* Soft lift at the base so the section hands over to the trust band

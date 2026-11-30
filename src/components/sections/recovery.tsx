@@ -21,7 +21,7 @@ import { Section, ButtonLink } from "@/components/ui";
  */
 export function Recovery() {
   return (
-    <Section id="recovery" tone="sunken" className="border-y border-[var(--card-border)]">
+    <Section id="recovery">
       <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <div>
           <h2 className="max-w-[16ch] text-balance text-[clamp(1.8rem,3.8vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]">

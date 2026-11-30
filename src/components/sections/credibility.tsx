@@ -36,7 +36,7 @@ const pillars = [
 
 export function Credibility() {
   return (
-    <Section id="credibility" tone="raised" className="border-y border-[var(--card-border)]">
+    <Section id="credibility">
       <H2 className="max-w-[18ch]">Specialist imaging, close to home</H2>
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">

@@ -10,6 +10,7 @@ import { Billing } from "@/components/sections/billing";
 import { Credibility } from "@/components/sections/credibility";
 import { LocationBook } from "@/components/sections/location-book";
 import { GoogleReviews } from "@/components/sections/google-reviews";
+import { ReceptionPhoto } from "@/components/sections/reception-photo";
 
 /**
  * The landing page, §6 items 1 to 9 in order.
@@ -26,6 +27,7 @@ export default function Home() {
       <main id="main" className="pb-[88px] sm:pb-0">
         <Hero />
         <TrustBand />
+        <ReceptionPhoto />
         <Services />
         {/* Directly after the services grid, which is the right moment: the
             reader has just seen what equipment exists, and this answers "so
