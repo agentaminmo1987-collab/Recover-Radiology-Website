@@ -209,7 +209,7 @@ function billingPhrase(slug: ModalitySlug): string {
     case "x-ray":
       return "Bulk billed X-ray";
     case "ct":
-      return "Usually bulk billed CT";
+      return "Bulk billed CT";
     case "ultrasound":
       return "Bulk billed ultrasound, except obstetric";
     case "interventional":

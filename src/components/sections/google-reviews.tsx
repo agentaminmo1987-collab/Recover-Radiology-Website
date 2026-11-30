@@ -65,9 +65,6 @@ export function GoogleReviews() {
           Read and leave reviews on Google
         </ButtonLink>
       </div>
-      <p className="mx-auto mt-4 max-w-[60ch] px-6 text-center text-[0.8rem] text-fg-subtle">
-        Unedited reviews from patients on Google, about their visit.
-      </p>
     </section>
   );
 }

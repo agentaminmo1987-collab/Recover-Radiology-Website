@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   clinic, team, modalities, billing, referrerGuidance,
   ORIGIN, MSK, SAME_DAY, CAPACITY, REFERRING, SCAN_CAPABILITY, REPORT_TURNAROUND, countOf, pluralOf,
+  billingLabel,
 } from "@/lib/clinic";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -79,9 +80,6 @@ const reasons = [
 ];
 
 export default function ReferrersPage() {
-  const billingLabel = (b: string) =>
-    b === "yes" ? "Bulk billed" : b === "mostly" ? "Usually bulk billed" : "Bulk billed, with exceptions";
-
   return (
     <>
       <SiteHeader />
@@ -163,7 +161,7 @@ export default function ReferrersPage() {
               procedures on our dedicated procedure days.
             </p>
             <p className="text-pretty leading-[1.7] text-fg-muted">
-              Our Chief Sonographer is also Head Sonographer at the Royal
+              Our Head of Ultrasound is also Head Sonographer at the Royal
               Adelaide Hospital, and hand picked the sonography team.
             </p>
           </div>
@@ -246,7 +244,7 @@ export default function ReferrersPage() {
               ))}
             </ul>
             <p className="mt-6 border-t border-[var(--card-border)] pt-5 text-pretty leading-[1.65] text-fg-muted">
-              Our Chief Sonographer, Matt Le, is also Head Sonographer at the
+              Our Head of Ultrasound, Matt Le, is also Head Sonographer at the
               Royal Adelaide Hospital and hand picked this team.
             </p>
           </div>

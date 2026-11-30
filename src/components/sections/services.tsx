@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { modalities, type ModalitySlug } from "@/lib/clinic";
+import { billingLabel, modalities, type ModalitySlug } from "@/lib/clinic";
 import { Section, H2 } from "@/components/ui";
 import { serviceIcons } from "@/components/service-icons";
 
@@ -98,6 +98,19 @@ export function Services() {
                   &rarr;
                 </span>
               </h3>
+
+              {/* Billing tag, the same one the Referrers page shows (owner,
+                  30 Nov 2026). Green outline when fully bulk billed. */}
+              <span
+                className={
+                  "mt-4 inline-flex w-fit rounded-[var(--radius-pill)] border px-3 py-1 text-[0.8rem] font-semibold " +
+                  (m.bulkBilled === "yes"
+                    ? "border-accent text-accent"
+                    : "border-[var(--border-strong)] text-fg-muted")
+                }
+              >
+                {billingLabel(m.bulkBilled)}
+              </span>
 
               {/* The highlight. Wipes in beneath the name as the card comes up
                   the screen, matching the trust band above it. */}

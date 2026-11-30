@@ -12,7 +12,7 @@ export const clinic = {
   name: "Recover Radiology",
   tagline: "Forming your road to recovery",
   /** Home page hero heading, set by the owner on 29 Nov 2026. The tagline stays in the footer and schema. */
-  heroTitle: "Medical Imaging in Morphett Vale",
+  heroTitle: "Medical Imaging for Adelaide's southern suburbs",
 
   address: {
     line1: "Suite 1-3, 1-7 Doctors Road",
@@ -189,13 +189,19 @@ export const MSK = {
 export const SCAN_CAPABILITY = {
   claim:
     "All five sonographers are qualified across every ultrasound type we offer, including the complex studies.",
+  // Order and additions set by the owner, 30 Nov 2026: female pelvic first,
+  // pelvic floor after endometriosis, varicose veins after vascular, and
+  // paediatric added.
   complex: [
-    "Endometriosis assessment",
-    "Shear wave elastography",
-    "Advanced vascular studies",
     "Female pelvic imaging",
     "Musculoskeletal",
+    "Endometriosis assessment",
+    "Pelvic floor",
+    "Shear wave elastography",
+    "Advanced vascular studies",
+    "Varicose veins",
     "Obstetric",
+    "Paediatric imaging",
   ],
 } as const;
 
@@ -417,7 +423,7 @@ export const modalities: Modality[] = [
     summary:
       "A series of cross sections rebuilt into a detailed volume, at the lowest radiation dose consistent with image quality.",
     duration: "About 15 minutes, or 30 minutes with contrast",
-    bulkBilled: "mostly",
+    bulkBilled: "yes", // owner, 30 Nov 2026: CT is bulk billed (was "mostly")
     types: [
       { name: "CT Angiogram", detail: "Blood vessels." },
       { name: "CT Head", detail: "Brain and skull." },
@@ -515,6 +521,18 @@ export const modalities: Modality[] = [
       "Tell our staff if you are taking any blood thinning medication when you book. This is the main limitation on interventional procedures, and we need to know in advance rather than on the day.",
   },
 ];
+
+/**
+ * The billing tag for a modality, in one place so the Referrers page and the
+ * home page's service cards always use the same words.
+ */
+export function billingLabel(b: Modality["bulkBilled"]): string {
+  return b === "yes"
+    ? "Bulk billed"
+    : b === "mostly"
+      ? "Usually bulk billed"
+      : "Bulk billed, with exceptions";
+}
 
 /** The safety line for a modality, so pages can repeat it without restating it. */
 export function getModalityMustKnow(slug: ModalitySlug): string | undefined {
@@ -626,7 +644,7 @@ export const team = {
     // QUESTIONS.md; the field is here so it is ready, not so it ships unasked.
     {
       name: "Matt Le",
-      role: "Chief Sonographer",
+      role: "Head of Ultrasound",
       // Stated quietly, as lines under a name. Not badges, not a callout.
       // Each is a position held or an award received, which is verifiable fact
       // rather than a superlative, so it sits inside AHPRA section 133 where

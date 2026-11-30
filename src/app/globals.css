@@ -596,3 +596,100 @@ summary {
   .rr-reviews__track > li { scroll-snap-align: start; }
   .rr-reviews__track > li[aria-hidden] { display: none; }
 }
+
+/* ── How it works: phone timeline (owner, 30 Nov 2026) ──────────────────────
+   The resting state is the FINISHED timeline: green line, green nodes, full
+   text. That is what reduced motion and browsers without scroll-driven
+   animation get. Where both allow it, the animation runs from muted to
+   finished as each piece crosses the middle of the screen, so it follows the
+   thumb and reverses on the way back up. Phones only; md and up keep the
+   four-column layout and never see these elements. */
+.rr-step__node {
+  position: absolute;
+  left: -3.5rem;
+  top: 0;
+  display: flex;
+  height: 2.375rem;
+  width: 2.375rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rr-step__seg {
+  position: absolute;
+  left: calc(-3.5rem + 1.1875rem - 1px);
+  top: calc(2.375rem + 6px);
+  bottom: calc(-2.25rem + 6px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--card-border);
+  overflow: hidden;
+}
+.rr-step__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: top center;
+}
+
+@supports (animation-timeline: view()) {
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    .rr-step__node {
+      animation: rr-step-node linear both;
+      animation-timeline: view();
+      animation-range: cover 22% cover 34%;
+    }
+    .rr-step__text {
+      animation: rr-step-text linear both;
+      animation-timeline: view();
+      animation-range: cover 16% cover 34%;
+    }
+    .rr-step__fill {
+      animation: rr-step-fill linear both;
+      animation-timeline: view();
+      animation-range: cover 34% cover 58%;
+    }
+  }
+}
+
+@keyframes rr-step-node {
+  from {
+    background: var(--surface);
+    border-color: var(--card-border);
+    color: var(--fg-muted);
+    transform: scale(0.88);
+  }
+  to {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+    transform: scale(1);
+  }
+}
+@keyframes rr-step-text {
+  from {
+    opacity: 0.3;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rr-step-fill {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+/* Unlayered rules above beat Tailwind's md:hidden, so hide here explicitly. */
+@media (min-width: 768px) {
+  .rr-step__node,
+  .rr-step__seg {
+    display: none;
+  }
+}
