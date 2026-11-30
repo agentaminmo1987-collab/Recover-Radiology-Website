@@ -247,7 +247,7 @@ function BillingLine({ slug }: { slug: ModalitySlug }) {
   if (m.bulkBilled === "mostly") return <>Usually bulk billed.</>;
   return (
     <>
-      Bulk billed, with exceptions. {m.bulkBilledNote}
+      Mostly bulk billed. {m.bulkBilledNote}
     </>
   );
 }

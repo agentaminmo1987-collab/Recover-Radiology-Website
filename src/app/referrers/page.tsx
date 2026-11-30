@@ -9,6 +9,7 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
+import { serviceIcons } from "@/components/service-icons";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { StickySection } from "@/components/sticky-section";
 import { Section, Card, ButtonLink, CallButton } from "@/components/ui";
@@ -354,8 +355,19 @@ export default function ReferrersPage() {
               <li key={m.slug} style={{ "--i": i, "--hl-to": "var(--fg)" } as React.CSSProperties}>
                 <Link href={`/${m.slug}`} className="group block">
                   <Card className="transition-colors group-hover:border-accent">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                      <h3 className="rr-hl__title text-[1.2rem] font-semibold tracking-[-0.01em]">
+                    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                      <h3 className="rr-hl__title inline-flex items-center gap-3 text-[1.2rem] font-semibold tracking-[-0.01em]">
+                        {/* Same icons as the home page's service cards
+                            (owner, 30 Nov 2026). */}
+                        <span
+                          aria-hidden
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-accent"
+                        >
+                          {(() => {
+                            const Icon = serviceIcons[m.slug];
+                            return <Icon className="h-[22px] w-[22px]" />;
+                          })()}
+                        </span>
                         {m.name}
                         <span
                           aria-hidden

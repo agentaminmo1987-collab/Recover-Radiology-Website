@@ -531,7 +531,7 @@ export function billingLabel(b: Modality["bulkBilled"]): string {
     ? "Bulk billed"
     : b === "mostly"
       ? "Usually bulk billed"
-      : "Bulk billed, with exceptions";
+      : "Mostly bulk billed"; // owner, 30 Nov 2026 (was "Bulk billed, with exceptions")
 }
 
 /** The safety line for a modality, so pages can repeat it without restating it. */

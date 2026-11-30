@@ -77,7 +77,12 @@ export function Services() {
                   they arrive needing one. Removing them also lets the heading
                   sit flush with the copy and the figures below it, so each card
                   reads down a single left edge. */}
-              <h3 className="rr-hl__title inline-flex items-center gap-3 text-[1.5rem] font-semibold tracking-[-0.01em] md:text-[1.75rem]">
+              {/* Name on the left, billing tag on the right, as on the
+                  Referrers page (owner, 30 Nov 2026). A firm rule per width so
+                  all four cards match: below lg every tag sits under its name;
+                  from lg the tag stays right and a long name wraps instead. */}
+              <div className="flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
+              <h3 className="rr-hl__title inline-flex items-center gap-3 text-[1.5rem] font-semibold tracking-[-0.01em] md:text-[1.75rem] lg:min-w-0">
                 {/* Custom icon per service (owner, 30 Nov 2026). Its own
                     accent colour, so the scroll highlight on the name does not
                     recolour it. */}
@@ -99,11 +104,11 @@ export function Services() {
                 </span>
               </h3>
 
-              {/* Billing tag, the same one the Referrers page shows (owner,
-                  30 Nov 2026). Green outline when fully bulk billed. */}
+              {/* Billing tag, the same one the Referrers page shows. Green
+                  outline when fully bulk billed. */}
               <span
                 className={
-                  "mt-4 inline-flex w-fit rounded-[var(--radius-pill)] border px-3 py-1 text-[0.8rem] font-semibold " +
+                  "inline-flex w-fit shrink-0 rounded-[var(--radius-pill)] border px-3 py-1 text-[0.8rem] font-semibold " +
                   (m.bulkBilled === "yes"
                     ? "border-accent text-accent"
                     : "border-[var(--border-strong)] text-fg-muted")
@@ -111,6 +116,7 @@ export function Services() {
               >
                 {billingLabel(m.bulkBilled)}
               </span>
+              </div>
 
               {/* The highlight. Wipes in beneath the name as the card comes up
                   the screen, matching the trust band above it. */}

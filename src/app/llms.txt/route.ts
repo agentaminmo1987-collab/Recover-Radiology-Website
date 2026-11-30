@@ -30,7 +30,7 @@ function body(): string {
           ? "Bulk billed."
           : m.bulkBilled === "mostly"
             ? "Usually bulk billed."
-            : `Bulk billed, with exceptions. ${m.bulkBilledNote ?? ""}`.trim();
+            : `Mostly bulk billed. ${m.bulkBilledNote ?? ""}`.trim();
       const prep = m.preparation
         .map((p) => `    - ${p.label}: ${p.instruction}`)
         .join("\n");
