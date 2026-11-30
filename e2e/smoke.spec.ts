@@ -1105,9 +1105,9 @@ test("the enquiry confirmation sends people somewhere useful", async ({ page }) 
   // prepare (owner, 1 Dec 2026), plus the radiography lead and "expect a call
   // from Emily's team".
   await expect(page.getByRole("heading", { name: "Thanks, Test." })).toBeVisible();
-  await expect(panel).toContainText("Someone from our team will give you a call shortly.");
-  await expect(page.locator('a[href="/our-team#reception"]').last()).toContainText("Emily");
-  await expect(page.getByText("radiography team looks forward to meeting you")).toBeVisible();
+  await expect(panel).toContainText("Someone from my team will give you a call shortly");
+  await expect(page.locator('a[href="/our-team#reception"]').last()).toBeVisible();
+  await expect(page.getByText("radiography team and I look forward to meeting you")).toBeVisible();
   // The lead's card opens that team on the Our team page.
   await expect(page.locator('a[href="/our-team#radiography"]')).toBeVisible();
   await expect(page.locator('a[href="/insights/what-does-a-radiographer-do"]')).toHaveCount(0);
@@ -1179,7 +1179,7 @@ test("the injury and pain positioning is on the site and reachable", async ({
   // Since 30 Nov 2026 the home page section under the tagline is "about us"
   // (owner); injury and pain is reached from the header, checked below.
   await page.goto("/");
-  await expect(page.locator("#recovery")).toContainText("locally owned imaging practice");
+  await expect(page.locator("#recovery")).toContainText("locally owned radiology practice");
 
   await page.goto("/injury-and-pain");
   const body = await page.locator("main").innerText();

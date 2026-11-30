@@ -104,30 +104,61 @@ function nextReads(service: string): NextRead[] {
   return reads.slice(0, 1);
 }
 
-/** One person on the confirmation: face, name, a line, and a link to their team. */
-function ConfirmPerson({ href, name, role, photo, line, showRole = false }: { href: string; name: string; role: string; photo?: string; line: string; showRole?: boolean }) {
+/**
+ * A short note on the confirmation, written in that person's own voice and
+ * signed with their photo and name (owner, 1 Dec 2026). No boxed card: the
+ * words take the full width and the signature sits underneath, so nothing has
+ * to squeeze beside a photo on a phone.
+ */
+function ConfirmNote({
+  name,
+  role,
+  photo,
+  href,
+  linkLabel,
+  children,
+  lede = false,
+}: {
+  name: string;
+  role?: string;
+  photo?: string;
+  href: string;
+  linkLabel: string;
+  children: React.ReactNode;
+  lede?: boolean;
+}) {
   return (
-    <a
-      href={href}
-      className="group mt-3 flex items-center gap-4 rounded-[var(--radius-md)] border border-[var(--card-border)] bg-[var(--card-bg)] p-4 transition-colors hover:border-accent"
-    >
-      <picture className="block h-16 w-16 shrink-0 overflow-hidden rounded-full border border-[var(--card-border)] bg-surface-sunken">
-        {photo ? <source type="image/avif" srcSet={`${photo}-400.avif`} /> : null}
+    <figure className="m-0">
+      <blockquote
+        className="m-0 text-pretty text-[1.05rem] leading-[1.6] text-fg"
+        {...(lede ? { "data-confirm-lede": "" } : {})}
+      >
+        {children}
+      </blockquote>
+      <figcaption className="mt-4 flex items-center gap-3">
         {photo ? (
-          <img src={`${photo}-400.webp`} alt={`${name}, ${role}`} width={64} height={80} className="h-full w-full object-cover object-top" />
+          <picture className="block h-12 w-12 shrink-0 overflow-hidden rounded-full bg-surface-raised">
+            <source type="image/avif" srcSet={`${photo}-400.avif`} />
+            <img
+              src={`${photo}-400.webp`}
+              alt=""
+              width={48}
+              height={60}
+              className="h-full w-full object-cover object-top"
+            />
+          </picture>
         ) : null}
-      </picture>
-      <p className="min-w-0 flex-1 text-pretty text-[0.97rem] leading-[1.5] text-fg-muted">
-        <span className="block font-semibold text-fg">
-          {name}
-          {showRole ? <span className="font-normal text-fg-muted">, {role}</span> : null}
+        <span className="leading-[1.3]">
+          <span className="block font-semibold text-fg">
+            {name}
+            {role ? <span className="font-normal text-fg-muted">, {role}</span> : null}
+          </span>
+          <a href={href} className="text-[0.9rem] font-medium text-accent hover:underline">
+            {linkLabel} <span aria-hidden>&rarr;</span>
+          </a>
         </span>
-        {line}
-      </p>
-      <span aria-hidden className="shrink-0 text-accent transition-transform group-hover:translate-x-1">
-        &rarr;
-      </span>
-    </a>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -380,58 +411,51 @@ export function EnquiryForm({
         tabIndex={-1}
         className="scroll-mt-24 rounded-[var(--radius-lg)] border border-accent bg-surface-sunken p-8"
       >
-        {/* Confirmation (owner, 1 Dec 2026): thanks by name, then the two
-            people they will deal with. Emily's team calls first; then the
-            lead of the team doing the scan. Each card opens that team on the
-            Our team page. */}
+        {/* Confirmation (owner, 1 Dec 2026): thanks by name, then a note from
+            Emily, whose team calls, and a note from the lead of the team doing
+            the scan. Both in their own words, signed with their photo. */}
         <h3 className="text-[1.5rem] font-semibold tracking-[-0.01em]">
           {firstName ? `Thanks, ${firstName}.` : "Thanks."}
         </h3>
-        <p className="mt-3 text-pretty leading-[1.6] text-fg-muted" data-confirm-lede>
-          Someone from our team will give you a call shortly.
-        </p>
 
-        <p className="mt-7 text-[0.8rem] font-semibold tracking-[0.01em] text-fg-subtle">Calling you</p>
-        <ConfirmPerson
-          href="/our-team#reception"
-          name={team.practiceManager.name}
-          role={team.practiceManager.role}
-          photo={team.practiceManager.photo}
-          showRole
-          line={
-            service === "general"
-              ? `${team.practiceManager.name}'s team will call about your enquiry.`
-              : `${team.practiceManager.name}'s team will call to confirm a time.`
-          }
-        />
+        <div className="mt-6">
+          <ConfirmNote
+            lede
+            name={team.practiceManager.name}
+            role={team.practiceManager.role}
+            photo={team.practiceManager.photo}
+            href="/our-team#reception"
+            linkLabel="Meet our reception team"
+          >
+            Hi{firstName ? ` ${firstName}` : ""}, I&rsquo;m {team.practiceManager.name}. Someone from my team will give
+            you a call shortly {service === "general" ? "about your enquiry" : "to confirm a time"}. If it is
+            urgent, calling is faster:{" "}
+            <a href={clinic.phone.href} className="tabular whitespace-nowrap font-medium text-accent hover:underline">
+              {clinic.phone.display}
+            </a>
+            .
+          </ConfirmNote>
+        </div>
 
         {(() => {
           const lead = leadFor(service);
           if (!lead) return null;
           const first = lead.person.name.split(" ")[0];
           return (
-            <>
-              <div className="mt-7 border-t border-[var(--card-border)] pt-7">
-                <p className="text-[0.8rem] font-semibold tracking-[0.01em] text-fg-subtle">Looking after your scan</p>
-              </div>
-              <ConfirmPerson
-                href={lead.href}
+            <div className="mt-7 border-t border-[var(--card-border)] pt-7">
+              <ConfirmNote
                 name={lead.person.name}
                 role={lead.person.role}
                 photo={lead.person.photo}
-                line={`${first}'s ${lead.group} looks forward to meeting you.`}
-              />
-            </>
+                href={lead.href}
+                linkLabel={`Meet the ${lead.group}`}
+              >
+                I&rsquo;m {first}. My {lead.group} and I look forward to meeting you and looking after
+                your scan.
+              </ConfirmNote>
+            </div>
           );
         })()}
-
-        <p className="mt-6 text-pretty text-[0.95rem] leading-[1.55] text-fg-muted">
-          If it is urgent, calling is faster:{" "}
-          <a href={clinic.phone.href} className="tabular whitespace-nowrap font-medium text-accent hover:underline">
-            {clinic.phone.display}
-          </a>
-          .
-        </p>
 
         {/* Ordered by what actually happens next. Preparation first, because
             some scans need fasting or a full bladder; cost second. */}

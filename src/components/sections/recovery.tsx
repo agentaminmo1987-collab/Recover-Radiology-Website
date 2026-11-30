@@ -23,12 +23,11 @@ export function Recovery() {
             Radiology Services
           </h2>
           <p className="mt-6 max-w-[52ch] text-pretty text-[1.1rem] leading-[1.6] text-fg-muted">
-            Recover Radiology is a locally owned imaging practice in{" "}
-            {clinic.address.suburb}, here for {clinic.serviceArea}. We began by
-            providing imaging for the urgent care clinic at Morphett Vale, where the
-            patient is with the doctor now and the answer changes what happens
-            next. That still sets how we work: clear images, quickly, from
-            people who take the time to look after you.
+            {/* Shortened to match the rest of the page (owner, 1 Dec 2026). */}
+            We are a locally owned radiology practice in {clinic.address.suburb},
+            here for {clinic.serviceArea}. We started out scanning for the local urgent
+            care clinic, where a quick, clear answer matters.
+            That is still how we work.
           </p>
         </div>
 

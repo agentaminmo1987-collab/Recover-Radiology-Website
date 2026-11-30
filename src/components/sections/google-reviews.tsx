@@ -1,7 +1,7 @@
 import { MarqueeTouch } from "@/components/marquee-touch";
 import { clinic } from "@/lib/clinic";
 import { googleReviews } from "@/lib/reviews";
-import { ButtonLink } from "@/components/ui";
+import { ButtonLink, SectionLabel } from "@/components/ui";
 import { CountUp } from "@/components/count-up";
 
 /**
@@ -22,14 +22,25 @@ export function GoogleReviews() {
       aria-labelledby="reviews-heading"
       className="overflow-hidden py-[var(--rr-space-2xl)]"
     >
-      <div className="mx-auto max-w-[1180px] px-6 text-center md:px-10">
-        <GoogleRatingBadge />
-        <h2
-          id="reviews-heading"
-          className="mx-auto mt-6 max-w-[20ch] text-balance text-[clamp(1.9rem,4.2vw,2.9rem)] font-semibold leading-[1.08] tracking-[-0.02em]"
-        >
-          What our patients say about their visit
-        </h2>
+      {/* Framed as patient care, with a micro title like the other home
+          sections (owner, 1 Dec 2026). Was a centred "What our patients say
+          about their visit". */}
+      <div className="mx-auto flex max-w-[1180px] flex-col gap-8 px-6 md:flex-row md:items-end md:justify-between md:px-10">
+        <div>
+          <SectionLabel>Reviews</SectionLabel>
+          <h2
+            id="reviews-heading"
+            className="mt-4 max-w-[18ch] text-balance text-[clamp(1.8rem,3.8vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]"
+          >
+            Patient care, in our patients&rsquo; words
+          </h2>
+          <p className="mt-4 max-w-[44ch] text-pretty leading-[1.6] text-fg-muted">
+            Straight from Google, from people who have had their scan with us.
+          </p>
+        </div>
+        <div className="shrink-0">
+          <GoogleRatingBadge />
+        </div>
       </div>
 
       <ReviewsRow className="mt-12" />
