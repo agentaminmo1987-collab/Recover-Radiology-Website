@@ -168,17 +168,18 @@ export const ultrasoundTypes: UltrasoundType[] = [
     preparationLabel: "Renal and pelvic",
   },
   {
-    // Only hips were confirmed by the practice. Paediatric skull and other
-    // named paediatric studies stay off until the practice confirms them.
+    // Hips and skull confirmed by the owner (30 Nov 2026). Other named
+    // paediatric studies stay off until the practice confirms them.
     slug: "paediatric",
     name: "Paediatric",
     alsoCalled: "Children's ultrasound",
     summary:
-      "Ultrasound for babies and children, including baby hip scans. No radiation.",
+      "Ultrasound for babies and children, including baby hip and skull scans. No radiation.",
     whatItIs:
-      "Paediatric ultrasound is ultrasound adapted for babies and children. Because it uses sound waves rather than radiation, it is the gentlest way to image a child, and it can be repeated safely if your doctor needs to follow something over time. A common reason we see babies is a hip scan, which checks that the hip joint is forming properly.",
+      "Paediatric ultrasound is ultrasound adapted for babies and children. Because it uses sound waves rather than radiation, it is the gentlest way to image a child, and it can be repeated safely if your doctor needs to follow something over time. Common reasons we see babies are a hip scan, which checks that the hip joint is forming properly, and a skull scan, which looks at the skull bones and the joins between them.",
     usedFor: [
       "Baby hip scans, to check the hip joint is developing normally",
+      "Baby skull scans, when your doctor wants a look at the shape of your baby's head",
       "Other ultrasound studies your child's doctor refers for",
     ],
     whatToExpect: [

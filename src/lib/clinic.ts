@@ -399,8 +399,8 @@ export const modalities: Modality[] = [
         detail:
           "Abdomen, pelvis, thyroid and soft tissues. Used for gallstones, kidney issues and similar.",
       },
-      // Added by the owner, 30 Nov 2026. Paediatric skull is NOT listed until
-      // the practice confirms it offers it; only hips were confirmed.
+      // Added by the owner, 30 Nov 2026. Hips and skull both confirmed by the
+      // owner the same day.
       {
         name: "Female health",
         detail:
@@ -408,7 +408,7 @@ export const modalities: Modality[] = [
       },
       {
         name: "Paediatric",
-        detail: "Ultrasound for babies and children, including paediatric hips.",
+        detail: "Ultrasound for babies and children, including baby hip and skull scans.",
       },
     ],
     preparation: [
