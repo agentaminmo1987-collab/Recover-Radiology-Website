@@ -109,7 +109,9 @@ export function GoogleRatingBadge({
   );
 }
 
-/** Five stars in the brand green. Not Google gold: the palette has no yellow. */
+/** Five stars in Google's own star gold, #FBBC04 (owner, 30 Nov 2026: a
+ *  deliberate exception to the no-yellow palette, so the rating reads as
+ *  Google's). Decorative: the score is in the aria-label and the text beside. */
 /* Where each star starts and where it swings through on the way in (see
    .rr-star-fly in globals.css): from above the hero copy, looping round the
    score, then landing in its own slot. Pixels relative to the slot. */
@@ -131,7 +133,7 @@ function Stars({
   fly?: boolean;
 }) {
   return (
-    <span role="img" aria-label={label} className={`inline-flex gap-0.5 text-accent ${className}`}>
+    <span role="img" aria-label={label} className={`inline-flex gap-0.5 text-[#FBBC04] ${className}`}>
       {Array.from({ length: 5 }, (_, i) => (
         <svg
           key={i}
