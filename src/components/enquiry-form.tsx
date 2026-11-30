@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { submitEnquiry, type EnquiryState } from "@/app/contact/actions";
-import { clinic } from "@/lib/clinic";
+import { clinic, getModalityMustKnow } from "@/lib/clinic";
 import { ACCEPT_ATTR } from "@/lib/upload-constants";
 import { serviceIcons } from "@/components/service-icons";
 
@@ -52,6 +52,60 @@ const FIELD_STEP: Record<string, Step> = {
   referral: "referral",
   message: "send",
 };
+
+type NextRead = { href: string; label: string; hint: string };
+
+const COST: NextRead = {
+  href: "/billing",
+  label: "What it will cost",
+  hint: "Most services are bulk billed. The exceptions are listed.",
+};
+const IMAGES: NextRead = {
+  href: "/insights/what-happens-to-your-images",
+  label: "What happens to your images after the scan?",
+  hint: "Who reads them, and how the report reaches your doctor.",
+};
+const REFERRAL: NextRead = {
+  href: "/insights/do-i-need-a-referral-for-a-scan",
+  label: "Do I need a referral for a scan?",
+  hint: "Bring it on the day, or ask your doctor to send it ahead.",
+};
+
+/**
+ * What to read while they wait, matched to the scan they booked (owner,
+ * 30 Nov 2026). Preparation first, because getting it wrong costs a second
+ * trip. If no referral was attached, the last slot explains referrals.
+ */
+function nextReads(service: string, hasReferral: boolean): NextRead[] {
+  const byScan: Record<string, NextRead[]> = {
+    ultrasound: [
+      { href: "/ultrasound#preparation", label: "How to prepare for your ultrasound", hint: "Some ultrasounds need fasting or a full bladder. Worth checking now." },
+      { href: "/insights/why-ultrasound-for-soft-tissue-injuries", label: "Why ultrasound for a soft tissue injury?", hint: "What it shows that a still image cannot." },
+      { ...COST, hint: "Most ultrasound is bulk billed. Obstetric scans are the exception." },
+    ],
+    ct: [
+      { href: "/ct#preparation", label: "How to prepare for your CT", hint: "Especially if your scan uses contrast." },
+      IMAGES,
+      { ...COST, hint: "CT is bulk billed." },
+    ],
+    "x-ray": [
+      { href: "/x-ray#preparation", label: "How to prepare for your X-ray", hint: "Usually nothing special, but worth a quick look." },
+      { href: "/insights/what-does-a-radiographer-do", label: "What does a radiographer do?", hint: "The person who will take your X-ray." },
+      IMAGES,
+    ],
+    interventional: [
+      { href: "/interventional#preparation", label: "Before your procedure: blood thinners and medicines", hint: "What we need to know in advance, and how to prepare on the day." },
+      { href: "/insights/osteoarthritis-injections-evidence", label: "CT guided injections for osteoarthritis", hint: "What the evidence says." },
+      { ...COST, hint: "Most procedures are bulk billed. Some are not, and we tell you the fee first." },
+    ],
+  };
+  const reads = byScan[service] ?? [
+    { href: "/patient-information", label: "Preparing for your scan", hint: "Some scans need fasting or a full bladder. Worth checking now." },
+    COST,
+    { href: "/our-clinic", label: "See the clinic", hint: "The rooms, the parking, and where to find the door." },
+  ];
+  return hasReferral ? reads : [...reads.slice(0, 2), REFERRAL];
+}
 
 const isoDay = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
@@ -275,15 +329,27 @@ export function EnquiryForm() {
         {/* Ordered by what actually happens next. Preparation first, because
             some scans need fasting or a full bladder; cost second. */}
         <div className="mt-8 border-t border-[var(--card-border)] pt-6">
+          {/* Safety first for procedures: blood thinners change whether and
+              when a procedure can go ahead, so it is said here, not only
+              behind a link (owner, 30 Nov 2026). Uses the same wording as the
+              service and procedure pages. */}
+          {service === "interventional" ? (
+            <div role="note" className="mb-6 rounded-[var(--radius-md)] border border-accent bg-[color-mix(in_srgb,var(--accent)_8%,var(--card-bg))] px-5 py-4">
+              <p className="font-semibold text-fg">Taking blood thinning medication?</p>
+              <p className="mt-1 text-[0.95rem] leading-[1.55] text-fg-muted">
+                {getModalityMustKnow("interventional")} Call us on{" "}
+                <a href={clinic.phone.href} className="tabular font-medium text-accent hover:underline">
+                  {clinic.phone.display}
+                </a>{" "}
+                if you have not told us yet.
+              </p>
+            </div>
+          ) : null}
           <h4 className="text-[0.8rem] font-semibold tracking-[0.01em] text-fg-subtle">
             While you wait to hear from us
           </h4>
           <ul className="mt-4 grid gap-3">
-            {[
-              { href: "/patient-information", label: "Preparing for your scan", hint: "Some scans need fasting or a full bladder. Worth checking now." },
-              { href: "/billing", label: "What it will cost", hint: "Most services are bulk billed. The exceptions are listed." },
-              { href: "/our-clinic", label: "See the clinic", hint: "The rooms, the parking, and where to find the door." },
-            ].map((l) => (
+            {nextReads(service, files.length > 0).map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}

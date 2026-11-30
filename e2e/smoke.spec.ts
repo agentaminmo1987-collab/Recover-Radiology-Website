@@ -104,15 +104,21 @@ test("every interactive target clears 44px, inline links excepted", async ({
 test("the bulk billing exception is never separated from the claim", async ({
   page,
 }) => {
-  // The single most compliance-sensitive statement on the site. If the headline
-  // ever ships without the exception beside it, that is misleading advertising
-  // by a regulated health service.
-  for (const path of ["/", "/billing"]) {
-    await page.goto(path);
-    const body = await page.locator("main").innerText();
-    expect(body).toContain("Most services are bulk billed");
-    expect(body.toLowerCase()).toContain("obstetric");
-  }
+  // The single most compliance-sensitive statement on the site. The billing
+  // page must state the exceptions beside the claim.
+  await page.goto("/billing");
+  const body = await page.locator("main").innerText();
+  expect(body).toContain("Most services are bulk billed");
+  expect(body.toLowerCase()).toContain("obstetric");
+
+  // The home page was simplified by the owner (30 Nov 2026) after this was
+  // flagged: no exceptions listed there. It must still qualify the claim with
+  // "most", say the fee is confirmed at booking, and link to the full detail.
+  await page.goto("/");
+  const home = page.locator("#billing");
+  await expect(home).toContainText("Most services are bulk billed");
+  await expect(home).toContainText("any fee when you book");
+  await expect(home.locator('a[href="/billing"]')).toBeVisible();
 });
 
 test("enquiry form works with JavaScript disabled", async ({ browser }) => {
@@ -899,7 +905,7 @@ test("each trust tile is one whole link, with its arrow visible on touch", async
   await desktop.close();
 });
 
-test("the service cards and the cost list highlight on scroll too", async ({
+test("the service cards highlight on scroll too", async ({
   page,
 }) => {
   await page.goto("/");
@@ -911,7 +917,7 @@ test("the service cards and the cost list highlight on scroll too", async ({
 
   for (const [label, sel] of [
     ["service cards", "#services li"],
-    ["cost list", "#billing dl > div"],
+    // The cost list left the home page on 30 Nov 2026 (it lives on /billing).
   ] as const) {
     const top = await page.evaluate((s) => {
       const el = document.querySelector(s)!;
@@ -1064,7 +1070,13 @@ test("the enquiry confirmation sends people somewhere useful", async ({ page }) 
   const panel = page.locator("[data-confirm-lede]");
   await expect(panel).toBeVisible({ timeout: 15_000 });
 
-  for (const href of ["/patient-information", "/billing", "/our-clinic"]) {
+  // Matched to the scan booked (X-ray here) and, with no referral attached,
+  // the last link explains referrals.
+  for (const href of [
+    "/x-ray#preparation",
+    "/insights/what-does-a-radiographer-do",
+    "/insights/do-i-need-a-referral-for-a-scan",
+  ]) {
     await expect(
       page.locator(`a[href="${href}"]`).last(),
       `confirmation should link to ${href}`,
@@ -1130,9 +1142,11 @@ test("the injury and pain positioning is on the site and reachable", async ({
   // The practice is called Recover and the tagline is about recovery, but a
   // visitor could previously read the whole home page without learning that
   // injury and pain is most of what the clinic does. The name was decorative.
+  // Home carries a short summary and a button (owner, 30 Nov 2026); the detail
+  // is on the injury and pain page, checked below.
   await page.goto("/");
-  await expect(page.locator("main")).toContainText("We are called Recover");
-  await expect(page.locator('main a[href="/injury-and-pain"]').first()).toBeVisible();
+  await expect(page.locator("#recovery")).toContainText("Work injuries, sporting injuries");
+  await expect(page.locator('#recovery a[href="/injury-and-pain"]')).toBeVisible();
 
   await page.goto("/injury-and-pain");
   const body = await page.locator("main").innerText();
@@ -1338,22 +1352,18 @@ test("the privacy notice is reachable at the point of collection", async ({
   const links = page.locator('a[href="/legal/privacy"]');
   expect(await links.count(), "contact page should link it more than once").toBeGreaterThan(2);
 
-  // Specifically beside the upload field, above the submit button.
-  const upload = page.locator('input[name="referral"]');
-  const notice = await upload.evaluate((el) => {
-    const field = el.closest("div")?.parentElement;
-    return field?.textContent ?? "";
-  });
-  expect(notice.toLowerCase(), "no privacy notice at the upload field").toContain(
-    "health information",
-  );
+  // Specifically beside the upload field. Since the booking journey (30 Nov
+  // 2026) that is the referral step, which comes before the send step, so the
+  // notice is always read before anything can be submitted.
+  const referralStep = page.locator("fieldset", { has: page.locator('input[name="referral"]') });
+  await expect(referralStep).toContainText("health information");
+  await expect(referralStep.locator('a[href="/legal/privacy"]')).toHaveCount(1);
 
-  const submitTop = await page
-    .locator('button[type="submit"]')
-    .evaluate((e) => e.getBoundingClientRect().top);
-  const noticeTop = await page
-    .locator('a[href="/legal/privacy"]')
-    .first()
-    .evaluate((e) => e.getBoundingClientRect().top);
-  expect(noticeTop, "the notice must sit above the submit button").toBeLessThan(submitTop);
+  const order = await page.evaluate(() => {
+    const steps = [...document.querySelectorAll("form fieldset")];
+    const ref = steps.findIndex((f) => f.querySelector('input[name="referral"]'));
+    const send = steps.findIndex((f) => f.querySelector('button[type="submit"]'));
+    return { ref, send };
+  });
+  expect(order.ref, "the referral step must come before the send step").toBeLessThan(order.send);
 });

@@ -490,7 +490,7 @@ export const modalities: Modality[] = [
       "Image guided injections and blocks, performed by experienced radiologists on dedicated procedure days each fortnight.",
     duration: "Varies by procedure. Some require a short observation period",
     bulkBilled: "exceptions",
-    bulkBilledNote: "Some interventional procedures are not bulk billed.",
+    bulkBilledNote: "Aspirations and biopsies are not bulk billed.", // owner, 30 Nov 2026
     types: [
       { name: "Cortisone Injection", detail: "" },
       // Named by what it treats, not by brand. Confirmed by the practice
@@ -546,6 +546,9 @@ export function getModalityMustKnow(slug: ModalitySlug): string | undefined {
  */
 export const billing = {
   headline: "Most services are bulk billed.",
+  /** Home page line (owner, 30 Nov 2026). Exceptions live on /billing. */
+  homeSummary:
+    "Most of our services, including ultrasound, CT and X-ray, are bulk billed with a valid Medicare or concession card. We bill Medicare directly, so there is no gap fee and nothing for you to pay.",
   exceptions:
     "Obstetric scans and some interventional procedures are the exceptions.",
   whatBulkBilledMeans:
@@ -580,7 +583,7 @@ export const billing = {
     },
   ],
   payment: "We accept EFTPOS and credit card. We do not accept AMEX.",
-  feesNote: "Our clerical team will tell you the fee when you book.",
+  feesNote: "Our clerical team will tell you about any fee when you book.",
 } as const;
 
 /**
