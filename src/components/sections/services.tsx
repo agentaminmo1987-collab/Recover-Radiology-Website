@@ -70,7 +70,7 @@ export function Services() {
           >
             <Link
               href={`/${m.slug}`}
-              className="group flex h-full flex-col p-6 transition-colors duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:bg-surface-sunken sm:p-8 lg:p-10"
+              className="rr-svc-card group flex h-full flex-col p-6 transition-colors duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:bg-surface-sunken active:bg-surface-sunken sm:p-8 lg:p-10"
             >
               {/* No index numbers. They implied an order these four do not
                   have: nobody works through ultrasound to X-ray in sequence,
@@ -145,7 +145,7 @@ export function Services() {
                     height={640}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-[var(--rr-dur-enter)] ease-[var(--rr-ease)] group-hover:scale-[1.03]"
+                    className="rr-svc-photo h-full w-full object-cover transition-transform duration-[var(--rr-dur-enter)] ease-[var(--rr-ease)] group-hover:scale-[1.03]"
                   />
                 </picture>
               </div>

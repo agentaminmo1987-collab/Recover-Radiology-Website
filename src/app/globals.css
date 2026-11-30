@@ -1036,3 +1036,30 @@ summary {
   from { transform: translateX(-60%); }
   to { transform: translateX(60%); }
 }
+
+/* Our Radiology Services cards on touch screens (owner, 30 Nov 2026): no
+   hover there, so each card takes the desktop hover tint as it passes the
+   middle of the screen, and on tap (active:), with a slight photo zoom. */
+@supports (animation-timeline: view()) {
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    .rr-svc-card {
+      animation: rr-svc-tint linear both;
+      animation-timeline: view();
+      animation-range: cover 25% cover 75%;
+    }
+    /* And the same slight photo zoom as the desktop hover. */
+    .rr-svc-photo {
+      animation: rr-svc-zoom linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 85%;
+    }
+  }
+}
+@keyframes rr-svc-zoom {
+  0%, 100% { transform: none; }
+  35%, 65% { transform: scale(1.05); }
+}
+@keyframes rr-svc-tint {
+  0%, 100% { background-color: transparent; }
+  30%, 70% { background-color: var(--surface-sunken); }
+}

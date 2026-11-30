@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { clinic } from "@/lib/clinic";
 import { Section } from "@/components/ui";
 
@@ -30,7 +31,9 @@ export function Recovery() {
       <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <div className="max-w-[46rem]">
           <h2 className="max-w-[16ch] text-balance text-[clamp(1.8rem,3.8vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
-            {clinic.tagline}
+            {/* Owner, 30 Nov 2026 (was the tagline, which still shows in the
+                footer and page titles). */}
+            Radiology Services
           </h2>
           <p className="mt-6 max-w-[52ch] text-pretty text-[1.1rem] leading-[1.6] text-fg-muted">
             Recover Radiology is a locally owned imaging practice in{" "}
@@ -55,6 +58,16 @@ export function Recovery() {
           ))}
         </ul>
       </div>
+
+      {/* To the About us page, at the foot of the section (owner, 30 Nov
+          2026). Same style as "Full billing detail". */}
+      <Link
+        href="/about"
+        className="mt-10 inline-flex min-h-[44px] items-center gap-2 font-semibold text-accent hover:underline"
+      >
+        About us
+        <span aria-hidden>&rarr;</span>
+      </Link>
     </Section>
   );
 }
