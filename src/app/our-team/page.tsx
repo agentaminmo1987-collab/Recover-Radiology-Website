@@ -246,8 +246,9 @@ export default function OurTeamPage() {
           </dl>
         </Section>
 
-        {/* Sonography. The group the practice most wants seen. */}
-        <Section tone="raised" className="border-y border-[var(--card-border)]">
+        {/* Sonography. The group the practice most wants seen. The id is the
+            target of "Meet the team" on the Ultrasound page. */}
+        <Section id="sonography" tone="raised" className="border-y border-[var(--card-border)]">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
               <h2 className="text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">
@@ -297,8 +298,9 @@ export default function OurTeamPage() {
         </Section>
 
         {/* Radiography. They run X-ray and CT, which between them are most of
-            the examinations performed here. */}
-        <Section>
+            the examinations performed here. Target of "Meet the team" on the
+            CT and X-ray pages. */}
+        <Section id="radiography">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
               <h2 className="text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">

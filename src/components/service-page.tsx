@@ -10,6 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
 import { Section, SectionLabel, ButtonLink, Card, CallButton } from "@/components/ui";
 import { HeroVideo } from "@/components/hero-video";
+import { ServiceTeam } from "@/components/sections/service-team";
 
 /**
  * One template for all four modalities (§6: consistent structure, consistent
@@ -469,6 +470,9 @@ export function ServicePage({ slug }: { slug: ModalitySlug }) {
             </Link>
           </p>
         </Section>
+
+        {/* The people who perform this modality (owner, 30 Nov 2026). */}
+        <ServiceTeam slug={slug} />
 
         {/* Common questions. Native <details>, so it works with no JavaScript,
             is keyboard accessible and screen-reader announced for free, and the

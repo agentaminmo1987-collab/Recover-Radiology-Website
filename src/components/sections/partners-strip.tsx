@@ -12,8 +12,9 @@
  * Full colour (owner, 30 Nov 2026): partner marks keep their own brand
  * colours, which the house no-red rule does not override.
  *
- * Still to add: the high-level disinfection (HLD) provider, once the owner
- * confirms the company.
+ * Lumicare (probe high-level disinfection) added 30 Nov 2026: their own
+ * wordmark from lumicare.one, which they publish white only; recoloured to a
+ * single dark tone here so it shows on the white card. Same mark, one colour.
  *
  * Same CSS-only loop as the reviews row: printed twice and slid by half its
  * width; pauses on hover and focus; stands still under reduced motion.
@@ -25,6 +26,8 @@ const partners = [
   { name: "Kestral, makers of Karisma", logo: "/img/partners/kestral.svg", h: "h-7" },
   { name: "Intelerad", logo: "/img/partners/intelerad.svg", h: "h-6" },
   { name: "Medicare Urgent Care Clinic", logo: "/img/partners/medicare-ucc.png", h: "h-10" },
+  // Lumicare, the probe high-level disinfection provider (owner, 30 Nov 2026).
+  { name: "Lumicare", logo: "/img/partners/lumicare.png", h: "h-5" },
 ];
 
 export function PartnersStrip() {
