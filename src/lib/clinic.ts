@@ -92,6 +92,14 @@ export const clinic = {
   serviceArea: "Adelaide's southern suburbs",
 
   /**
+   * Main roads beside the clinic, for the home hero. Measured on OpenStreetMap
+   * from the Google pin (geo above) on 30 Nov 2026: Main South Road and Beach
+   * Road are each about 250 m away. The Southern Expressway is about 1.9 km,
+   * too far to call "just off".
+   */
+  keyRoads: "Main South Road and Beach Road",
+
+  /**
    * Neighbouring suburbs, for local search.
    *
    * GEOGRAPHY, NOT A CLAIM. These are the suburbs adjacent to Morphett Vale in

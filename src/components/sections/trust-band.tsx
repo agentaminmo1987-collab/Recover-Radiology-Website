@@ -22,9 +22,15 @@ import { REPORT_TURNAROUND, SAME_DAY, clinic } from "@/lib/clinic";
  * The highlight is scroll-linked, not time-based. See `.trust-item` in
  * globals.css for why that distinction matters here.
  */
+/**
+ * Phones read the band as one column in the owner's order (30 Nov 2026):
+ * bulk billed, same day, reports, then the area. Tablet and desktop keep the
+ * original order, so `mobileOrder` resets at sm.
+ */
 const facts = [
   {
     value: "Bulk billed",
+    mobileOrder: "order-1",
     href: "/billing",
     label:
       "Most services, billed directly to Medicare with no gap fee. Obstetric and some interventional are the exceptions.",
@@ -32,6 +38,7 @@ const facts = [
   },
   {
     value: REPORT_TURNAROUND,
+    mobileOrder: "order-3",
     href: "/ultrasound",
     label: "Ultrasound reports to your referring doctor.",
     more: "About ultrasound",
@@ -41,6 +48,7 @@ const facts = [
     // services, not just X-ray. The walk-in stays in the label because it is
     // the one case where you do not need to ring first.
     value: SAME_DAY.claim,
+    mobileOrder: "order-2",
     href: "/contact",
     label:
       "Often available. Call to book one. X-ray also takes walk-ins during business hours.",
@@ -48,6 +56,7 @@ const facts = [
   },
   {
     value: clinic.serviceArea,
+    mobileOrder: "order-4",
     href: "/contact",
     label: `${clinic.address.line1}, ${clinic.address.suburb}.`,
     more: "Find us",
@@ -86,6 +95,8 @@ export function TrustBand() {
               style={{ "--i": i } as React.CSSProperties}
               className={[
                 "trust-item group relative",
+                f.mobileOrder,
+                "sm:order-none",
                 // Column rules, not boxes. Suppressed on the first item of each
                 // row so the grid never opens with a stray edge.
                 "lg:border-l lg:border-[var(--card-border)]",

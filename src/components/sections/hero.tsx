@@ -82,7 +82,14 @@ export function Hero() {
             {clinic.heroTitle}
           </h1>
 
-          <p className="mt-5 text-pretty text-[1.02rem] leading-[1.45] text-fg-muted sm:text-[1.08rem] sm:leading-[1.5] md:mt-7 md:text-[1.3rem]">
+          {/* Phones only for now (owner, 30 Nov 2026: mobile first, leave
+              desktop): key roads, bulk billing, same day. "Often" stays on
+              same day: SAME_DAY is "often available", never promised. */}
+          <p className="mt-5 text-pretty text-[1.02rem] leading-[1.45] text-fg-muted sm:hidden">
+            Just off {clinic.keyRoads}. Bulk billing available, and same day
+            appointments are often possible.
+          </p>
+          <p className="mt-5 hidden text-pretty text-fg-muted sm:block sm:text-[1.08rem] sm:leading-[1.5] md:mt-7 md:text-[1.3rem]">
             Ultrasound, CT, X-ray and image guided procedures in{" "}
             {clinic.address.suburb}. Most services are bulk billed, and your
             report reaches your doctor within {REPORT_TURNAROUND}.
