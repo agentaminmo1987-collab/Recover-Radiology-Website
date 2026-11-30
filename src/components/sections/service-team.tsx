@@ -62,7 +62,7 @@ export function ServiceTeam({ slug }: { slug: ModalitySlug }) {
         <ul
           className={
             "grid gap-x-4 gap-y-6 " +
-            (people.length > 2 ? "grid-cols-3 sm:grid-cols-5" : "grid-cols-2 sm:max-w-[22rem]")
+            (people.length > 2 ? "grid-cols-3" : "grid-cols-2 sm:max-w-[22rem]")
           }
         >
           {people.map((p) => (

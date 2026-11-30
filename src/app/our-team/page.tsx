@@ -306,7 +306,7 @@ export default function OurTeamPage() {
               </div>
             </div>
 
-            <ul className="grid gap-4 sm:grid-cols-3 lg:content-start">
+            <ul className="grid grid-cols-2 gap-4 lg:content-start">
               {/* Uses each person's own role, so the Chief Sonographer reads as
                   Chief Sonographer. It previously hardcoded "Sonographer" for
                   everyone, which flattened the one piece of seniority the

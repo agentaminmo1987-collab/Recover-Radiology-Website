@@ -712,6 +712,9 @@ export const team = {
     { name: "Danny", role: "Senior Sonographer", photo: "/img/team/danny" },
     // Added 29 Nov 2026 in Marko's place; Senior confirmed by the owner 30 Nov.
     { name: "Binh", role: "Senior Sonographer", photo: "/img/team/binh" },
+    // Marko back on the team (owner, 1 Dec 2026), Senior Sonographer as
+    // first published. Studio portrait from the Higgsfield shoot, 27 Oct 2026.
+    { name: "Marko", role: "Senior Sonographer", photo: "/img/team/marko" },
   ],
   /** Confirmed by the practice, 2026-08-12. They run X-ray and CT. */
   radiographers: [
@@ -742,7 +745,7 @@ export const team = {
    */
   combinedExperience: "over 50 years of combined experience",
   combinedExperienceDisplay: "50+ years",
-  sonographerCount: 5,
+  sonographerCount: 6,
   radiographerCount: 2,
 } as const;
 
