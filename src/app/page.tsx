@@ -31,9 +31,11 @@ export default function Home() {
         <Services />
         {/* Reviews straight after the services (owner, 30 Nov 2026). */}
         <GoogleReviews />
-        <Recovery />
+        {/* Owner's order, 30 Nov 2026: how it works, then cost, then the
+            injury section. */}
         <HowItWorks />
         <Billing />
+        <Recovery />
         <Credibility />
         <LocationBook />
       </main>
