@@ -5,6 +5,7 @@ import { HeroLogo } from "@/components/hero-logo";
 import { HeroVideo } from "@/components/hero-video";
 import Link from "next/link";
 import { HeroSkip } from "@/components/hero-skip";
+import { HeroTicker } from "@/components/hero-ticker";
 
 /**
  * Hero.
@@ -95,24 +96,12 @@ export function Hero() {
               billing and same day sit in the trust band straight below. */}
           {/* Each service is a link to its page; on hover it grows a little,
               goes bolder and turns green (owner, 30 Nov 2026). All sizes. */}
-          <ul style={{ "--d": 2 } as React.CSSProperties} className="rr-hero-in mt-5 flex flex-nowrap items-center gap-x-1.5 whitespace-nowrap text-[clamp(0.8rem,4vw,1.05rem)] font-medium text-fg-muted sm:gap-x-2.5 md:mt-7 md:text-[1.25rem]">
-            {[
-              { name: "Ultrasound", href: "/ultrasound" },
-              { name: "CT", href: "/ct" },
-              { name: "X-ray", href: "/x-ray" },
-              { name: "Interventional", href: "/interventional" },
-            ].map((s, i) => (
-              <li key={s.name} className="flex items-center gap-1.5 sm:gap-2.5">
-                {i > 0 && <span aria-hidden className="text-accent">·</span>}
-                <Link
-                  href={s.href}
-                  className="inline-flex min-h-11 origin-center items-center transition-[transform,color,font-weight] duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:scale-110 hover:font-bold hover:text-accent focus-visible:scale-110 focus-visible:font-bold focus-visible:text-accent"
-                >
-                  {s.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* Split-flap board: services (as links), then bulk billing, then
+              same day appointments (owner, 30 Nov 2026). See HeroTicker. */}
+          <HeroTicker
+            style={{ "--d": 2 } as React.CSSProperties}
+            className="rr-hero-in mt-5 text-[clamp(0.8rem,4vw,1.05rem)] font-medium text-fg-muted md:mt-7 md:text-[1.25rem]"
+          />
           <p style={{ "--d": 2 } as React.CSSProperties} className="rr-hero-in mt-3 hidden text-pretty text-fg-muted sm:block sm:text-[1.08rem] sm:leading-[1.5] md:text-[1.3rem]">
             Most services are bulk billed, and your report reaches your doctor
             within {REPORT_TURNAROUND}.

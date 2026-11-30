@@ -385,6 +385,29 @@ test("the hero copy fades in after the video, and a touch shows it at once", asy
     .toBe(1);
 });
 
+test("the hero service line flips to bulk billing, then same day, then back", async ({
+  page,
+}) => {
+  // Owner, 30 Nov 2026: a split-flap board. Services (as links) for 15s,
+  // then "Bulk billing available", then "Same day appointments available".
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const board = page.locator(".rr-flapboard");
+  await expect(board.locator('a[href="/ct"]')).toBeVisible();
+  const oneLine = () => board.evaluate((b) => b.scrollWidth <= b.clientWidth + 1);
+  expect(await oneLine(), "services fit one line").toBe(true);
+
+  await expect(board).toContainText("Bulk billing available", { timeout: 19_000 });
+  expect(await oneLine(), "bulk billing fits one line").toBe(true);
+  await expect(board).toContainText("Same day appointments available", { timeout: 8_000 });
+  expect(await oneLine(), "same day fits one line").toBe(true);
+  await expect(board.locator('a[href="/ct"]')).toBeVisible({ timeout: 8_000 });
+
+  // Screen readers get the message once, quietly, not the moving board.
+  await expect(board.locator(".sr-only")).toContainText("Bulk billing and same day");
+});
+
 test("a general enquiry skips the scan questions and needs a message", async ({
   page,
 }) => {
