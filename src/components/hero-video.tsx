@@ -30,6 +30,9 @@ export function HeroVideo({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [allowed, setAllowed] = useState(false);
+  // Phones get the 720p encode (about a tenth of the size, 30 Nov 2026). The
+  // frame sits behind a 90%+ scrim at phone width, so 1080p bought nothing.
+  const [phone, setPhone] = useState(false);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -38,6 +41,7 @@ export function HeroVideo({
     };
 
     const decide = () => {
+      setPhone(window.matchMedia("(max-width: 639px)").matches);
       if (reduce.matches) return setAllowed(false);
       if (nav.connection?.saveData) return setAllowed(false);
       if (/2g/.test(nav.connection?.effectiveType ?? "")) return setAllowed(false);
@@ -75,14 +79,29 @@ export function HeroVideo({
   return (
     <div aria-hidden className={`absolute inset-0 overflow-hidden ${className}`}>
       {/* The poster is a real image, so there is never an empty frame. */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${poster})` }}
+      {/* A real <img> with a srcset, not a CSS background: the browser finds it
+          in the HTML straight away (it is the LCP element) and a phone fetches
+          the 640 or 1024 cut instead of the 1600. Posters follow the
+          name-1600.avif / -1024 / -640 convention in public/img/poster. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={poster}
+        srcSet={
+          poster.endsWith("-1600.avif")
+            ? [640, 1024, 1600]
+                .map((w) => `${poster.replace("-1600.avif", `-${w}.avif`)} ${w}w`)
+                .join(", ")
+            : undefined
+        }
+        sizes="100vw"
+        alt=""
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover"
       />
       {allowed ? (
         <video
           ref={ref}
-          src={src}
+          src={phone ? src.replace(/\.mp4$/, "-720.mp4") : src}
           poster={poster}
           muted
           loop

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { REPORT_TURNAROUND, SAME_DAY, clinic } from "@/lib/clinic";
+import { SAME_DAY, clinic } from "@/lib/clinic";
 
 /**
  * Trust band. Every item here is substantiable from the verified fact set.
@@ -37,10 +37,12 @@ const facts = [
     more: "What is covered",
   },
   {
-    value: REPORT_TURNAROUND,
+    // Owner's wording, 30 Nov 2026. Says 24 hours, tighter than
+    // REPORT_TURNAROUND, which the hero and other pages still use.
+    value: "Fast reports",
     mobileOrder: "order-3",
     href: "/ultrasound",
-    label: "Ultrasound reports to your referring doctor.",
+    label: "Reports back to your referring doctor within 24 hours.",
     more: "About ultrasound",
   },
   {
@@ -55,10 +57,11 @@ const facts = [
     more: "Call or enquire",
   },
   {
-    value: clinic.serviceArea,
+    // Owner's wording, 30 Nov 2026 (was clinic.serviceArea).
+    value: "Locally owned",
     mobileOrder: "order-4",
     href: "/contact",
-    label: `${clinic.address.line1}, ${clinic.address.suburb}.`,
+    label: `A Southern Adelaide business. ${clinic.address.line1}, ${clinic.address.suburb}.`,
     more: "Find us",
   },
 ];
@@ -85,9 +88,9 @@ export function TrustBand() {
           Why patients are referred here
         </h2>
 
-        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map((f, i) => (
-            <div
+            <li
               key={f.value}
               // --i drives the stagger. Each item's scroll range starts a
               // little later than the one before it, so the highlight travels
@@ -114,17 +117,17 @@ export function TrustBand() {
                   "sm:[&:nth-child(odd)]:pl-0",
                 ].join(" ")}
               >
-                <dt className="tabular trust-item__value text-[1.35rem] font-medium leading-[1.15] md:text-[1.5rem]">
+                <p className="tabular trust-item__value text-[1.35rem] font-medium leading-[1.15] md:text-[1.5rem]">
                   {f.value}
-                </dt>
+                </p>
 
                 {/* The rule is the highlight. It wipes in from the left as the
                     item enters, then stays. */}
                 <span aria-hidden className="trust-item__rule mt-2.5 block h-px w-full" />
 
-                <dd className="mt-2.5 max-w-[34ch] text-[0.92rem] leading-[1.5] text-fg-muted">
+                <p className="mt-2.5 max-w-[34ch] text-[0.92rem] leading-[1.5] text-fg-muted">
                   {f.label}
-                </dd>
+                </p>
 
                 {/* Visible always on touch, hidden until hover on a mouse.
                     Gated on (hover: hover) because a touch device fires no
@@ -140,9 +143,9 @@ export function TrustBand() {
                 </span>
                 <span className="sr-only">. {f.more}</span>
               </Link>
-            </div>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   );

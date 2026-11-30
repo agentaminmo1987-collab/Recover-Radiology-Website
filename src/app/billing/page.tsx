@@ -117,7 +117,7 @@ export default function BillingPage() {
                     <dt>
                       <Link
                         href={`/${m.slug}`}
-                        className="text-[1.05rem] font-medium text-fg hover:text-accent"
+                        className="inline-flex min-h-11 items-center text-[1.05rem] font-medium text-fg hover:text-accent sm:inline sm:min-h-0"
                       >
                         {m.name}
                       </Link>

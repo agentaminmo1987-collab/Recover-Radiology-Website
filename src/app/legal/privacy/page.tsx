@@ -213,7 +213,7 @@ export default function PrivacyPage() {
                 <br />
                 <a
                   href={clinic.phone.href}
-                  className="tabular font-medium text-accent hover:underline"
+                  className="tabular inline-flex min-h-11 items-center font-medium text-accent hover:underline sm:inline sm:min-h-0"
                 >
                   {clinic.phone.display}
                 </a>
