@@ -73,7 +73,7 @@ export default async function Image() {
               maxWidth: 860,
             }}
           >
-            Ultrasound, CT, X-ray and image guided procedures. Ultrasound reports
+            Ultrasound, CT, X-ray and image guided procedures. Reports
             to your doctor within {REPORT_TURNAROUND}.
           </div>
         </div>

@@ -246,102 +246,8 @@ export default function OurTeamPage() {
           </dl>
         </Section>
 
-        {/* Sonography. The group the practice most wants seen. The id is the
-            target of "Meet the team" on the Ultrasound page. */}
-        <Section id="sonography" tone="raised" className="border-y border-[var(--card-border)]">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-            <div>
-              <h2 className="text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">
-                Sonography
-              </h2>
-              <p className="mt-6 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
-                Ultrasound is the one examination where the person holding the
-                probe is also the person finding the answer. The image is made
-                live, and what gets captured depends on the sonographer knowing
-                what to look for while they look.
-              </p>
-              <p className="mt-4 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
-                Our {team.sonographerCount} sonographers cover musculoskeletal,
-                vascular, obstetric, general, female health and paediatric
-                scanning between them, with{" "}
-                {team.combinedExperience.toLowerCase()}, and none of them are
-                junior. Several are specialist musculoskeletal sonographers,
-                which is why injury and pain referrals make up so much of what
-                we do.
-              </p>
-              <div className="mt-8">
-                <ButtonLink href="/ultrasound" variant="ghost">
-                  What we scan
-                </ButtonLink>
-              </div>
-            </div>
-
-            <ul className="grid gap-4 sm:grid-cols-3 lg:content-start">
-              {/* Uses each person's own role, so the Chief Sonographer reads as
-                  Chief Sonographer. It previously hardcoded "Sonographer" for
-                  everyone, which flattened the one piece of seniority the
-                  practice has published.
-
-                  `alsoHolds` (the Royal Adelaide Hospital position) is
-                  deliberately NOT rendered yet. It is the strongest credential
-                  on the site and it needs his consent first. QUESTIONS.md. */}
-              {team.sonographers.map((s) => (
-                <PersonCard
-                  key={s.name}
-                  name={s.name}
-                  role={s.role}
-                  credentials={"credentials" in s ? s.credentials : undefined}
-                  photo={"photo" in s ? s.photo : undefined}
-                />
-              ))}
-            </ul>
-          </div>
-        </Section>
-
-        {/* Radiography. They run X-ray and CT, which between them are most of
-            the examinations performed here. Target of "Meet the team" on the
-            CT and X-ray pages. */}
-        <Section id="radiography">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-            <div>
-              <h2 className="text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">
-                Radiography
-              </h2>
-              <p className="mt-6 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
-                Radiographers perform your X-ray and CT. Positioning is most of
-                the skill: the same examination can answer the question clearly
-                or not at all depending on how you are placed, and doing it well
-                means using the lowest dose that still produces a diagnostic
-                image.
-              </p>
-              <p className="mt-4 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
-                They are also the people who talk you through what is about to
-                happen, and who notice when someone is finding it hard.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href="/x-ray" variant="ghost">
-                  X-ray
-                </ButtonLink>
-                <ButtonLink href="/ct" variant="ghost">
-                  CT
-                </ButtonLink>
-              </div>
-            </div>
-
-            <ul className="grid gap-4 sm:grid-cols-2 lg:content-start">
-              {team.radiographers.map((r) => (
-                <PersonCard
-                  key={r.name}
-                  name={r.name}
-                  role={r.role}
-                  credentials={"credentials" in r ? r.credentials : undefined}
-                  photo={r.photo}
-                />
-              ))}
-            </ul>
-          </div>
-        </Section>
-
+        {/* Order (owner, 1 Dec 2026): reception and booking first, then
+            sonography, then radiography. */}
         {/* Reception. The first voice you hear and the desk you check in at. */}
         <Section tone="raised" className="border-y border-[var(--card-border)]">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
@@ -383,6 +289,105 @@ export default function OurTeamPage() {
           </div>
         </Section>
 
+        {/* Sonography. The group the practice most wants seen. The id is the
+            target of "Meet the team" on the Ultrasound page. */}
+        <Section id="sonography">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div>
+              <h2 className="text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">
+                Sonography
+              </h2>
+              <p className="mt-6 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
+                Ultrasound is the one examination where the person holding the
+                probe is also the person finding the answer. The image is made
+                live, and what gets captured depends on the sonographer knowing
+                what to look for while they look.
+              </p>
+              <p className="mt-4 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
+                Our {team.sonographerCount} sonographers cover musculoskeletal,
+                vascular, obstetric, general, female health and paediatric
+                scanning between them, with{" "}
+                {team.combinedExperience.toLowerCase()}, and none of them are
+                junior. Several are specialist musculoskeletal sonographers,
+                which is why injury and pain referrals make up so much of what
+                we do.
+              </p>
+              <div className="mt-8">
+                <ButtonLink href="/ultrasound" variant="ghost">
+                  Ultrasound
+                </ButtonLink>
+              </div>
+            </div>
+
+            <ul className="grid gap-4 sm:grid-cols-3 lg:content-start">
+              {/* Uses each person's own role, so the Chief Sonographer reads as
+                  Chief Sonographer. It previously hardcoded "Sonographer" for
+                  everyone, which flattened the one piece of seniority the
+                  practice has published.
+
+                  `alsoHolds` (the Royal Adelaide Hospital position) is
+                  deliberately NOT rendered yet. It is the strongest credential
+                  on the site and it needs his consent first. QUESTIONS.md. */}
+              {team.sonographers.map((s) => (
+                <PersonCard
+                  key={s.name}
+                  name={s.name}
+                  role={s.role}
+                  credentials={"credentials" in s ? s.credentials : undefined}
+                  photo={"photo" in s ? s.photo : undefined}
+                />
+              ))}
+            </ul>
+          </div>
+        </Section>
+
+        {/* Radiography. They run X-ray and CT, which between them are most of
+            the examinations performed here. Target of "Meet the team" on the
+            CT and X-ray pages. */}
+        <Section id="radiography" tone="raised" className="border-y border-[var(--card-border)]">
+          {/* Same column split and two-up grid as reception, so Marlon and
+              Brandon's portraits are the same size as the reception team's
+              (owner, 1 Dec 2026). */}
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <div>
+              <h2 className="text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">
+                Radiography
+              </h2>
+              <p className="mt-6 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
+                Radiographers perform your X-ray and CT. Positioning is most of
+                the skill: the same examination can answer the question clearly
+                or not at all depending on how you are placed, and doing it well
+                means using the lowest dose that still produces a diagnostic
+                image.
+              </p>
+              <p className="mt-4 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
+                They are also the people who talk you through what is about to
+                happen, and who notice when someone is finding it hard.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <ButtonLink href="/x-ray" variant="ghost">
+                  X-ray
+                </ButtonLink>
+                <ButtonLink href="/ct" variant="ghost">
+                  CT
+                </ButtonLink>
+              </div>
+            </div>
+
+            <ul className="grid grid-cols-2 gap-4 lg:content-start">
+              {team.radiographers.map((r) => (
+                <PersonCard
+                  key={r.name}
+                  name={r.name}
+                  role={r.role}
+                  credentials={"credentials" in r ? r.credentials : undefined}
+                  photo={r.photo}
+                />
+              ))}
+            </ul>
+          </div>
+        </Section>
+
         {/* Radiologists. No names, because none have been supplied, and
             inventing one for a doctor who signs reports is not a small error.
             The photograph is of reporting, which is what this section is about,
@@ -401,7 +406,7 @@ export default function OurTeamPage() {
               <p className="mt-4 text-pretty leading-[1.65] text-fg-muted">
                 Your report goes to the doctor who referred you, so the
                 conversation about what it means happens with someone who
-                already knows your history. Ultrasound reports reach them within{" "}
+                already knows your history. Reports reach them within{" "}
                 {REPORT_TURNAROUND}.
               </p>
               <p className="mt-8">

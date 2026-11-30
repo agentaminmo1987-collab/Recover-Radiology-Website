@@ -130,12 +130,12 @@ const prettyDay = (iso: string) => {
     : d.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" });
 };
 
-const fieldBase =
+export const fieldBase =
   "w-full rounded-[var(--radius-md)] border bg-[var(--field-bg)] px-4 py-3 text-[1.05rem] " +
   "text-[var(--field-text)] placeholder:text-[var(--field-placeholder)] " +
   "transition-colors duration-[var(--rr-dur-micro)] min-h-[52px]";
 
-const primaryBtn =
+export const primaryBtn =
   "inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[var(--radius-md)] " +
   "bg-[var(--btn-primary-bg)] px-7 font-semibold text-[var(--btn-primary-text)] " +
   "transition-colors hover:bg-[var(--btn-primary-bg-hover)] disabled:opacity-60";
@@ -146,7 +146,7 @@ const ghostBtn =
   "hover:border-accent hover:text-accent";
 
 /** A big tappable choice: a real radio with a real label, styled as a card. */
-function Choice({
+export function Choice({
   id,
   name,
   value,
@@ -198,7 +198,7 @@ function Choice({
   );
 }
 
-function IconDot({ children }: { children: React.ReactNode }) {
+export function IconDot({ children }: { children: React.ReactNode }) {
   return (
     <span
       aria-hidden
@@ -209,7 +209,7 @@ function IconDot({ children }: { children: React.ReactNode }) {
   );
 }
 
-function ChatIcon({ className = "h-5 w-5" }: { className?: string }) {
+export function ChatIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
       <path d="M20 12.5a7.5 7.5 0 0 1-10.9 6.7L4 20.5l1.4-4.6A7.5 7.5 0 1 1 20 12.5z" />
@@ -228,7 +228,7 @@ function NotSureIcon({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-function ErrorText({ id, children }: { id: string; children?: string }) {
+export function ErrorText({ id, children }: { id: string; children?: string }) {
   if (!children) return null;
   return (
     <p id={id} role="alert" className="mt-2 text-[0.92rem] font-medium text-[var(--danger)]">
@@ -286,7 +286,9 @@ export function EnquiryForm() {
     // readers, without scrolling. Instant under reduced motion.
     successRef.current?.focus({ preventScroll: true });
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    // To the top of the confirmation, wherever the form sits: the top of the
+    // contact page, or under the hero on the phone home page (1 Dec 2026).
+    successRef.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
   }, [state.ok]);
 
   // A server-side error sends the visitor back to the step that holds it.
@@ -347,7 +349,7 @@ export function EnquiryForm() {
       <div
         ref={successRef}
         tabIndex={-1}
-        className="rounded-[var(--radius-lg)] border border-accent bg-surface-sunken p-8"
+        className="scroll-mt-24 rounded-[var(--radius-lg)] border border-accent bg-surface-sunken p-8"
       >
         <h3 className="text-[1.3rem] font-semibold">Thank you, we have that.</h3>
         <p className="mt-3 text-pretty leading-[1.6] text-fg-muted" data-confirm-lede>

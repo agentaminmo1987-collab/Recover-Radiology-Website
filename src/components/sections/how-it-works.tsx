@@ -1,5 +1,5 @@
 import { REPORT_TURNAROUND } from "@/lib/clinic";
-import { Section, H2 } from "@/components/ui";
+import { Section, SectionLabel, H2 } from "@/components/ui";
 
 /**
  * Four steps, referral to report. Reduces uncertainty for a first-time patient,
@@ -27,14 +27,16 @@ const steps = [
   {
     n: "04",
     title: "Your doctor gets the report",
-    body: `A radiologist reports your images and sends the result to your referring doctor, within ${REPORT_TURNAROUND} for ultrasound. Your doctor will then discuss your results with you.`,
+    body: `A radiologist reports your images and sends the result to your referring doctor, within ${REPORT_TURNAROUND}. Your doctor will then discuss your results with you.`,
   },
 ];
 
 export function HowItWorks() {
   return (
     <Section id="how-it-works">
-      <H2 className="max-w-[16ch]">From referral to result</H2>
+      {/* Micro title (owner, 1 Dec 2026). */}
+      <SectionLabel>Process</SectionLabel>
+      <H2 className="mt-4 max-w-[16ch]">From referral to result</H2>
 
       {/* PHONES: a vertical timeline (owner, 30 Nov 2026). Each step has a
           numbered node joined to the next by a line. As the page scrolls, the

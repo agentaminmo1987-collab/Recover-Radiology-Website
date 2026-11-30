@@ -1361,17 +1361,19 @@ test("home page reviews are service reviews, never clinical claims", async ({ pa
   expect(await page.content()).not.toContain("aggregateRating");
 });
 
-test("we ask for reviews, and only the home page shows any", async ({ page }) => {
+test("we ask for reviews, and only the home and referrers pages show any", async ({ page }) => {
   // Asking is always permitted. Since 29 Nov 2026 the home page also shows
-  // service-only Google reviews and the listing score (owner's request); the
-  // other pages still quote neither.
-  await page.goto("/contact");
+  // service-only Google reviews and the listing score (owner's request), and
+  // since 1 Dec 2026 so does Referrers ("Why refer to us"). The other pages
+  // still quote neither. The contact page's review card was removed (owner,
+  // 30 Nov 2026), so the ask is checked on the home page.
+  await page.goto("/");
   // Straight to Google's write-a-review box (owner, 30 Nov 2026).
   const link = page.locator('main a[href*="writereview?placeid="]', { hasText: /review/i });
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute("rel", /noopener/);
 
-  for (const path of ["/contact", "/our-team", "/about", "/referrers"]) {
+  for (const path of ["/contact", "/our-team", "/about"]) {
     await page.goto(path);
     const body = await page.locator("body").innerText();
     expect(body, `${path} quotes a rating`).not.toMatch(
@@ -1407,4 +1409,25 @@ test("the privacy notice is reachable at the point of collection", async ({
     return { ref, send };
   });
   expect(order.ref, "the referral step must come before the send step").toBeLessThan(order.send);
+});
+
+test("referrers have their own enquiry journey: pads, portal, visit, general", async ({ page }) => {
+  // Owner, 1 Dec 2026: separate from a patient booking a scan.
+  test.setTimeout(60_000);
+  await page.goto("/referrers#enquire");
+  for (const t of ["Request referral pads", "Request portal access", "Book a practice visit", "General enquiry"]) {
+    await expect(page.locator("#enquire")).toContainText(t);
+  }
+  await page.click('label[for="topic-portal"]');
+  await page.fill("#r-name", "Dr Test");
+  await page.fill("#r-practice", "Test Practice");
+  await page.fill("#r-phone", "0400000000");
+  // Portal access needs an email for the login.
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await expect(page.locator("#r-email-error")).toBeVisible();
+  await page.fill("#r-email", "dr.test@example.com");
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await page.waitForTimeout(3200);
+  await page.getByRole("button", { name: /Send to our practice manager/ }).click();
+  await expect(page.locator("[data-referrer-confirm]")).toContainText("portal access", { timeout: 15_000 });
 });

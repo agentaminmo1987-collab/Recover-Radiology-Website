@@ -86,7 +86,7 @@ ${billing.cases.map((c) => `- ${c.who}: ${c.detail}`).join("\n")}
 
 ## Reports
 
-A radiologist reports the images and sends the result to the referring doctor, within ${REPORT_TURNAROUND} for ultrasound. Patients should discuss results with the doctor who referred them.
+A radiologist reports the images and sends the result to the referring doctor, within ${REPORT_TURNAROUND}. Patients should discuss results with the doctor who referred them.
 
 ## Team
 

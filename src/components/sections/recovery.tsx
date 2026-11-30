@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { clinic } from "@/lib/clinic";
-import { Section } from "@/components/ui";
+import { clinic, VALUES } from "@/lib/clinic";
+import { Section, SectionLabel } from "@/components/ui";
 
 /**
  * About us, under the practice's tagline (owner, 30 Nov 2026). Was the injury
@@ -10,27 +10,14 @@ import { Section } from "@/components/ui";
  * ORIGIN, without the live site's superlatives, which AHPRA section 133 rules
  * out ("unmatched", "expert").
  */
-const values = [
-  {
-    title: "Patient care first",
-    body: "Comfort, clear communication and respect at every step, so you feel informed and at ease during your visit.",
-  },
-  {
-    title: "Close to home",
-    body: "Ultrasound, CT, X-ray and image guided procedures under one roof in Morphett Vale, so you are not sent across town.",
-  },
-  {
-    title: "Accessible and affordable",
-    body: "Most services are bulk billed, and same day appointments are available.",
-  },
-];
-
 export function Recovery() {
   return (
     <Section id="recovery">
       <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
         <div className="max-w-[46rem]">
-          <h2 className="max-w-[16ch] text-balance text-[clamp(1.8rem,3.8vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
+          {/* Micro title (owner, 1 Dec 2026). */}
+          <SectionLabel>About us</SectionLabel>
+          <h2 className="mt-4 max-w-[16ch] text-balance text-[clamp(1.8rem,3.8vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
             {/* Owner, 30 Nov 2026 (was the tagline, which still shows in the
                 footer and page titles). */}
             Radiology Services
@@ -46,13 +33,17 @@ export function Recovery() {
         </div>
 
         <ul className="grid gap-6 self-center">
-          {values.map((v) => (
-            <li key={v.title} className="border-l-2 border-accent pl-5">
+          {/* The shared four values (clinic.ts VALUES), same as the About page. */}
+          {VALUES.map((v) => (
+            // Each value draws its green bar and slides in as it scrolls into
+            // view (owner, 1 Dec 2026). See .rr-value in globals.css.
+            <li key={v.title} className="rr-value relative pl-5">
+              <span aria-hidden className="rr-value__bar" />
               <h3 className="text-[1.1rem] font-semibold tracking-[-0.01em] text-fg">
                 {v.title}
               </h3>
               <p className="mt-1.5 text-pretty text-[0.98rem] leading-[1.55] text-fg-muted">
-                {v.body}
+                {v.short}
               </p>
             </li>
           ))}

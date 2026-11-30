@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { clinic, team, modalities, REPORT_TURNAROUND, countOf, CAPACITY } from "@/lib/clinic";
+import { clinic, team, modalities, REPORT_TURNAROUND, countOf, CAPACITY, VALUES } from "@/lib/clinic";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
@@ -39,25 +39,6 @@ export const metadata: Metadata = {
  * there is no claim about accreditation, years in operation or patient numbers,
  * because none of those have been supplied. See QUESTIONS.md.
  */
-
-const principles = [
-  {
-    h: "The referral decides the scan",
-    p: "Every examination answers a specific question your doctor has asked. Where a referral carries the symptoms, a provisional diagnosis and the clinical question, the radiologist can select the protocol that answers it rather than running a default study.",
-  },
-  {
-    h: "The lowest dose that still answers it",
-    p: "X-ray follows the ALARA principle, As Low As Reasonably Achievable. CT uses the lowest dose consistent with a diagnostic image. Ultrasound uses no ionising radiation at all, which is why it is first for soft tissue and in pregnancy.",
-  },
-  {
-    h: "The report is the product",
-    p: `An image nobody has read is not a result. Ultrasound reports reach your referring doctor within ${REPORT_TURNAROUND}, and digital images are available to the radiologist immediately after the examination rather than after a processing step.`,
-  },
-  {
-    h: "Cost is settled before you commit",
-    p: "Most services are bulk billed, which means Medicare is billed directly and there is no gap fee. Obstetric scans and some interventional procedures are the exceptions, and our clerical team will tell you the fee when you book.",
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -105,7 +86,7 @@ export default function AboutPage() {
             {[
               { v: "4", l: "Modalities on site: ultrasound, CT, X-ray and interventional." },
               { v: String(team.sonographerCount), l: `Sonographers, with ${team.combinedExperience.toLowerCase()}.` },
-              { v: REPORT_TURNAROUND, l: "Ultrasound reports to your referring doctor." },
+              { v: REPORT_TURNAROUND, l: "Reports to your referring doctor." },
               { v: "Bulk billed", l: "Most services. Obstetric and some interventional are the exceptions." },
             ].map((f, i) => (
               <div key={f.l} style={{ "--i": i } as React.CSSProperties}>
@@ -161,7 +142,8 @@ export default function AboutPage() {
           </ul>
         </Section>
 
-        {/* How we work. Four principles, each one checkable. */}
+        {/* How we work: the practice's four values, the same list as the home
+            page Radiology Services section (owner, 1 Dec 2026). */}
         <Section>
           <SectionLabel>How we work</SectionLabel>
           <h2 className="mt-4 max-w-[22ch] text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">
@@ -169,14 +151,14 @@ export default function AboutPage() {
           </h2>
 
           <div className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
-            {principles.map((p, i) => (
-              <div key={p.h} style={{ "--i": i } as React.CSSProperties}>
+            {VALUES.map((p, i) => (
+              <div key={p.title} style={{ "--i": i } as React.CSSProperties}>
                 <h3 className="rr-hl__title text-[1.15rem] font-semibold tracking-[-0.01em]">
-                  {p.h}
+                  {p.title}
                 </h3>
                 <span aria-hidden className="rr-hl__rule mt-3 block h-px w-full" />
                 <p className="mt-3 max-w-[52ch] text-pretty leading-[1.65] text-fg-muted">
-                  {p.p}
+                  {p.long}
                 </p>
               </div>
             ))}

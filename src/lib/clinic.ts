@@ -314,7 +314,7 @@ export const REFERRING = {
     },
     {
       h: "Report back to you sooner",
-      p: `Urgent reports come back the same day and routine ultrasound reports within ${REPORT_TURNAROUND}. The scan happening sooner is what makes the report arrive sooner.`,
+      p: `Urgent reports come back the same day and routine reports within ${REPORT_TURNAROUND}. The scan happening sooner is what makes the report arrive sooner.`,
     },
   ],
   outcome:
@@ -758,4 +758,37 @@ export const referrerGuidance = [
   "Symptoms and their duration",
   "Provisional diagnosis",
   "The specific clinical question you need answered",
+] as const;
+
+/**
+ * The practice's four values, in the owner's order (1 Dec 2026, revised:
+ * patient care, accessibility and affordability, clinical accuracy, close to
+ * home). One list, so
+ * the home page "Radiology Services" section and the About page's "What we
+ * hold ourselves to" always say the same thing. `short` is the home page
+ * line; `long` is the About page paragraph. No superlatives (AHPRA s133).
+ */
+export const VALUES = [
+  {
+    title: "Patient care first",
+    short:
+      "Comfort, clear communication and respect at every step, so you feel informed and at ease during your visit.",
+    long: "Comfort, clear communication and respect at every step. We explain what will happen before your scan starts, so you feel informed and at ease during your visit.",
+  },
+  {
+    title: "Accessibility and affordability",
+    short: "Most services are bulk billed, and same day appointments are available.",
+    long: "Most services are bulk billed, which means Medicare is billed directly and there is no gap fee. Obstetric scans and some interventional procedures are the exceptions, and our clerical team will tell you the fee when you book. Same day appointments are available.",
+  },
+  {
+    title: "Clinical accuracy",
+    short: `Every scan answers the question your doctor asked, at the lowest dose that does it. Reports reach your doctor within ${REPORT_TURNAROUND}.`,
+    long: `Every examination answers the question your doctor has asked, using the protocol that answers it rather than a default study. X-ray and CT use the lowest dose that still gives a diagnostic image; ultrasound uses no ionising radiation at all. Reports reach your referring doctor within ${REPORT_TURNAROUND}.`,
+  },
+  {
+    title: "Close to home",
+    short:
+      "Ultrasound, CT, X-ray and image guided procedures under one roof in Morphett Vale, so you are not sent across town.",
+    long: "Ultrasound, CT, X-ray and image guided procedures under one roof in Morphett Vale, so you are not sent across town for a second scan.",
+  },
 ] as const;

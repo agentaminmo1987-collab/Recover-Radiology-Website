@@ -138,7 +138,7 @@ function serviceFaqs(slug: ModalitySlug): { q: string; a: string }[] {
   if (slug === "ultrasound") {
     faqs.push({
       q: "When will my doctor get the report?",
-      a: `Ultrasound reports reach your referring doctor within ${REPORT_TURNAROUND}. Results go to the doctor who referred you rather than to you directly, so the conversation about what they mean happens with someone who knows your history.`,
+      a: `Reports reach your referring doctor within ${REPORT_TURNAROUND}. Results go to the doctor who referred you rather than to you directly, so the conversation about what they mean happens with someone who knows your history.`,
     });
   }
 

@@ -581,6 +581,19 @@ summary {
 .rr-reviews:focus-within .rr-reviews__track {
   animation-play-state: paused;
 }
+/* Touch screens: swipeable, drifted by MarqueeTouch instead of CSS (owner,
+   1 Dec 2026). */
+.rr-reviews--touch {
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.rr-reviews--touch::-webkit-scrollbar {
+  display: none;
+}
+.rr-reviews--touch .rr-reviews__track {
+  animation: none;
+}
 @keyframes rr-reviews-drift {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -691,6 +704,61 @@ summary {
   .rr-step__node,
   .rr-step__seg {
     display: none;
+  }
+}
+
+/* Referrers, How referring works (owner, 1 Dec 2026): the phone timeline
+   from the home page, at every width. Same look and the same scroll-driven
+   fill; finished and still without support or under reduced motion. */
+.rr-vstep__node {
+  position: absolute;
+  left: -3.5rem;
+  top: 0;
+  display: flex;
+  height: 2.375rem;
+  width: 2.375rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.rr-vstep__seg {
+  position: absolute;
+  left: calc(-3.5rem + 1.1875rem - 1px);
+  top: calc(2.375rem + 6px);
+  bottom: calc(-2.25rem + 6px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--card-border);
+  overflow: hidden;
+}
+.rr-vstep__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: top center;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rr-vstep__node {
+      animation: rr-step-node linear both;
+      animation-timeline: view();
+      animation-range: cover 22% cover 34%;
+    }
+    .rr-vstep__text {
+      animation: rr-step-text linear both;
+      animation-timeline: view();
+      animation-range: cover 16% cover 34%;
+    }
+    .rr-vstep__fill {
+      animation: rr-step-fill linear both;
+      animation-timeline: view();
+      animation-range: cover 34% cover 58%;
+    }
   }
 }
 
@@ -1062,4 +1130,39 @@ summary {
 @keyframes rr-svc-tint {
   0%, 100% { background-color: transparent; }
   30%, 70% { background-color: var(--surface-sunken); }
+}
+
+/* Home, Radiology Services values (owner, 1 Dec 2026): each one scrolls in.
+   The green bar draws down, then the title and text slide in from the left.
+   Finished and still without support or under reduced motion. */
+.rr-value__bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform-origin: top center;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rr-value__bar {
+      animation: rr-value-bar linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+    .rr-value > :not(.rr-value__bar) {
+      animation: rr-value-in linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+  }
+}
+@keyframes rr-value-bar {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes rr-value-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
 }

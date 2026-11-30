@@ -1,3 +1,4 @@
+import { MarqueeTouch } from "@/components/marquee-touch";
 /**
  * Our partners, as a slow drifting row of logos at the foot of the Referrers
  * page and the home page, under the contact card (owner, 30 Nov 2026). The practice's major vendors.
@@ -43,6 +44,7 @@ export function PartnersStrip() {
           Our partners
         </h2>
       </div>
+      <MarqueeTouch />
       <div className="rr-reviews mt-6 overflow-hidden" tabIndex={-1}>
         <ul className="rr-reviews__track flex w-max items-center gap-4 px-4">
           {[...half, ...half].map((p, i) => (

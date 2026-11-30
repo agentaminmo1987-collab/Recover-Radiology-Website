@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   // it mid-sentence, losing the report turnaround, which is the strongest
   // differentiator in the whole description.
   description:
-    `Most services bulk billed: ultrasound, CT, X-ray and image guided procedures in ${clinic.address.suburb}. Ultrasound reports within ${REPORT_TURNAROUND}. Call ${clinic.phone.display}.`,
+    `Most services bulk billed: ultrasound, CT, X-ray and image guided procedures in ${clinic.address.suburb}. Reports within ${REPORT_TURNAROUND}. Call ${clinic.phone.display}.`,
   applicationName: clinic.name,
   alternates: { canonical: "/" },
   openGraph: {

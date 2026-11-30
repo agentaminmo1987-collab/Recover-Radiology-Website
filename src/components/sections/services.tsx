@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { billingLabel, modalities, type ModalitySlug } from "@/lib/clinic";
-import { Section, H2 } from "@/components/ui";
+import { Section, SectionLabel, H2 } from "@/components/ui";
 import { serviceIcons } from "@/components/service-icons";
 
 /**
@@ -51,7 +51,9 @@ function srcSet(slug: ModalitySlug, format: "avif" | "webp") {
 export function Services() {
   return (
     <Section id="services">
-      <H2>Our Radiology Services</H2>
+      {/* Micro title (owner, 1 Dec 2026). */}
+      <SectionLabel>Our services</SectionLabel>
+      <H2 className="mt-4">Our Radiology Services</H2>
 
       {/* rr-clip-lg, not overflow-hidden. overflow-hidden here made this list a
           scroll container, which froze the cards' view() timelines. See the

@@ -1,3 +1,4 @@
+import { MarqueeTouch } from "@/components/marquee-touch";
 import { clinic } from "@/lib/clinic";
 import { googleReviews } from "@/lib/reviews";
 import { ButtonLink } from "@/components/ui";
@@ -31,43 +32,57 @@ export function GoogleReviews() {
         </h2>
       </div>
 
-      <div className="rr-reviews group mt-12" tabIndex={-1}>
-        <ul className="rr-reviews__track flex w-max gap-5 px-5">
-          {[...googleReviews, ...googleReviews].map((r, i) => (
-            <li
-              key={`${r.id}-${i}`}
-              // The second copy exists only to close the loop.
-              aria-hidden={i >= googleReviews.length || undefined}
-              className="flex w-[300px] shrink-0 flex-col rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-[var(--card-bg)] p-6 text-left sm:w-[340px]"
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent-quiet)_14%,transparent)] text-[0.95rem] font-semibold text-accent-quiet"
-                >
-                  {r.initials}
-                </span>
-                <p className="inline-flex items-center gap-1.5 text-[0.9rem] font-medium text-fg">
-                  <GoogleG small /> Google review
-                </p>
-              </div>
-              <Stars label="Five out of five stars" className="mt-4" />
-              <blockquote className="mt-3 line-clamp-6 text-pretty text-[0.95rem] leading-[1.55] text-fg-muted">
-                &ldquo;{r.text}&rdquo;
-              </blockquote>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ReviewsRow className="mt-12" />
 
       <div className="mt-10 flex justify-center px-6">
         {/* Straight to Google's write-a-review box (owner, 30 Nov 2026). The
             badge above still opens the listing to read reviews. */}
-        <ButtonLink href={clinic.writeReviewUrl} variant="ghost">
+        <ButtonLink href={clinic.writeReviewUrl} target="_blank" rel="noopener noreferrer" variant="ghost">
           Leave us a review on Google
         </ButtonLink>
       </div>
     </section>
+  );
+}
+
+/**
+ * The drifting row of reviews on its own, so the Referrers page can show it in
+ * "Why refer to us" too (owner, 1 Dec 2026). `compact` narrows the cards for
+ * that page's pinned side panel.
+ */
+export function ReviewsRow({ className = "", compact = false }: { className?: string; compact?: boolean }) {
+  return (
+    <>
+        <MarqueeTouch />
+        <div className={`rr-reviews group overflow-hidden ${className}`} tabIndex={-1}>
+          <ul className="rr-reviews__track flex w-max gap-5 px-5">
+            {[...googleReviews, ...googleReviews].map((r, i) => (
+              <li
+                key={`${r.id}-${i}`}
+                // The second copy exists only to close the loop.
+                aria-hidden={i >= googleReviews.length || undefined}
+                className={`flex shrink-0 flex-col rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-[var(--card-bg)] p-6 text-left ${compact ? "w-[260px]" : "w-[300px] sm:w-[340px]"}`}
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent-quiet)_14%,transparent)] text-[0.95rem] font-semibold text-accent-quiet"
+                  >
+                    {r.initials}
+                  </span>
+                  <p className="inline-flex items-center gap-1.5 text-[0.9rem] font-medium text-fg">
+                    <GoogleG small /> Google review
+                  </p>
+                </div>
+                <Stars label="Five out of five stars" className="mt-4" />
+                <blockquote className="mt-3 line-clamp-6 text-pretty text-[0.95rem] leading-[1.55] text-fg-muted">
+                  &ldquo;{r.text}&rdquo;
+                </blockquote>
+              </li>
+            ))}
+          </ul>
+        </div>
+    </>
   );
 }
 

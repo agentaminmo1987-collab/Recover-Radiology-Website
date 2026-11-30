@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { billing } from "@/lib/clinic";
-import { Section } from "@/components/ui";
+import { Section, SectionLabel } from "@/components/ui";
 import { MedicareCard } from "@/components/medicare-card";
 
 /**
@@ -15,7 +15,9 @@ export function Billing() {
     <Section id="billing">
       <div className="grid items-center gap-12 overflow-x-clip lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
       <div className="max-w-[46rem]">
-        <h2 className="text-balance text-[clamp(2.1rem,5vw,3.4rem)] font-semibold leading-[1.08] tracking-[-0.025em]">
+        {/* Micro title (owner, 1 Dec 2026). */}
+        <SectionLabel>Cost</SectionLabel>
+        <h2 className="mt-4 text-balance text-[clamp(2.1rem,5vw,3.4rem)] font-semibold leading-[1.08] tracking-[-0.025em]">
           {billing.headline}
         </h2>
         <p className="mt-5 text-pretty text-[1.15rem] leading-[1.5] text-fg md:text-[1.3rem]">

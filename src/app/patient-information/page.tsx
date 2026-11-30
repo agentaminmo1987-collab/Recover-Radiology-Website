@@ -35,7 +35,7 @@ export default function PatientInformationPage() {
     },
     {
       q: "When do I get my results?",
-      a: `A radiologist reports your images and sends the result to your referring doctor, within ${REPORT_TURNAROUND} for ultrasound. Discuss your results with the doctor who referred you.`,
+      a: `A radiologist reports your images and sends the result to your referring doctor, within ${REPORT_TURNAROUND}. Discuss your results with the doctor who referred you.`,
     },
     {
       q: "Do I need an appointment?",

@@ -98,9 +98,11 @@ export function TrustBand() {
             >
               <Link
                 href={f.href}
-                className="block h-full rounded-[var(--radius-lg)] border border-transparent px-4 py-5 transition-[background-color,border-color,box-shadow] duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:border-[var(--card-border)] hover:bg-[var(--card-bg)] hover:shadow-[0_8px_24px_-14px_rgb(0_0_0/0.18)] focus-visible:border-[var(--card-border)] focus-visible:bg-[var(--card-bg)] sm:px-5"
+                className="block h-full rounded-[var(--radius-lg)] border border-transparent px-4 py-5 transition-[background-color,border-color,box-shadow] duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:border-[var(--card-border)] hover:bg-[var(--card-bg)] hover:shadow-[0_8px_24px_-14px_rgb(0_0_0/0.18)] focus-visible:border-[var(--card-border)] focus-visible:bg-[var(--card-bg)] sm:px-5 lg:px-3"
               >
-                <p className="tabular trust-item__value flex items-baseline justify-between gap-3 text-[1.35rem] font-medium leading-[1.15] md:text-[1.5rem]">
+                {/* Four across from lg: a touch smaller there so "Same day appointments"
+                    stays on one line like the others (owner, 1 Dec 2026). */}
+                <p className="tabular trust-item__value flex items-baseline justify-between gap-3 text-[1.35rem] font-medium leading-[1.15] md:text-[1.5rem] lg:gap-2 lg:text-[1.08rem] xl:text-[1.3rem]">
                   {f.value}
                   <span
                     aria-hidden
