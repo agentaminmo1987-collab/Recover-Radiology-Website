@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 /**
  * The hero's service line, rotating (owner, 30 Nov 2026).
  *
- * Shows the four services (as links) for 15 seconds, then fades to "Bulk
+ * Shows the four services (as links) for 6 seconds, then fades to "Bulk
  * billing available", then to "Same day appointments available", then back to
  * the services, and repeats. A plain fade with a slight lift (the split-flap
  * version was tried and dropped by the owner).
@@ -25,7 +25,7 @@ const SERVICES = [
   { name: "Interventional", href: "/interventional" },
 ];
 const MESSAGES = ["Bulk billing available", "Same day appointments available"];
-const HOLD_MS = [15000, 5000, 5000];
+const HOLD_MS = [6000, 5000, 5000];
 const FADE_MS = 350;
 
 export function HeroTicker({
