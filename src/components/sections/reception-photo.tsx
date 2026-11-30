@@ -67,8 +67,8 @@ export function ClinicPhoto() {
   );
 }
 
-/** The logo on the clinic door, phones only, after the partners (owner, 30
- *  Nov 2026). */
+/** The logo on the clinic's glass door, after the partners (owner, 30 Nov
+ *  2026; phones first, then desktop too). */
 export function DoorLogoPhoto() {
   return (
     <FullWidthPhoto
@@ -76,7 +76,6 @@ export function DoorLogoPhoto() {
       label="Our door"
       alt="The Recover Radiology logo on the clinic's glass door"
       height={1067}
-      className="sm:hidden"
     />
   );
 }
