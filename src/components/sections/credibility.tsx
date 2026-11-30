@@ -1,5 +1,5 @@
 import { team, REPORT_TURNAROUND } from "@/lib/clinic";
-import { Section, SectionLabel, H2, Card } from "@/components/ui";
+import { Section, H2, Card } from "@/components/ui";
 
 /**
  * Credibility, built entirely from substantiable fact.
@@ -37,8 +37,7 @@ const pillars = [
 export function Credibility() {
   return (
     <Section id="credibility" tone="raised" className="border-y border-[var(--card-border)]">
-      <SectionLabel>Why here</SectionLabel>
-      <H2 className="mt-4 max-w-[18ch]">Specialist imaging, close to home</H2>
+      <H2 className="max-w-[18ch]">Specialist imaging, close to home</H2>
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">
         {pillars.map((p) => (

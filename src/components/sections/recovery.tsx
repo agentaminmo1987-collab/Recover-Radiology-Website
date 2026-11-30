@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { clinic, RECOVERY, MSK, team } from "@/lib/clinic";
-import { Section, SectionLabel, ButtonLink } from "@/components/ui";
+import { Section, ButtonLink } from "@/components/ui";
 
 /**
  * The recovery section, on the home page.
@@ -24,8 +24,7 @@ export function Recovery() {
     <Section id="recovery" tone="sunken" className="border-y border-[var(--card-border)]">
       <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <div>
-          <SectionLabel>Injury and pain</SectionLabel>
-          <h2 className="mt-4 max-w-[16ch] text-balance text-[clamp(1.8rem,3.8vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
+          <h2 className="max-w-[16ch] text-balance text-[clamp(1.8rem,3.8vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
             {clinic.tagline}
           </h2>
           <p className="mt-6 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">

@@ -1,5 +1,5 @@
 import { clinic } from "@/lib/clinic";
-import { Section, SectionLabel, H2, ButtonLink, Card , CallButton} from "@/components/ui";
+import { Section, H2, ButtonLink, Card , CallButton} from "@/components/ui";
 
 /**
  * Location and booking, the last two sections of the scroll (§6 items 8 and 9).
@@ -22,8 +22,7 @@ export function LocationBook() {
     <Section id="book" tone="sunken">
       <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div>
-          <SectionLabel>Book</SectionLabel>
-          <H2 className="mt-4 max-w-[14ch]">Ready when you are</H2>
+          <H2 className="max-w-[14ch]">Ready when you are</H2>
           <p className="mt-6 max-w-[48ch] text-pretty text-[1.1rem] leading-[1.55] text-fg-muted">
             Call to book any scan. Booking gives you the shortest wait, and we
             accept X-ray walk-ins during business hours.
@@ -42,11 +41,7 @@ export function LocationBook() {
         </div>
 
         <Card>
-          <h3 className="text-[0.8rem] font-semibold tracking-[0.01em] text-fg-subtle">
-            Find us
-          </h3>
-
-          <address className="mt-6 not-italic">
+          <address className="not-italic">
             <p className="text-[1.15rem] font-medium leading-[1.45] text-fg">
               {clinic.address.line1}
               <br />

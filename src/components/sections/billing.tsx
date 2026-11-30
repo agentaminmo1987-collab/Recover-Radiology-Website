@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { billing } from "@/lib/clinic";
-import { Section, SectionLabel, Card } from "@/components/ui";
+import { Section, Card } from "@/components/ui";
 
 /**
  * Billing. The single highest anxiety question on the site is "will this cost
@@ -14,9 +14,7 @@ import { Section, SectionLabel, Card } from "@/components/ui";
 export function Billing() {
   return (
     <Section id="billing">
-      <SectionLabel>Cost</SectionLabel>
-
-      <div className="mt-4 grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+      <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
         <div>
           <h2 className="text-balance text-[clamp(2.1rem,5vw,3.4rem)] font-semibold leading-[1.08] tracking-[-0.025em]">
             {billing.headline}
@@ -51,9 +49,6 @@ export function Billing() {
         </div>
 
         <Card>
-          <h3 className="text-[0.8rem] font-semibold tracking-[0.01em] text-fg-subtle">
-            By situation
-          </h3>
           {/* Each situation highlights as it comes up the screen, staggered, in
               the same language as the trust band and the service cards.
 
@@ -61,7 +56,7 @@ export function Billing() {
               looking for THEIR row rather than reading top to bottom, so
               lighting them one at a time helps the eye step through them
               instead of meeting five equal-weight lines at once. */}
-          <dl className="mt-6 space-y-6">
+          <dl className="space-y-6">
             {billing.cases.map((c, i) => (
               <div
                 key={c.who}

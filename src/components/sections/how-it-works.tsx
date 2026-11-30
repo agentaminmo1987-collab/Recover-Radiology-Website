@@ -1,5 +1,5 @@
 import { REPORT_TURNAROUND } from "@/lib/clinic";
-import { Section, SectionLabel, H2 } from "@/components/ui";
+import { Section, H2 } from "@/components/ui";
 
 /**
  * Four steps, referral to report. Reduces uncertainty for a first-time patient,
@@ -32,8 +32,7 @@ const steps = [
 export function HowItWorks() {
   return (
     <Section id="how-it-works" tone="sunken">
-      <SectionLabel>How it works</SectionLabel>
-      <H2 className="mt-4 max-w-[16ch]">From referral to result</H2>
+      <H2 className="max-w-[16ch]">From referral to result</H2>
 
       <ol className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {steps.map((s) => (
