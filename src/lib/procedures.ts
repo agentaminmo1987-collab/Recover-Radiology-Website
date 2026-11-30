@@ -129,10 +129,10 @@ export const procedures: Procedure[] = [
       "The skin is cleaned with antiseptic.",
       "The needle is advanced into the joint space, with its position checked on CT as it goes.",
       "The hyaluronic acid is injected.",
-      "This is given as a series of three injections, generally two to four weeks apart. All three are part of one course of treatment.",
+      "This is given as a series of three injections, one to two weeks apart. All three are part of one course of treatment.",
     ],
     duration:
-      "Usually 15 to 20 minutes per injection, across three visits two to four weeks apart.",
+      "Usually 15 to 20 minutes per injection, across three visits one to two weeks apart.",
     benefits: [
       "Improves lubrication and shock absorption inside the joint.",
       "Relief tends to build gradually across the course and can last for months.",
