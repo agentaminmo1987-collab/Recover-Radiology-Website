@@ -17,7 +17,7 @@ import { Section, Card, ButtonLink, CallButton } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "For referring doctors",
-  description: `Refer to ${clinic.name}, ${clinic.address.suburb}. Ultrasound, CT, X-ray and image guided procedures. Most bulk billed, reports in ${REPORT_TURNAROUND}.`,
+  description: `Refer to ${clinic.name}, ${clinic.address.suburb}. Ultrasound, CT, X-ray and image guided procedures. Most bulk billed, ultrasound reports in ${REPORT_TURNAROUND}.`,
   alternates: { canonical: "/referrers" },
   openGraph: {
     title: `For referring doctors | ${clinic.name}`,
@@ -84,7 +84,7 @@ const reasons = [
 export default function ReferrersPage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader audience="referrer" />
       <main id="main" className="pb-[88px] sm:pb-0">
         {/* Opening. Deliberately spare: a title, the one line that matters and
             the two actions a GP might take. */}
@@ -101,8 +101,8 @@ export default function ReferrersPage() {
               </h1>
               <p className="mt-6 max-w-[50ch] text-pretty text-[1.12rem] leading-[1.55] text-fg-muted">
                 Ultrasound, CT, X-ray and image guided procedures under one roof
-                in {clinic.address.suburb}. Most services bulk billed, reports
-                back within {REPORT_TURNAROUND}.
+                in {clinic.address.suburb}. Most services bulk billed, ultrasound
+                reports back within {REPORT_TURNAROUND}.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <ButtonLink href={clinic.referrerPortal} size="lg" echo>
@@ -200,7 +200,7 @@ export default function ReferrersPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {[
               { h: "Urgent scans, any modality", v: CAPACITY.urgentScan, s: CAPACITY.urgentScanNote },
-              { h: "Routine ultrasound", v: CAPACITY.routineUltrasound, s: "Rather than the two to four weeks that is common elsewhere." },
+              { h: "Routine ultrasound", v: CAPACITY.routineUltrasound, s: `Rather than the ${CAPACITY.marketWait} that is common elsewhere.` },
               { h: "Urgent reports", v: CAPACITY.urgentReport, s: "Reported and back with you the same day." },
               { h: "Routine reports", v: CAPACITY.routineReport, s: "Ultrasound reports to the referring doctor." },
             ].map((x, i) => (
@@ -512,6 +512,7 @@ export default function ReferrersPage() {
                 ["Hours", clinic.hours.display],
                 ["Phone", clinic.phone.display],
                 ["Fax", clinic.fax.display],
+                ["Email", clinic.email.display],
                 ["Catchment", clinic.serviceArea],
               ].map(([k, v]) => (
                 <div key={k} className="flex flex-wrap justify-between gap-x-6 gap-y-1">
@@ -555,7 +556,7 @@ export default function ReferrersPage() {
         <PartnersStrip />
       </main>
       <SiteFooter />
-      <BookingBar />
+      <BookingBar audience="referrer" />
     </>
   );
 }

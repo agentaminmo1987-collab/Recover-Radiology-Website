@@ -160,7 +160,7 @@ export default async function PostPage({
             <div className="mt-16 border-t border-[var(--card-border)] pt-10">
               <p className="text-pretty text-[1.05rem] leading-[1.6] text-fg-muted">
                 Questions about your own scan are best answered by the people who
-                will do it. Call {clinic.phone.display}, {clinic.hours.display.toLowerCase()}.
+                will do it. Call {clinic.phone.display}, {clinic.hours.display}.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <ButtonLink href="/contact" size="lg" echo>

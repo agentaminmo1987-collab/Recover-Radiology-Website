@@ -62,6 +62,12 @@ export default function ContactPage() {
                 <p className="tabular mt-1 text-[0.92rem] text-fg-subtle">
                   Fax {clinic.fax.display}
                 </p>
+                <p className="mt-1 text-[0.92rem] text-fg-subtle">
+                  Email{" "}
+                  <a href={clinic.email.href} className="inline-flex min-h-11 items-center text-accent hover:underline">
+                    {clinic.email.display}
+                  </a>
+                </p>
               </Card>
 
               <Card>

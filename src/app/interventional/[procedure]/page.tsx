@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { clinic, getModalityMustKnow } from "@/lib/clinic";
+import { clinic, getModalityMustKnow, billing } from "@/lib/clinic";
 import { procedures, getProcedure } from "@/lib/procedures";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SiteHeader } from "@/components/site-header";
@@ -141,7 +141,7 @@ export default async function ProcedurePage({
           </h1>
           {p.alsoCalled ? (
             <p className="mt-4 text-[1rem] text-fg-subtle">
-              Also called {p.alsoCalled.toLowerCase()}
+              Also called {p.alsoCalled}
             </p>
           ) : null}
           <p className="mt-6 max-w-[56ch] text-pretty text-[1.15rem] leading-[1.5] text-fg-muted md:text-[1.25rem]">
@@ -160,8 +160,11 @@ export default async function ProcedurePage({
                 Cost
               </dt>
               <dd className="mt-2 text-[1.05rem] text-fg">
-                Some interventional procedures are not bulk billed. Our clerical
-                team will tell you the fee when you book.
+                {/* Owner, 30 Nov 2026: aspirations and biopsies are the only
+                    procedures not bulk billed. */}
+                {p.slug === "fine-needle-aspiration-and-core-biopsy"
+                  ? `Not bulk billed. ${billing.feesNote}`
+                  : "Bulk billed, with a valid referral and your Medicare card."}
               </dd>
             </div>
           </dl>

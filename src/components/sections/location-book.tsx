@@ -77,6 +77,16 @@ export function LocationBook() {
               </dd>
             </div>
             <div className="flex justify-between gap-6 max-sm:grid max-sm:grid-cols-[5.5rem_1fr] max-sm:items-baseline max-sm:gap-4">
+              <dt className="text-[0.95rem] text-fg-subtle">Email</dt>
+              <dd className="min-w-0 text-right max-sm:text-left text-[0.95rem]">
+                <a href={clinic.email.href} className="py-0.5 text-accent hover:underline sm:inline-flex sm:min-h-[44px] sm:items-center sm:py-0">
+                  {/* Wraps after the @ on a phone, never mid-word. */}
+                  {clinic.email.display.split("@")[0]}@<wbr />
+                  {clinic.email.display.split("@")[1]}
+                </a>
+              </dd>
+            </div>
+            <div className="flex justify-between gap-6 max-sm:grid max-sm:grid-cols-[5.5rem_1fr] max-sm:items-baseline max-sm:gap-4">
               <dt className="text-[0.95rem] text-fg-subtle">Serving</dt>
               <dd className="text-right max-sm:text-left text-[0.95rem] text-fg">
                 {clinic.serviceArea}

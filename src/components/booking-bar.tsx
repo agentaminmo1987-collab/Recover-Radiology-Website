@@ -9,7 +9,7 @@ import { clinic } from "@/lib/clinic";
  * Server component, no JS. Sits above the safe-area inset so it clears the
  * iOS home indicator.
  */
-export function BookingBar() {
+export function BookingBar({ audience = "patient" }: { audience?: "patient" | "referrer" } = {}) {
   return (
     <div
       className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--nav-border)] bg-[var(--nav-bg)] backdrop-blur-md sm:hidden"
@@ -26,7 +26,9 @@ export function BookingBar() {
           href="/contact"
           className="flex min-h-[48px] flex-1 items-center justify-center rounded-[var(--radius-md)] bg-[var(--btn-primary-bg)] font-semibold text-[var(--btn-primary-text)]"
         >
-          Book a scan
+          {/* Referrers get "Send an enquiry", never "Book a scan" (owner,
+              30 Nov 2026). Same /contact page. */}
+          {audience === "referrer" ? "Send an enquiry" : "Book a scan"}
         </Link>
       </div>
     </div>

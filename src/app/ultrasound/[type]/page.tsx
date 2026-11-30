@@ -35,11 +35,14 @@ export async function generateMetadata({
   // Obstetric is the one that is not bulk billed, and saying so in the search
   // result is fairer than letting someone click through expecting free.
   const billing = t.billingNote ? "Not bulk billed." : "Bulk billed.";
-  const description = `${billing} ${t.summary} ${clinic.address.suburb}, ${clinic.serviceArea}. Call ${clinic.phone.display}.`;
+  // Clauses are dropped, never cut mid-word, to stay inside ~155 characters.
+  const full = `${billing} ${t.summary} ${clinic.address.suburb}, ${clinic.serviceArea}. Call ${clinic.phone.display}.`;
+  const short = `${billing} ${t.summary} ${clinic.address.suburb}. Call ${clinic.phone.display}.`;
+  const description = full.length <= 155 ? full : short.length <= 155 ? short : `${billing} ${t.summary}`;
 
   return {
     title,
-    description: description.slice(0, 155),
+    description,
     alternates: { canonical: `/ultrasound/${t.slug}` },
     openGraph: { title, description: t.summary, url: `/ultrasound/${t.slug}` },
   };

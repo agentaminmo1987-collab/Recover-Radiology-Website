@@ -30,7 +30,7 @@ export default function PatientInformationPage() {
     {
       q: "How long will I be here?",
       a: modalities
-        .map((m) => `${m.name}: ${m.duration.toLowerCase()}`)
+        .map((m) => `${m.name}: ${m.duration.charAt(0).toLowerCase()}${m.duration.slice(1)}`)
         .join(". "),
     },
     {
@@ -103,7 +103,7 @@ export default function PatientInformationPage() {
                   href={`/${m.slug}`}
                   className="mt-5 inline-flex min-h-[44px] items-center gap-2 text-[0.97rem] font-semibold text-accent hover:underline"
                 >
-                  About {m.slug === "ct" ? "CT" : m.name.toLowerCase()} <span aria-hidden>&rarr;</span>
+                  About {m.faqNoun.noun} <span aria-hidden>&rarr;</span>
                 </Link>
               </div>
 
@@ -210,7 +210,7 @@ export default function PatientInformationPage() {
             >
               {clinic.phone.display}
             </a>
-            , {clinic.hours.display.toLowerCase()}.
+            , {clinic.hours.display}.
           </p>
         </Section>
       </main>

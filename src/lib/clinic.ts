@@ -66,8 +66,9 @@ export const clinic = {
    *
    * ASKING for a review is not advertising. PUBLISHING reviews is. AHPRA
    * section 133 prohibits using testimonials to advertise a regulated health
-   * service, which is why no rating, review or review widget appears anywhere
-   * on this site and why a test fails the build if one does.
+   * service. That was the rule here until 29 Nov 2026, when the owner chose
+   * to show the Google rating and a row of selected service-only reviews
+   * (rules on which may appear live in src/lib/reviews.ts).
    *
    * Reviews sitting on the Google listing are fine: the practice did not
    * publish them, patients did, on a platform the practice does not control.
@@ -81,6 +82,11 @@ export const clinic = {
 
   phone: { display: "08 7081 3078", href: "tel:+61870813078" },
   fax: { display: "08 7093 7169" },
+  // Added by the owner, 30 Nov 2026.
+  email: {
+    display: "admin@recoverradiology.com.au",
+    href: "mailto:admin@recoverradiology.com.au",
+  },
 
   hours: {
     display: "Monday to Friday, 8:30am to 5:30pm",
@@ -297,7 +303,7 @@ export const REFERRING = {
     },
     {
       h: "Report back to you sooner",
-      p: "Urgent reports come back the same day and routine ultrasound reports within 24 hours. The scan happening sooner is what makes the report arrive sooner.",
+      p: `Urgent reports come back the same day and routine ultrasound reports within ${REPORT_TURNAROUND}. The scan happening sooner is what makes the report arrive sooner.`,
     },
   ],
   outcome:
@@ -356,6 +362,8 @@ export interface Modality {
   /** Summary for the referrer page, where set: drops patient detail such as
    *  appointment length (owner, 30 Nov 2026). */
   referrerSummary?: string;
+  /** How FAQ questions name it: "Is CT bulk billed?", "an X-ray appointment". */
+  faqNoun: { noun: string; article: "a" | "an"; plural?: boolean };
   /** One line, patient facing. Voice: answer the question first. */
   summary: string;
   duration: string;
@@ -372,6 +380,7 @@ export const modalities: Modality[] = [
     slug: "ultrasound",
     name: "Ultrasound",
     bookLabel: "Book an ultrasound",
+    faqNoun: { noun: "ultrasound", article: "an" },
     summary:
       "Sound waves build a live image. No radiation, and most appointments are finished inside 30 minutes.",
     referrerSummary: "Sound waves build a live image, with no radiation.",
@@ -435,6 +444,7 @@ export const modalities: Modality[] = [
     slug: "ct",
     name: "CT",
     bookLabel: "Book a CT scan",
+    faqNoun: { noun: "CT", article: "a" },
     summary:
       "A series of cross sections rebuilt into a detailed volume, at the lowest radiation dose consistent with image quality.",
     duration: "About 15 minutes, or 30 minutes with contrast",
@@ -466,6 +476,7 @@ export const modalities: Modality[] = [
     slug: "x-ray",
     name: "X-ray",
     bookLabel: "Book an X-ray",
+    faqNoun: { noun: "X-ray", article: "an" },
     summary:
       "Digital X-ray, usually same day. Booking ahead gives you the shortest wait, and we accept walk-ins during business hours.",
     duration: "5 to 10 minutes, longer for multiple views",
@@ -501,6 +512,7 @@ export const modalities: Modality[] = [
     slug: "interventional",
     name: "Interventional procedures",
     bookLabel: "Book a procedure",
+    faqNoun: { noun: "interventional procedures", article: "an", plural: true },
     summary:
       "Image guided injections and blocks, performed by experienced radiologists on dedicated procedure days each fortnight.",
     duration: "Varies by procedure. Some require a short observation period",
@@ -569,7 +581,7 @@ export const billing = {
   whatBulkBilledMeans:
     "Bulk billed means we bill Medicare directly. There is no gap fee and nothing for you to pay.",
   eligibility:
-    "Eligibility depends on the type of scan, the details on your referral, and a valid Medicare or Concession Card.",
+    "Eligibility depends on the type of scan, the details on your referral, and a valid Medicare or concession card.",
   cases: [
     {
       who: "Concession card holders",
@@ -683,9 +695,8 @@ export const team = {
     // Danny, Binh, Marlon and Brandon: the retouched cut-outs from the
     // practice's player-cards shoot, set on the studio grey of the others.
     { name: "Danny", role: "Senior Sonographer", photo: "/img/team/danny" },
-    // Added 29 Nov 2026 in Marko's place (owner). Title not yet confirmed, so
-    // plain "Sonographer" rather than assuming Senior.
-    { name: "Binh", role: "Sonographer", photo: "/img/team/binh" },
+    // Added 29 Nov 2026 in Marko's place; Senior confirmed by the owner 30 Nov.
+    { name: "Binh", role: "Senior Sonographer", photo: "/img/team/binh" },
   ],
   /** Confirmed by the practice, 2026-08-12. They run X-ray and CT. */
   radiographers: [

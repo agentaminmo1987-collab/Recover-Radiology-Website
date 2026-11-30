@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree } from "next/font/google";
-import { clinic } from "@/lib/clinic";
+import { clinic, REPORT_TURNAROUND } from "@/lib/clinic";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import "./globals.css";
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   // it mid-sentence, losing the report turnaround, which is the strongest
   // differentiator in the whole description.
   description:
-    "Bulk billed ultrasound, CT, X-ray and image guided procedures in Morphett Vale. Reports to your doctor within 24 hours. Call 08 7081 3078.",
+    `Most services bulk billed: ultrasound, CT, X-ray and image guided procedures in ${clinic.address.suburb}. Ultrasound reports within ${REPORT_TURNAROUND}. Call ${clinic.phone.display}.`,
   applicationName: clinic.name,
   alternates: { canonical: "/" },
   openGraph: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: clinic.name,
     title: `${clinic.name}, bulk billed imaging in Morphett Vale`,
     description:
-      "Bulk billed ultrasound, CT, X-ray and interventional procedures. Book by phone or online.",
+      "Most services bulk billed: ultrasound, CT, X-ray and interventional procedures. Book by phone or online.",
     url: "/",
   },
   twitter: { card: "summary_large_image" },
@@ -65,6 +65,7 @@ function StructuredData() {
     url: SITE_URL,
     telephone: clinic.phone.display,
     faxNumber: clinic.fax.display,
+    email: clinic.email.display,
     address: {
       "@type": "PostalAddress",
       streetAddress: clinic.address.line1,

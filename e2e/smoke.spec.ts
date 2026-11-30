@@ -1156,7 +1156,9 @@ test("same day appointments are stated, and always point at the phone", async ({
   // Answered on every service page, not just X-ray. Before this, the only
   // same-day promise on the site was the X-ray walk-in, so a patient needing an
   // ultrasound or CT concluded they had to wait.
-  for (const path of ["/ultrasound", "/ct", "/x-ray", "/interventional"]) {
+  // Not interventional: procedures run on set days each fortnight, so that
+  // page deliberately makes no same day promise (30 Nov 2026).
+  for (const path of ["/ultrasound", "/ct", "/x-ray"]) {
     await page.goto(path);
     const body = await page.locator("main").innerText();
     expect(body.toLowerCase(), `${path} never mentions same day`).toContain(

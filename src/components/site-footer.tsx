@@ -33,7 +33,7 @@ const columns = [
     heading: "Referrers",
     links: [
       { href: "/referrers", label: "For referrers" },
-      { href: clinic.referrerPortal, label: "Image request portal", external: true },
+      { href: clinic.referrerPortal, label: "Image portal", external: true },
       { href: "/insights", label: "Insights" },
     ],
   },
@@ -71,6 +71,11 @@ export function SiteFooter() {
               </p>
               <p className="tabular text-[0.9rem] text-fg-subtle">
                 Fax {clinic.fax.display}
+              </p>
+              <p className="text-[0.9rem] text-fg-subtle">
+                <a href={clinic.email.href} className="inline-flex min-h-11 items-center hover:text-accent hover:underline">
+                  {clinic.email.display}
+                </a>
               </p>
             </address>
 

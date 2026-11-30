@@ -1,3 +1,5 @@
+import { REPORT_TURNAROUND } from "./clinic";
+
 /**
  * Insights.
  *
@@ -107,6 +109,8 @@ export const posts: Post[] = [
         "Vascular: blood flow through arteries and veins, using Doppler to measure speed and direction.",
         "Obstetric: pregnancy and fetal development.",
         "General: abdomen and pelvis, including gallbladder, liver, kidneys and bladder, plus the thyroid and soft tissue lumps.",
+        "Female health: the uterus, ovaries and pelvic floor, including endometriosis assessment.",
+        "Paediatric: babies and children, including baby hip and skull scans.",
       ]},
       { p: "Many sonographers develop a subspecialty. Musculoskeletal work in particular rewards it, because recognising a partial tendon tear depends on having seen a great many normal tendons first." },
 
@@ -192,7 +196,7 @@ export const posts: Post[] = [
 
       { h: "So who do I ask about my results?" },
       { p: "Your referring doctor. The radiologist's report goes to whoever referred you, and they will discuss it with you alongside your history, your examination and anything else being investigated. That is the conversation where a result actually means something." },
-      { note: "At Recover Radiology, ultrasound reports reach your referring doctor within 24 hours." },
+      { note: `At Recover Radiology, ultrasound reports reach your referring doctor within ${REPORT_TURNAROUND}.` },
     ],
   },
 
@@ -293,7 +297,7 @@ export const posts: Post[] = [
       { h: "The report goes to your referring doctor" },
       { p: "The report is sent to whoever referred you. It does not come to you directly, and that is deliberate." },
       { p: "A radiology report is written for a clinician. It is technical, it often describes incidental findings of no consequence, and it can read alarmingly to someone without the context to interpret it. Your referring doctor has that context: your history, your examination, what else is being investigated, and what a particular finding means for you specifically." },
-      { note: "At Recover Radiology, ultrasound reports reach your referring doctor within 24 hours." },
+      { note: `At Recover Radiology, ultrasound reports reach your referring doctor within ${REPORT_TURNAROUND}.` },
 
       { h: "Why the sonographer will not tell you" },
       { p: "People often ask the person scanning them whether everything looks fine, and are met with something non-committal. It is not evasion." },

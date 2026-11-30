@@ -88,7 +88,7 @@ const triggerClass =
   "text-[0.94rem] text-fg-muted transition-colors duration-[var(--rr-dur-micro)] " +
   "hover:text-fg group-hover:text-fg group-focus-within:text-fg";
 
-export function SiteHeader() {
+export function SiteHeader({ audience = "patient" }: { audience?: "patient" | "referrer" } = {}) {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--nav-border)] bg-[var(--nav-bg)] backdrop-blur-md">
       <div className="mx-auto flex h-[76px] w-full max-w-[1180px] items-center gap-6 px-6 md:h-[84px] md:px-10">
@@ -170,7 +170,7 @@ export function SiteHeader() {
             {clinic.phone.display}
           </a>
           <ButtonLink href="/contact" echo className="hidden sm:inline-flex">
-            Book
+            {audience === "referrer" ? "Enquire" : "Book"}
           </ButtonLink>
 
           {/* Mobile menu, no JS. Groups become nested disclosures so the sheet

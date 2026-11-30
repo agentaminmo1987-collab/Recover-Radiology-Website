@@ -9,7 +9,7 @@ import { Section, SectionLabel, ButtonLink, CallButton } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Our team",
-  description: `The sonographers, radiographers and reception team at ${clinic.name}, ${clinic.address.suburb}. ${team.sonographerCount} sonographers with ${team.combinedExperience.toLowerCase()}.`,
+  description: `The sonographers, radiographers and clerical team at ${clinic.name}, ${clinic.address.suburb}. ${team.sonographerCount} sonographers with ${team.combinedExperience.toLowerCase()}.`,
   alternates: { canonical: "/our-team" },
   openGraph: {
     title: `Our team | ${clinic.name}`,
@@ -262,7 +262,8 @@ export default function OurTeamPage() {
               </p>
               <p className="mt-4 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
                 Our {team.sonographerCount} sonographers cover musculoskeletal,
-                vascular, obstetric and general scanning between them, with{" "}
+                vascular, obstetric, general, female health and paediatric
+                scanning between them, with{" "}
                 {team.combinedExperience.toLowerCase()}, and none of them are
                 junior. Several are specialist musculoskeletal sonographers,
                 which is why injury and pain referrals make up so much of what

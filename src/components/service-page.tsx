@@ -116,9 +116,9 @@ function serviceFaqs(slug: ModalitySlug): { q: string; a: string }[] {
         ? `Usually. Most ${m.name} scans here are bulk billed, which means Medicare is billed directly and there is no gap fee. Eligibility depends on the type of scan and the details on your referral, and our clerical team will confirm before you book.`
         : `Mostly, with exceptions. ${m.bulkBilledNote} Our clerical team will tell you the fee when you book, before you commit to anything.`;
 
-  faqs.push({ q: `Is ${m.name.toLowerCase()} bulk billed?`, a: billingAnswer });
+  faqs.push({ q: `${m.faqNoun.plural ? "Are" : "Is"} ${m.faqNoun.noun} bulk billed?`, a: billingAnswer });
   faqs.push({
-    q: `How long does ${m.name.toLowerCase()} take?`,
+    q: `How long ${m.faqNoun.plural ? "do" : "does"} ${m.faqNoun.noun} take?`,
     a: `${m.duration}. It is worth allowing a little longer than the examination itself for checking in at reception.`,
   });
 
@@ -130,7 +130,7 @@ function serviceFaqs(slug: ModalitySlug): { q: string; a: string }[] {
 
   if (m.mustKnow) {
     faqs.push({
-      q: `Is there anything I must tell you before my ${m.name.toLowerCase()}?`,
+      q: `Is there anything I must tell you before my ${m.faqNoun.noun}?`,
       a: m.mustKnow,
     });
   }
@@ -145,17 +145,21 @@ function serviceFaqs(slug: ModalitySlug): { q: string; a: string }[] {
   if (slug === "x-ray") {
     faqs.push({
       q: "Can I walk in for an X-ray, or do I need an appointment?",
-      a: `Both work. Booking ahead gives you the shortest wait, and we also accept walk-ins during business hours, usually same day. We are open ${clinic.hours.display.toLowerCase()}.`,
+      a: `Both work. Booking ahead gives you the shortest wait, and we also accept walk-ins during business hours, usually same day. We are open ${clinic.hours.display}.`,
     });
   }
 
   // High intent: someone searching "<scan> today" or "same day radiology" is
   // ready to book now. Answered on every service page, and pointed at the phone
   // rather than the form, because the form is not monitored in real time.
-  faqs.push({
-    q: `Can I get a ${m.name.toLowerCase()} appointment today?`,
-    a: `${SAME_DAY.long} Call ${clinic.phone.display} and ask, ${clinic.hours.display.toLowerCase()}.`,
-  });
+  // Not on interventional: procedures run on set days each fortnight, so a
+  // same day answer there would be wrong.
+  if (slug !== "interventional") {
+    faqs.push({
+      q: `Can I get ${m.faqNoun.article} ${m.faqNoun.noun} appointment today?`,
+      a: `${SAME_DAY.long} Call ${clinic.phone.display} and ask, ${clinic.hours.display}.`,
+    });
+  }
 
   faqs.push({
     q: "What should I bring?",
@@ -212,7 +216,7 @@ function billingPhrase(slug: ModalitySlug): string {
     case "ct":
       return "Bulk billed CT";
     case "ultrasound":
-      return "Bulk billed ultrasound, except obstetric";
+      return "Bulk billed ultrasound, except obstetric,";
     case "interventional":
       return "Image guided procedures, most bulk billed";
   }

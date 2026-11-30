@@ -56,7 +56,7 @@ export default function NotFound() {
             >
               {clinic.phone.display}
             </a>
-            , {clinic.hours.display.toLowerCase()}
+            , {clinic.hours.display}
           </p>
 
           <div className="mt-8">

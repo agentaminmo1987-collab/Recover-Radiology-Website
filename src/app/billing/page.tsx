@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { clinic, billing, modalities } from "@/lib/clinic";
+import { clinic, billing, modalities, billingLabel } from "@/lib/clinic";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
@@ -122,9 +122,13 @@ export default function BillingPage() {
                       </Link>
                     </dt>
                     <dd className="text-right text-[0.97rem] text-fg-muted">
-                      {m.bulkBilled === "yes" && "Bulk billed"}
-                      {m.bulkBilled === "mostly" && "Usually bulk billed"}
-                      {m.bulkBilled === "exceptions" && m.bulkBilledNote}
+                      {/* Same tag as the home page and Referrers. */}
+                      {billingLabel(m.bulkBilled)}
+                      {m.bulkBilledNote ? (
+                        <span className="block text-[0.88rem] text-fg-subtle">
+                          {m.bulkBilledNote}
+                        </span>
+                      ) : null}
                     </dd>
                   </div>
                 ))}

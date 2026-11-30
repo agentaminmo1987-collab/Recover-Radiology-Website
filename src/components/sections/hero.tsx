@@ -103,8 +103,8 @@ export function Hero() {
             className="rr-hero-in mt-5 text-[clamp(0.8rem,4vw,1.05rem)] font-medium text-fg-muted md:mt-7 md:text-[1.25rem]"
           />
           <p style={{ "--d": 2 } as React.CSSProperties} className="rr-hero-in mt-3 hidden text-pretty text-fg-muted sm:block sm:text-[1.08rem] sm:leading-[1.5] md:text-[1.3rem]">
-            Most services are bulk billed, and your report reaches your doctor
-            within {REPORT_TURNAROUND}.
+            Most services are bulk billed, and ultrasound reports reach your
+            doctor within {REPORT_TURNAROUND}.
           </p>
 
           {/* Tablet and desktop only: on phones the fixed BookingBar already
@@ -130,7 +130,7 @@ export function Hero() {
             >
               {clinic.phone.display}
             </a>
-            , {clinic.hours.display.toLowerCase()}
+            , {clinic.hours.display}
           </p>
 
           <div style={{ "--d": 4 } as React.CSSProperties} className="rr-hero-in hidden sm:block">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { clinic, team, modalities, REPORT_TURNAROUND, countOf } from "@/lib/clinic";
+import { clinic, team, modalities, REPORT_TURNAROUND, countOf, CAPACITY } from "@/lib/clinic";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
@@ -10,11 +10,11 @@ import { Section, SectionLabel, Card, ButtonLink, CallButton } from "@/component
 
 export const metadata: Metadata = {
   title: "About us",
-  description: `${clinic.name}, a bulk billed imaging practice in ${clinic.address.suburb} serving ${clinic.serviceArea}. Ultrasound, CT, X-ray and image guided procedures.`,
+  description: `${clinic.name}, a mostly bulk billed imaging practice in ${clinic.address.suburb} serving ${clinic.serviceArea}. Ultrasound, CT, X-ray and image guided procedures.`,
   alternates: { canonical: "/about" },
   openGraph: {
     title: `About ${clinic.name}`,
-    description: `A bulk billed imaging practice in ${clinic.address.suburb}.`,
+    description: `A mostly bulk billed imaging practice in ${clinic.address.suburb}.`,
     url: "/about",
   },
 };
@@ -199,7 +199,7 @@ export default function AboutPage() {
                 procedure days.
               </p>
               <p className="mt-4 max-w-[48ch] text-pretty leading-[1.65] text-fg-muted">
-                Reception book the appointment, check the referral and confirm
+                Our clerical team book the appointment, check the referral and confirm
                 what Medicare covers before you commit to anything.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -235,9 +235,10 @@ export default function AboutPage() {
                 For referring doctors
               </h2>
               <p className="mt-6 max-w-[50ch] text-pretty leading-[1.65] text-fg-muted">
-                Images and reports are available through our online portal.
-                Ultrasound reports are returned within {REPORT_TURNAROUND}, and
-                next day or same day access is available for many studies.
+                Images are available through our image portal. Ultrasound
+                reports are returned within {REPORT_TURNAROUND}. Urgent scans in
+                any modality are {CAPACITY.urgentScan.toLowerCase()}, and routine
+                ultrasound is {CAPACITY.routineUltrasound.toLowerCase()}.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <ButtonLink href="/referrers" size="lg">
@@ -263,6 +264,7 @@ export default function AboutPage() {
                   ["Hours", clinic.hours.display],
                   ["Phone", clinic.phone.display],
                   ["Fax", clinic.fax.display],
+                  ["Email", clinic.email.display],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-6">
                     <dt className="shrink-0 text-[0.95rem] text-fg-subtle">{k}</dt>
