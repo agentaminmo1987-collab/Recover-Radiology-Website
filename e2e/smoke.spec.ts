@@ -361,6 +361,27 @@ test("booking is a step-by-step journey: scan, when, details, referral, send", a
   await expect(page.locator("form dl")).toContainText("Bringing it on the day");
 });
 
+test("a general enquiry skips the scan questions and needs a message", async ({
+  page,
+}) => {
+  // Owner, 30 Nov 2026: an option on the first step for a plain enquiry.
+  await page.goto("/contact");
+  await page.locator('label[for="service-general"]').click();
+  await expect(page.getByText("General enquiry", { exact: true }).first()).toBeVisible();
+  await expect(page.locator('input[name="name"]')).toBeVisible();
+  await expect(page.locator('input[name="phone"]')).toBeVisible();
+  await expect(page.locator('input[name="email"]')).toBeVisible();
+  await expect(page.locator('textarea[name="message"]')).toBeVisible();
+  // No date or referral questions on this path.
+  await expect(page.locator('input[name="preferredDate"]')).toBeHidden();
+  await expect(page.locator('input[name="referral"]')).toBeHidden();
+
+  await page.fill('input[name="name"]', "Test Person");
+  await page.fill('input[name="phone"]', "0400000000");
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await expect(page.locator("#message-error")).toBeVisible();
+});
+
 test("the referral upload accepts documents and photos, not scripts", async ({
   page,
 }) => {

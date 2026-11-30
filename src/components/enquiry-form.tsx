@@ -25,6 +25,8 @@ const services = [
   { value: "x-ray", label: "X-ray" },
   { value: "interventional", label: "Interventional procedure" },
   { value: "not-sure", label: "Not sure yet" },
+  // Not a scan: skips straight to a short enquiry form (owner, 30 Nov 2026).
+  { value: "general", label: "General enquiry" },
 ] as const;
 
 /**
@@ -198,6 +200,15 @@ function IconDot({ children }: { children: React.ReactNode }) {
   );
 }
 
+function ChatIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <path d="M20 12.5a7.5 7.5 0 0 1-10.9 6.7L4 20.5l1.4-4.6A7.5 7.5 0 1 1 20 12.5z" />
+      <path d="M8.6 12h.01M12 12h.01M15.4 12h.01" strokeWidth={2.2} />
+    </svg>
+  );
+}
+
 function NotSureIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
@@ -232,6 +243,8 @@ export function EnquiryForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [files, setFiles] = useState<string[]>([]);
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
   const [localErr, setLocalErr] = useState<Record<string, string>>({});
   /**
    * Date bounds are set after mount rather than at render. "Today" depends on
@@ -291,7 +304,10 @@ export function EnquiryForm() {
   const err = { ...(state.fieldErrors ?? {}), ...localErr };
   const border = (k: string) =>
     err[k] ? "border-[var(--field-invalid)]" : "border-[var(--field-border)]";
-  const shown = (i: number) => step === null || step === i;
+  /** General enquiry: one screen with the details fieldset and the send fieldset together. */
+  const general = service === "general";
+  const shown = (i: number) =>
+    step === null || step === i || (general && step === 2 && i === 4);
   const journey = step !== null;
 
   function nextFromWhen() {
@@ -318,8 +334,10 @@ export function EnquiryForm() {
       >
         <h3 className="text-[1.3rem] font-semibold">Thank you, we have that.</h3>
         <p className="mt-3 text-pretty leading-[1.6] text-fg-muted" data-confirm-lede>
-          Our clerical team will be in touch to confirm a time. If it is urgent,
-          calling is faster:{" "}
+          {service === "general"
+            ? "Our clerical team will get back to you about your enquiry. "
+            : "Our clerical team will be in touch to confirm a time. "}
+          If it is urgent, calling is faster:{" "}
           <a href={clinic.phone.href} className="tabular font-medium text-accent hover:underline">
             {clinic.phone.display}
           </a>
@@ -402,7 +420,24 @@ export function EnquiryForm() {
   return (
     // encType is explicit so the form still carries files when the action falls
     // back to a plain browser POST with JavaScript unavailable.
-    <form action={formAction} encType="multipart/form-data" noValidate className="rr-journey">
+    <form
+      action={formAction}
+      encType="multipart/form-data"
+      noValidate
+      className="rr-journey"
+      onSubmit={(e) => {
+        // A general enquiry is one screen, so check it before it goes.
+        if (!journey || !general) return;
+        const errs: Record<string, string> = {};
+        if (name.trim().length < 2) errs.name = "Tell us your name.";
+        if (phone.trim().length < 6) errs.phone = "A contact number lets us call you back.";
+        if (message.trim().length < 2) errs.message = "Tell us what your enquiry is about.";
+        if (Object.keys(errs).length) {
+          e.preventDefault();
+          setLocalErr(errs);
+        }
+      }}
+    >
       {/* Progress and Back. Only once the journey is running. */}
       {journey ? (
         <div className="mb-8">
@@ -412,7 +447,7 @@ export function EnquiryForm() {
                 type="button"
                 onClick={() => {
                   returnTo.current = null;
-                  go(step! - 1);
+                  go(general ? 0 : step! - 1);
                 }}
                 className="-ml-1 inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] px-1 text-[0.95rem] font-semibold text-accent hover:underline"
               >
@@ -422,10 +457,10 @@ export function EnquiryForm() {
               <span />
             )}
             <p className="tabular text-[0.88rem] text-fg-subtle" aria-live="polite">
-              Step {step! + 1} of {STEPS.length}
+              {general && step! > 0 ? "General enquiry" : `Step ${step! + 1} of ${STEPS.length}`}
             </p>
           </div>
-          <div aria-hidden className="mt-3 grid grid-cols-5 gap-1.5">
+          <div aria-hidden hidden={general && step! > 0} className="mt-3 grid grid-cols-5 gap-1.5">
             {STEPS.map((s, i) => (
               <span
                 key={s}
@@ -451,7 +486,8 @@ export function EnquiryForm() {
           {heading(0, "What scan are you looking to book?")}
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {services.map((s) => {
-              const Icon = s.value === "not-sure" ? NotSureIcon : serviceIcons[s.value];
+              const Icon =
+                s.value === "not-sure" ? NotSureIcon : s.value === "general" ? ChatIcon : serviceIcons[s.value];
               return (
                 <Choice
                   key={s.value}
@@ -462,7 +498,11 @@ export function EnquiryForm() {
                   onChange={() => {
                     setService(s.value);
                     // Picking is the answer, so carry straight on.
-                    if (journey) window.setTimeout(() => next(1), 220);
+                    if (!journey) return;
+                    if (s.value === "general") {
+                      returnTo.current = null;
+                      window.setTimeout(() => go(2), 220);
+                    } else window.setTimeout(() => next(1), 220);
                   }}
                 >
                   <IconDot>
@@ -543,7 +583,9 @@ export function EnquiryForm() {
 
         {/* 3. Name and phone */}
         <fieldset hidden={!shown(2)} className="rr-journey__step">
-          {heading(2, "What's your name and number?", "So our team can call you to confirm.")}
+          {general
+            ? heading(2, "General enquiry", "Leave your details and your question, and we will get back to you.")
+            : heading(2, "What's your name and number?", "So our team can call you to confirm.")}
           <div className="mt-6 space-y-5">
             <div>
               <label htmlFor="name" className="block text-[0.95rem] font-medium text-fg">
@@ -583,7 +625,8 @@ export function EnquiryForm() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && journey) {
                     e.preventDefault();
-                    nextFromYou();
+                    if (general) document.getElementById("email")?.focus();
+                    else nextFromYou();
                   }
                 }}
                 aria-describedby={err.phone ? "phone-error" : undefined}
@@ -591,8 +634,26 @@ export function EnquiryForm() {
               />
               <ErrorText id="phone-error">{err.phone}</ErrorText>
             </div>
+            {general || !journey ? (
+              <div>
+                <label htmlFor="email" className="block text-[0.95rem] font-medium text-fg">
+                  Email <span className="font-normal text-fg-subtle">Optional</span>
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  aria-describedby={err.email ? "email-error" : undefined}
+                  className={`mt-2 ${fieldBase} ${border("email")}`}
+                />
+                <ErrorText id="email-error">{err.email}</ErrorText>
+              </div>
+            ) : null}
           </div>
-          {journey ? (
+          {journey && !general ? (
             <button type="button" onClick={nextFromYou} className={`mt-8 w-full sm:w-auto ${primaryBtn}`}>
               Continue <span aria-hidden>&rarr;</span>
             </button>
@@ -678,9 +739,9 @@ export function EnquiryForm() {
 
         {/* 5. Review and send */}
         <fieldset hidden={!shown(4)} className="rr-journey__step">
-          {heading(4, journey ? "Ready to send?" : "Anything else, then send")}
+          {general ? null : heading(4, journey ? "Ready to send?" : "Anything else, then send")}
 
-          {journey ? (
+          {journey && !general ? (
             <dl className="mt-6 divide-y divide-[var(--card-border)] rounded-[var(--radius-lg)] border border-[var(--card-border)] bg-[var(--card-bg)]">
               {[
                 { k: "Scan", v: serviceLabel, to: 0 },
@@ -711,14 +772,22 @@ export function EnquiryForm() {
 
           <div className="mt-6">
             <label htmlFor="message" className="block text-[0.95rem] font-medium text-fg">
-              Anything else we should know? <span className="font-normal text-fg-subtle">Optional</span>
+              {general ? (
+                "Your enquiry"
+              ) : (
+                <>
+                  Anything else we should know? <span className="font-normal text-fg-subtle">Optional</span>
+                </>
+              )}
             </label>
             <textarea
               id="message"
               name="message"
-              rows={3}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              rows={general ? 5 : 3}
               aria-describedby={err.message ? "message-error" : undefined}
-              className={`mt-2 ${fieldBase} resize-y`}
+              className={`mt-2 ${fieldBase} ${border("message")} resize-y`}
             />
             <ErrorText id="message-error">{err.message}</ErrorText>
           </div>
@@ -731,7 +800,7 @@ export function EnquiryForm() {
           <input type="hidden" name="startedAt" value={startedAt} />
 
           <button type="submit" disabled={pending} className={`mt-8 w-full sm:w-auto ${primaryBtn}`}>
-            {pending ? "Sending..." : "Send booking request"}
+            {pending ? "Sending..." : general ? "Send enquiry" : "Send booking request"}
           </button>
 
           <p className="mt-5 text-[0.88rem] leading-[1.55] text-fg-subtle">

@@ -27,9 +27,9 @@ export const metadata: Metadata = {
  * someone anxious about a scan, recognising the room before they arrive does
  * more than any adjective.
  *
- * Only architectural frames are used. Two of the staffed photographs show
- * people who have since left the practice, and a clinic page that pictures
- * former staff is both misleading and quickly out of date.
+ * Rooms only (owner, 30 Nov 2026): the signage photo was removed. The one
+ * staffed frame is the X-ray room with a current radiographer seen from
+ * behind; photos of people who have left the practice are never used.
  */
 const rooms = [
   {
@@ -43,7 +43,7 @@ const rooms = [
     src: "/img/clinic/waiting-room",
     alt: "Waiting area with seating, natural timber flooring and plants",
     title: "Waiting area",
-    body: "Most people are not waiting long. Ultrasound appointments are usually finished inside 30 minutes.",
+    body: "Most people are not waiting long. Most appointments are done within 20 minutes.",
   },
   {
     src: "/img/clinic/ct-room",
@@ -52,8 +52,10 @@ const rooms = [
     body: "The scanner sits under a skylight. A standard scan takes about 15 minutes, or 30 with contrast.",
   },
   {
-    src: "/img/clinic/xray-room",
-    alt: "Digital X-ray room with the table, detector and control area",
+    // The X-ray room with a current radiographer at the desk, seen from
+    // behind (owner, 30 Nov 2026; same photo as the home page X-ray card).
+    src: "/img/clinic/xray-room-staffed",
+    alt: "Digital X-ray room at Recover Radiology, with a radiographer at the control desk",
     title: "X-ray",
     body: "Book ahead for the shortest wait. We also accept walk-ins during business hours, usually same day.",
   },
@@ -61,19 +63,14 @@ const rooms = [
     src: "/img/clinic/ultrasound-room",
     alt: "Ultrasound room with the examination bed and machine",
     title: "Ultrasound",
-    body: "No ionising radiation. Musculoskeletal, vascular, obstetric and general scans are all performed here.",
-  },
-  {
-    src: "/img/clinic/signage",
-    alt: "Recover Radiology signage on frosted glass, with the brand motif",
-    title: "Inside the door",
-    body: "The mark on the glass, so you know you are in the right place.",
+    body: "No ionising radiation. Musculoskeletal, vascular, obstetric, female health, paediatric and general scans are all performed here.",
   },
   {
     src: "/img/clinic/exterior",
     alt: "Recover Radiology street frontage, with X-ray, CT scan, ultrasound and interventional signage above the entrance",
     title: "Finding us",
     body: `${clinic.address.full}. Look for the sign above the entrance, next to the pharmacy. Parking is at the door.`,
+    wide: true,
   },
 ];
 

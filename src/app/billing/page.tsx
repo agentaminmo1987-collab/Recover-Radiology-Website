@@ -72,11 +72,10 @@ export default function BillingPage() {
           <h1 className="mt-4 max-w-[18ch] text-balance text-[clamp(2.4rem,6vw,4rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
             {billing.headline}
           </h1>
-          <p className="mt-6 max-w-[46ch] text-pretty text-[1.25rem] leading-[1.45] text-fg md:text-[1.45rem]">
-            {billing.exceptions}
-          </p>
-
-          <div className="mt-12 max-w-[62ch] space-y-5">
+          {/* The exceptions line under the headline was removed (owner, 30 Nov
+              2026): each exception is stated against its service in the "By
+              service" list on this page. */}
+          <div className="mt-8 max-w-[62ch] space-y-5">
             <p className="text-pretty text-[1.08rem] leading-[1.6] text-fg-muted">
               {billing.whatBulkBilledMeans}
             </p>

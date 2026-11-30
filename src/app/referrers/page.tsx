@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
 import { serviceIcons } from "@/components/service-icons";
+import { PartnersStrip } from "@/components/sections/partners-strip";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { StickySection } from "@/components/sticky-section";
 import { Section, Card, ButtonLink, CallButton } from "@/components/ui";
@@ -551,6 +552,9 @@ export default function ReferrersPage() {
             </ButtonLink>
           </div>
         </Section>
+
+        {/* Major vendors, at the very bottom (owner, 30 Nov 2026). */}
+        <PartnersStrip />
       </main>
       <SiteFooter />
       <BookingBar />
