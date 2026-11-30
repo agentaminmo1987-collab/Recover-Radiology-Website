@@ -385,15 +385,15 @@ test("the hero copy fades in after the video, and a touch shows it at once", asy
     .toBe(1);
 });
 
-test("the hero service line flips to bulk billing, then same day, then back", async ({
+test("the hero service line fades to bulk billing, then same day, then back", async ({
   page,
 }) => {
-  // Owner, 30 Nov 2026: a split-flap board. Services (as links) for 15s,
+  // Owner, 30 Nov 2026: a plain fade (split-flap dropped). Services (as links) for 15s,
   // then "Bulk billing available", then "Same day appointments available".
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const board = page.locator(".rr-flapboard");
+  const board = page.locator("[data-ticker]").locator("..");
   await expect(board.locator('a[href="/ct"]')).toBeVisible();
   const oneLine = () => board.evaluate((b) => b.scrollWidth <= b.clientWidth + 1);
   expect(await oneLine(), "services fit one line").toBe(true);
