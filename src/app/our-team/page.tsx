@@ -329,7 +329,13 @@ export default function OurTeamPage() {
 
             <ul className="grid gap-4 sm:grid-cols-2 lg:content-start">
               {team.radiographers.map((r) => (
-                <PersonCard key={r.name} name={r.name} role={r.role} photo={r.photo} />
+                <PersonCard
+                  key={r.name}
+                  name={r.name}
+                  role={r.role}
+                  credentials={"credentials" in r ? r.credentials : undefined}
+                  photo={r.photo}
+                />
               ))}
             </ul>
           </div>

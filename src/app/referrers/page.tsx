@@ -543,8 +543,10 @@ export default function ReferrersPage() {
             <ButtonLink href={clinic.referrerPortal} size="lg" variant="ghost">
               Image portal
             </ButtonLink>
+            {/* Referrers get "Send an enquiry", not "Book a scan" (owner,
+                30 Nov 2026). Same /contact page. */}
             <ButtonLink href="/contact" size="lg" variant="ghost">
-              Book a scan
+              Send an enquiry
             </ButtonLink>
           </div>
         </Section>

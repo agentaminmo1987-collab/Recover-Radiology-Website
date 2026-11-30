@@ -690,7 +690,14 @@ export const team = {
   /** Confirmed by the practice, 2026-08-12. They run X-ray and CT. */
   radiographers: [
     // Chief Radiographer, confirmed 2026-08-17.
-    { name: "Marlon Ledesma", role: "Chief Radiographer", photo: "/img/team/marlon" },
+    // Head of Radiography and Chief Radiographer (owner, 30 Nov 2026), set
+    // out like Matt's: the headline role, with the second title beneath.
+    {
+      name: "Marlon Ledesma",
+      role: "Head of Radiography",
+      credentials: ["Chief Radiographer"],
+      photo: "/img/team/marlon",
+    },
     // Yasna removed and Brandon added, 29 Nov 2026 (owner). Brandon's title not
     // yet confirmed, so plain "Radiographer".
     { name: "Brandon", role: "Radiographer", photo: "/img/team/brandon" },
