@@ -353,6 +353,9 @@ export interface Modality {
    * whole phrase is authored.
    */
   bookLabel: string;
+  /** Summary for the referrer page, where set: drops patient detail such as
+   *  appointment length (owner, 30 Nov 2026). */
+  referrerSummary?: string;
   /** One line, patient facing. Voice: answer the question first. */
   summary: string;
   duration: string;
@@ -371,6 +374,7 @@ export const modalities: Modality[] = [
     bookLabel: "Book an ultrasound",
     summary:
       "Sound waves build a live image. No radiation, and most appointments are finished inside 30 minutes.",
+    referrerSummary: "Sound waves build a live image, with no radiation.",
     duration: "Most appointments 30 minutes or less",
     bulkBilled: "exceptions",
     bulkBilledNote: "Obstetric scans are not bulk billed.",

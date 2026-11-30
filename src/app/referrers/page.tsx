@@ -394,20 +394,16 @@ export default function ReferrersPage() {
                     </div>
                     <span aria-hidden className="rr-hl__rule mt-3 block h-px w-full" />
                     <p className="mt-3 max-w-[56ch] text-pretty leading-[1.6] text-fg-muted">
-                      {m.summary}
+                      {m.referrerSummary ?? m.summary}
                     </p>
-                    <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[0.9rem]">
-                      <div className="flex gap-2">
-                        <dt className="text-fg-subtle">Time</dt>
-                        <dd className="tabular text-fg">{m.duration}</dd>
-                      </div>
-                      {m.bulkBilledNote ? (
-                        <div className="flex gap-2">
-                          <dt className="text-fg-subtle">Note</dt>
-                          <dd className="text-fg">{m.bulkBilledNote}</dd>
-                        </div>
-                      ) : null}
-                    </dl>
+                    {/* No appointment times here (owner, 30 Nov 2026): referring
+                        doctors do not need them. Patient pages keep them. */}
+                    {m.bulkBilledNote ? (
+                      <p className="mt-4 flex gap-2 text-[0.9rem]">
+                        <span className="text-fg-subtle">Note</span>
+                        <span className="text-fg">{m.bulkBilledNote}</span>
+                      </p>
+                    ) : null}
                   </Card>
                 </Link>
               </li>

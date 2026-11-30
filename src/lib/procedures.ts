@@ -80,7 +80,6 @@ export const procedures: Procedure[] = [
     howItIsPerformed: [
       "You lie on the examination bed and the area is scanned so the radiologist can see the target.",
       "The skin is cleaned with antiseptic.",
-      "Local anaesthetic is used to numb the skin.",
       "The needle is advanced under live image guidance, so its position is watched the whole way in.",
       "The cortisone and anaesthetic mixture is injected once the tip is confirmed to be in the right space.",
     ],
@@ -127,7 +126,7 @@ export const procedures: Procedure[] = [
     ],
     howItIsPerformed: [
       "You are positioned on the CT scanner and the joint is scanned so the radiologist can plan the path into the joint space.",
-      "The skin is cleaned with antiseptic and numbed with local anaesthetic.",
+      "The skin is cleaned with antiseptic.",
       "The needle is advanced into the joint space, with its position checked on CT as it goes.",
       "The hyaluronic acid is injected.",
       "This is given as a series of three injections, generally two to four weeks apart. All three are part of one course of treatment.",
@@ -172,7 +171,7 @@ export const procedures: Procedure[] = [
     ],
     howItIsPerformed: [
       "You are positioned on the CT scanner and the shoulder is scanned so the radiologist can plan the path to the joint.",
-      "The skin is cleaned with antiseptic and numbed with local anaesthetic.",
+      "The skin is cleaned with antiseptic.",
       "A needle is advanced towards the joint, with its position checked on CT as it goes.",
       "Fluid is injected steadily. You will feel increasing pressure and tightness in the shoulder as the capsule stretches, which is the procedure working rather than a sign of a problem.",
       "The injection stops when the capsule has taken as much volume as it will accept.",
@@ -256,7 +255,7 @@ export const procedures: Procedure[] = [
     ],
     howItIsPerformed: [
       "You lie face down and the level to be injected is identified on imaging.",
-      "The skin is cleaned and numbed with local anaesthetic.",
+      "The skin is cleaned with antiseptic.",
       "The needle is advanced towards the joint, with its position checked on imaging as it goes.",
       "A small volume of contrast may be used to confirm the needle is in the joint before anything else is injected.",
       "The anaesthetic and steroid mixture is injected.",
@@ -298,7 +297,7 @@ export const procedures: Procedure[] = [
     ],
     howItIsPerformed: [
       "You lie face down and the target nerve is located on imaging.",
-      "The skin is cleaned and numbed with local anaesthetic.",
+      "The skin is cleaned with antiseptic.",
       "A fine needle is guided towards the nerve, with its position checked repeatedly on imaging.",
       "Contrast may be injected first to confirm the medication will spread along the nerve as intended.",
       "The anaesthetic, with steroid if used, is injected.",
@@ -339,7 +338,7 @@ export const procedures: Procedure[] = [
     ],
     howItIsPerformed: [
       "You lie face down and the level is identified on imaging.",
-      "The skin is cleaned and numbed with local anaesthetic.",
+      "The skin is cleaned with antiseptic.",
       "The needle is advanced into the epidural space with its position checked on imaging throughout.",
       "Contrast is often used to confirm correct placement before the medication is given.",
       "The steroid and anaesthetic mixture is injected.",
@@ -383,7 +382,7 @@ export const procedures: Procedure[] = [
     ],
     howItIsPerformed: [
       "You lie face down and the target points are identified on imaging.",
-      "The skin is cleaned and numbed with local anaesthetic.",
+      "The skin is cleaned with antiseptic.",
       "Fine needles are guided onto the bone at the precise points where the medial branch nerves run.",
       "A very small volume of local anaesthetic is placed at each point. The volume is kept small deliberately, so the result stays specific to those nerves.",
       "More than one level is usually treated in the same sitting.",
