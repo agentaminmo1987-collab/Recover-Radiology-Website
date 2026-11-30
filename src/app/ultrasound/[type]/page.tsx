@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { clinic, modalities, MSK, SAME_DAY, REPORT_TURNAROUND } from "@/lib/clinic";
 import { ultrasoundTypes, getUltrasoundType } from "@/lib/ultrasound-types";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { EnquiryForm } from "@/components/enquiry-form";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
@@ -274,6 +275,25 @@ export default async function UltrasoundTypePage({
             directly, so the conversation about what they mean happens with
             someone who knows your history.
           </p>
+        </Section>
+
+        {/* Book straight from the page (owner, 1 Dec 2026): the booking
+            journey, open, with ultrasound already chosen. */}
+        <Section id="book-now">
+          <SectionLabel>Book</SectionLabel>
+          <h2 className="mt-4 max-w-[22ch] text-balance text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">
+            Book your ultrasound
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-pretty leading-[1.6] text-fg-muted">
+            A few quick steps, or call{" "}
+            <a href={clinic.phone.href} className="tabular font-medium text-accent hover:underline">
+              {clinic.phone.display}
+            </a>
+            .
+          </p>
+          <div className="mt-10 max-w-[44rem]">
+            <EnquiryForm initialService="ultrasound" />
+          </div>
         </Section>
 
         <Section tone="raised" className="border-t border-[var(--card-border)]">

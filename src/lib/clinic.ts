@@ -452,10 +452,7 @@ export const modalities: Modality[] = [
         label: "Abdominal",
         instruction: "Fast from food and drink for six hours beforehand.",
       },
-      {
-        label: "If you smoke",
-        instruction: "Avoid smoking for six hours before an abdominal scan.",
-      },
+      // "If you smoke" removed (owner, 1 Dec 2026).
     ],
   },
   {
