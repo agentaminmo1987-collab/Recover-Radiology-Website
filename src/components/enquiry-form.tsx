@@ -104,6 +104,33 @@ function nextReads(service: string): NextRead[] {
   return reads.slice(0, 1);
 }
 
+/** One person on the confirmation: face, name, a line, and a link to their team. */
+function ConfirmPerson({ href, name, role, photo, line, showRole = false }: { href: string; name: string; role: string; photo?: string; line: string; showRole?: boolean }) {
+  return (
+    <a
+      href={href}
+      className="group mt-3 flex items-center gap-4 rounded-[var(--radius-md)] border border-[var(--card-border)] bg-[var(--card-bg)] p-4 transition-colors hover:border-accent"
+    >
+      <picture className="block h-16 w-16 shrink-0 overflow-hidden rounded-full border border-[var(--card-border)] bg-surface-sunken">
+        {photo ? <source type="image/avif" srcSet={`${photo}-400.avif`} /> : null}
+        {photo ? (
+          <img src={`${photo}-400.webp`} alt={`${name}, ${role}`} width={64} height={80} className="h-full w-full object-cover object-top" />
+        ) : null}
+      </picture>
+      <p className="min-w-0 flex-1 text-pretty text-[0.97rem] leading-[1.5] text-fg-muted">
+        <span className="block font-semibold text-fg">
+          {name}
+          {showRole ? <span className="font-normal text-fg-muted">, {role}</span> : null}
+        </span>
+        {line}
+      </p>
+      <span aria-hidden className="shrink-0 text-accent transition-transform group-hover:translate-x-1">
+        &rarr;
+      </span>
+    </a>
+  );
+}
+
 /**
  * The lead who will look after them, on the confirmation (owner, 30 Nov
  * 2026): Matt for ultrasound, Marlon for CT and X-ray. Names, roles and photos
@@ -152,6 +179,7 @@ export function Choice({
   value,
   checked,
   onChange,
+  onPick,
   disabled,
   children,
 }: {
@@ -160,6 +188,8 @@ export function Choice({
   value: string;
   checked: boolean;
   onChange: () => void;
+  /** Runs on every pick, even of the option already chosen (click fires; change does not). */
+  onPick?: () => void;
   disabled?: boolean;
   children: React.ReactNode;
 }) {
@@ -172,6 +202,7 @@ export function Choice({
         value={value}
         checked={checked}
         onChange={onChange}
+        onClick={onPick}
         disabled={disabled}
         className="peer sr-only"
       />
@@ -342,57 +373,65 @@ export function EnquiryForm({
   }
 
   if (state.ok) {
+    const firstName = name.trim().split(/\s+/)[0] ?? "";
     return (
       <div
         ref={successRef}
         tabIndex={-1}
         className="scroll-mt-24 rounded-[var(--radius-lg)] border border-accent bg-surface-sunken p-8"
       >
-        <h3 className="text-[1.3rem] font-semibold">Thank you, we have that.</h3>
+        {/* Confirmation (owner, 1 Dec 2026): thanks by name, then the two
+            people they will deal with. Emily's team calls first; then the
+            lead of the team doing the scan. Each card opens that team on the
+            Our team page. */}
+        <h3 className="text-[1.5rem] font-semibold tracking-[-0.01em]">
+          {firstName ? `Thanks, ${firstName}.` : "Thanks."}
+        </h3>
         <p className="mt-3 text-pretty leading-[1.6] text-fg-muted" data-confirm-lede>
-          {/* Owner, 30 Nov 2026: "expect a call from Emily's team". */}
-          {service === "general"
-            ? `Expect a call from ${team.practiceManager.name}'s team about your enquiry. `
-            : `Expect a call from ${team.practiceManager.name}'s team to confirm a time. `}
-          If it is urgent, calling is faster:{" "}
-          <a href={clinic.phone.href} className="tabular font-medium text-accent hover:underline">
-            {clinic.phone.display}
-          </a>
-          .
+          Someone from our team will give you a call shortly.
         </p>
+
+        <p className="mt-7 text-[0.8rem] font-semibold tracking-[0.01em] text-fg-subtle">Calling you</p>
+        <ConfirmPerson
+          href="/our-team#reception"
+          name={team.practiceManager.name}
+          role={team.practiceManager.role}
+          photo={team.practiceManager.photo}
+          showRole
+          line={
+            service === "general"
+              ? `${team.practiceManager.name}'s team will call about your enquiry.`
+              : `${team.practiceManager.name}'s team will call to confirm a time.`
+          }
+        />
 
         {(() => {
           const lead = leadFor(service);
           if (!lead) return null;
           const first = lead.person.name.split(" ")[0];
           return (
-            <a
-              href={lead.href}
-              className="group mt-6 flex items-center gap-4 rounded-[var(--radius-md)] border border-[var(--card-border)] bg-[var(--card-bg)] p-4 transition-colors hover:border-accent"
-            >
-              <picture className="block h-16 w-16 shrink-0 overflow-hidden rounded-full border border-[var(--card-border)] bg-surface-sunken">
-                <source type="image/avif" srcSet={`${lead.person.photo}-400.avif`} />
-                <img
-                  src={`${lead.person.photo}-400.webp`}
-                  alt={`${lead.person.name}, ${lead.person.role}`}
-                  width={64}
-                  height={80}
-                  className="h-full w-full object-cover object-top"
-                />
-              </picture>
-              <p className="text-pretty text-[0.97rem] leading-[1.5] text-fg-muted">
-                <span className="block font-semibold text-fg">
-                  {lead.person.name}, {lead.person.role}
-                </span>
-                {first} and the {lead.group} look forward to meeting you and
-                caring for you.
-              </p>
-              <span aria-hidden className="ml-auto shrink-0 text-accent transition-transform group-hover:translate-x-1">
-                &rarr;
-              </span>
-            </a>
+            <>
+              <div className="mt-7 border-t border-[var(--card-border)] pt-7">
+                <p className="text-[0.8rem] font-semibold tracking-[0.01em] text-fg-subtle">Looking after your scan</p>
+              </div>
+              <ConfirmPerson
+                href={lead.href}
+                name={lead.person.name}
+                role={lead.person.role}
+                photo={lead.person.photo}
+                line={`${first}'s ${lead.group} looks forward to meeting you.`}
+              />
+            </>
           );
         })()}
+
+        <p className="mt-6 text-pretty text-[0.95rem] leading-[1.55] text-fg-muted">
+          If it is urgent, calling is faster:{" "}
+          <a href={clinic.phone.href} className="tabular whitespace-nowrap font-medium text-accent hover:underline">
+            {clinic.phone.display}
+          </a>
+          .
+        </p>
 
         {/* Ordered by what actually happens next. Preparation first, because
             some scans need fasting or a full bladder; cost second. */}
@@ -559,7 +598,18 @@ export function EnquiryForm({
         <fieldset hidden={!shown(1)} className="rr-journey__step">
           {heading(1, "When would you like it done?", "We confirm the exact time with you by phone.")}
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <Choice id="when-asap" name="when" value="asap" checked={when === "asap"} onChange={() => setWhen("asap")}>
+            <Choice
+              id="when-asap"
+              name="when"
+              value="asap"
+              checked={when === "asap"}
+              onChange={() => setWhen("asap")}
+              // Nothing more to ask, so carry straight on (owner, 1 Dec 2026).
+              // A preferred date still needs Continue once it is picked.
+              onPick={() => {
+                if (journey) window.setTimeout(() => next(2), 220);
+              }}
+            >
               As soon as possible
             </Choice>
             <Choice id="when-date" name="when" value="date" checked={when === "date"} onChange={() => setWhen("date")}>

@@ -249,7 +249,7 @@ export default function OurTeamPage() {
         {/* Order (owner, 1 Dec 2026): reception and booking first, then
             sonography, then radiography. */}
         {/* Reception. The first voice you hear and the desk you check in at. */}
-        <Section tone="raised" className="border-y border-[var(--card-border)]">
+        <Section id="reception" tone="raised" className="border-y border-[var(--card-border)]">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             <div>
               <h2 className="text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">

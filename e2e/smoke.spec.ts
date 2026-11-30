@@ -347,8 +347,13 @@ test("booking is a step-by-step journey: scan, when, details, referral, send", a
   await page.locator('label[for="when-date"]').click();
   await page.getByRole("button", { name: /Continue/ }).click();
   await expect(page.locator("#preferredDate-error")).toBeVisible();
+  // "As soon as possible" needs nothing more, so it moves on with no Continue,
+  // including when picked again after going back.
   await page.locator('label[for="when-asap"]').click();
-  await page.getByRole("button", { name: /Continue/ }).click();
+  await expect(page.getByText("Step 3 of 5")).toBeVisible();
+  await page.getByRole("button", { name: /Back/ }).click();
+  await expect(page.getByText("Step 2 of 5")).toBeVisible();
+  await page.locator('label[for="when-asap"]').click();
 
   await expect(page.getByText("Step 3 of 5")).toBeVisible();
   await page.fill('input[name="name"]', "Test Person");
@@ -1085,7 +1090,6 @@ test("the enquiry confirmation sends people somewhere useful", async ({ page }) 
   // Through the booking journey (30 Nov 2026).
   await page.locator('label[for="service-x-ray"]').click();
   await page.locator('label[for="when-asap"]').click();
-  await page.getByRole("button", { name: /Continue/ }).click();
   await page.fill('input[name="name"]', "Test Person");
   await page.fill('input[name="phone"]', "0400000000");
   await page.getByRole("button", { name: /Continue/ }).click();
@@ -1100,8 +1104,10 @@ test("the enquiry confirmation sends people somewhere useful", async ({ page }) 
   // Matched to the scan booked (X-ray here). One article only, how to
   // prepare (owner, 1 Dec 2026), plus the radiography lead and "expect a call
   // from Emily's team".
-  await expect(panel).toContainText("Expect a call from Emily's team");
-  await expect(page.getByText("look forward to meeting you")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Thanks, Test." })).toBeVisible();
+  await expect(panel).toContainText("Someone from our team will give you a call shortly.");
+  await expect(page.locator('a[href="/our-team#reception"]').last()).toContainText("Emily");
+  await expect(page.getByText("radiography team looks forward to meeting you")).toBeVisible();
   // The lead's card opens that team on the Our team page.
   await expect(page.locator('a[href="/our-team#radiography"]')).toBeVisible();
   await expect(page.locator('a[href="/insights/what-does-a-radiographer-do"]')).toHaveCount(0);
