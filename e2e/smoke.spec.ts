@@ -233,7 +233,9 @@ test("button hover: lift, ghost fill, and an echo that leaves nothing behind", a
   // this test named a[href="/x-ray"], which was the hero's ghost button until
   // that CTA changed; the selector then quietly resolved to a plain service
   // card and asserted the card's background instead of a button's.
-  const ghost = page.locator("main a.btn-ghost").first();
+  // :visible, as the hero's ghost Call button is hidden on desktop (owner,
+  // 30 Nov 2026: a computer cannot dial).
+  const ghost = page.locator("main a.btn-ghost:visible").first();
 
   // The echo must be invisible at rest. An earlier version used a transition,
   // which needed a visible resting state to travel from and left a permanent
@@ -390,6 +392,7 @@ test("the hero service line fades to bulk billing, then same day, then back", as
 }) => {
   // Owner, 30 Nov 2026: a plain fade (split-flap dropped). Services (as links) for 15s,
   // then "Bulk billing available", then "Same day appointments available".
+  // The opening hours sit fixed underneath (owner, 30 Nov 2026).
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -403,6 +406,7 @@ test("the hero service line fades to bulk billing, then same day, then back", as
   await expect(board).toContainText("Same day appointments available", { timeout: 8_000 });
   expect(await oneLine(), "same day fits one line").toBe(true);
   await expect(board.locator('a[href="/ct"]')).toBeVisible({ timeout: 8_000 });
+  await expect(page.locator("main").getByText("Open Monday to Friday, 8:30am to 5:30pm").first()).toBeVisible();
 
   // Screen readers get the message once, quietly, not the moving board.
   await expect(board.locator(".sr-only")).toContainText("Bulk billing and same day");

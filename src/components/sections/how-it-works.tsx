@@ -42,10 +42,18 @@ export function HowItWorks() {
           the screen, and its text slides in. Scroll-driven CSS only, see
           `.rr-step` in globals.css; without support, or under reduced motion,
           the finished timeline shows still.
-          TABLET AND UP: unchanged, four columns with the number above. */}
-      <ol className="mt-12 grid gap-9 pl-14 md:mt-14 md:grid-cols-2 md:gap-10 md:pl-0 lg:grid-cols-4 lg:gap-8">
+          TABLET: two columns with the number above.
+          DESKTOP: the same idea laid across (owner, 30 Nov 2026). Numbered
+          nodes in a row joined by a line that fills left to right as the
+          section scrolls up, each node turning green and its text rising in
+          turn. See `.rr-hstep` in globals.css. */}
+      <ol className="rr-hsteps mt-12 grid gap-9 pl-14 md:mt-14 md:grid-cols-2 md:gap-10 md:pl-0 lg:grid-cols-4 lg:gap-8">
         {steps.map((s, i) => (
-          <li key={s.n} className="rr-step relative">
+          <li
+            key={s.n}
+            style={{ "--i": i } as React.CSSProperties}
+            className="rr-step relative"
+          >
             <span aria-hidden className="rr-step__node md:hidden">
               {i + 1}
             </span>
@@ -55,15 +63,25 @@ export function HowItWorks() {
               </span>
             )}
 
+            {/* Desktop node and the line to the next one. */}
+            <span aria-hidden className="rr-hstep__node">
+              {i + 1}
+            </span>
+            {i < steps.length - 1 && (
+              <span aria-hidden className="rr-hstep__seg">
+                <span className="rr-hstep__fill" />
+              </span>
+            )}
+
             <span
               aria-hidden
-              className="tabular hidden text-[0.8rem] font-medium tracking-[0.14em] text-accent md:block"
+              className="tabular hidden text-[0.8rem] font-medium tracking-[0.14em] text-accent md:block lg:hidden"
             >
               {s.n}
             </span>
-            <span className="mt-4 hidden h-px w-full bg-[var(--card-border)] md:block" aria-hidden />
-            <div className="rr-step__text">
-              <h3 className="pt-1.5 text-[1.2rem] font-semibold tracking-[-0.01em] md:mt-5 md:pt-0">
+            <span className="mt-4 hidden h-px w-full bg-[var(--card-border)] md:block lg:hidden" aria-hidden />
+            <div className="rr-step__text rr-hstep__text">
+              <h3 className="pt-1.5 text-[1.2rem] font-semibold tracking-[-0.01em] md:mt-5 md:pt-0 lg:mt-6">
                 {s.title}
               </h3>
               <p className="mt-2 text-pretty text-[0.99rem] leading-[1.6] text-fg-muted md:mt-3">

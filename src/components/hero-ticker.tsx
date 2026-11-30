@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 /**
  * The hero's service line, rotating (owner, 30 Nov 2026).
  *
- * Shows the four services (as links) for 6 seconds, then fades to "Bulk
+ * Shows the four services (as links) for 4 seconds, then fades to "Bulk
  * billing available", then to "Same day appointments available", then back to
  * the services, and repeats. A plain fade with a slight lift (the split-flap
  * version was tried and dropped by the owner).
@@ -24,8 +24,11 @@ const SERVICES = [
   { name: "X-ray", href: "/x-ray" },
   { name: "Interventional", href: "/interventional" },
 ];
+// The opening hours were a third message briefly; they now sit fixed under
+// this line in the hero (owner, 30 Nov 2026).
 const MESSAGES = ["Bulk billing available", "Same day appointments available"];
-const HOLD_MS = [6000, 5000, 5000];
+// Quicker change-over (owner, 30 Nov 2026; was 6s, 5s, 5s).
+const HOLD_MS = [4000, 3000, 3000];
 const FADE_MS = 350;
 
 export function HeroTicker({
@@ -90,7 +93,7 @@ export function HeroTicker({
         style={{ transitionDuration: `${FADE_MS}ms` }}
       >
         {line === 0 ? (
-          <ul className="flex flex-nowrap items-center gap-x-1.5 whitespace-nowrap sm:gap-x-2.5">
+          <ul className="flex flex-nowrap items-center gap-x-1.5 whitespace-nowrap font-semibold sm:gap-x-2.5">
             {SERVICES.map((s, i) => (
               <li key={s.name} className="flex items-center gap-1.5 sm:gap-2.5">
                 {i > 0 && <span aria-hidden className="text-accent">·</span>}
@@ -109,7 +112,9 @@ export function HeroTicker({
           </p>
         )}
       </div>
-      <span className="sr-only">Bulk billing and same day appointments available.</span>
+      <span className="sr-only">
+        Bulk billing and same day appointments available.
+      </span>
     </div>
   );
 }

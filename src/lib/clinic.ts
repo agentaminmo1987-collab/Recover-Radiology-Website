@@ -12,7 +12,7 @@ export const clinic = {
   name: "Recover Radiology",
   tagline: "Forming your road to recovery",
   /** Home page hero heading, set by the owner on 29 Nov 2026. The tagline stays in the footer and schema. */
-  heroTitle: "Medical Imaging for Adelaide's southern suburbs",
+  heroTitle: "Radiology Services for Adelaide's southern suburbs",
 
   address: {
     line1: "Suite 1-3, 1-7 Doctors Road",

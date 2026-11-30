@@ -81,7 +81,7 @@ export function GoogleRatingBadge({
   flyStars = false,
 }: {
   className?: string;
-  /** Stars fly in once and land in place (phone hero only, owner 30 Nov 2026). */
+  /** Stars fly in once and land in place (hero badge, phone and desktop, owner 30 Nov 2026). */
   flyStars?: boolean;
 }) {
   return (

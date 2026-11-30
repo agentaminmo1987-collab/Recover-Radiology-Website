@@ -81,8 +81,11 @@ export function Services() {
                   on the Referrers page (owner, 30 Nov 2026). On phones the
                   card padding, icon and name step down a size to make room,
                   and a long name wraps rather than pushing the tag down. */}
-              <div className="flex items-center justify-between gap-3 lg:gap-4">
-              <h3 className="flex min-w-0 items-center gap-2 text-[1.1rem] font-semibold tracking-[-0.01em] sm:gap-3 sm:text-[1.35rem] lg:text-[1.75rem]">
+              {/* Two-column widths: the row is always as tall as a two-line
+                  name, so a long name (Interventional procedures) no longer
+                  pushes its photo below its neighbour's (owner, 30 Nov 2026). */}
+              <div className="flex items-center justify-between gap-3 md:min-h-[3.3rem] lg:min-h-[4.1rem] lg:gap-4">
+              <h3 className="flex min-w-0 items-center gap-2 text-[1.1rem] font-semibold leading-[1.15] tracking-[-0.01em] sm:gap-3 sm:text-[1.35rem] lg:text-[1.75rem]">
                 {/* Custom icon per service (owner, 30 Nov 2026). Its own
                     accent colour, so the scroll highlight on the name does not
                     recolour it. */}
@@ -124,8 +127,10 @@ export function Services() {
 
               {/* The practice's own room photograph. Static for now (owner,
                   30 Nov 2026). */}
-              <div className="mt-6 aspect-[16/10] overflow-clip rounded-[var(--radius-md)] bg-surface-sunken">
-                <picture className="block h-full">
+              {/* The photo fills the frame absolutely, so a taller source file can
+                  never stretch one card's frame past its neighbour's. */}
+              <div className="relative mt-6 aspect-[16/10] overflow-clip rounded-[var(--radius-md)] bg-surface-sunken">
+                <picture className="absolute inset-0 block">
                   <source
                     type="image/avif"
                     srcSet={srcSet(m.slug, "avif")}

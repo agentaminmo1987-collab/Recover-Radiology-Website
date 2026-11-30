@@ -9,7 +9,7 @@ import { HowItWorks } from "@/components/sections/how-it-works";
 import { Billing } from "@/components/sections/billing";
 import { LocationBook } from "@/components/sections/location-book";
 import { GoogleReviews } from "@/components/sections/google-reviews";
-import { ReceptionPhoto, ClinicPhoto } from "@/components/sections/reception-photo";
+import { ReceptionPhoto, ClinicPhoto, DoorLogoPhoto } from "@/components/sections/reception-photo";
 import { PartnersStrip } from "@/components/sections/partners-strip";
 
 /**
@@ -40,6 +40,7 @@ export default function Home() {
         <LocationBook />
         {/* Partners under the contact card too (owner, 30 Nov 2026). */}
         <PartnersStrip />
+        <DoorLogoPhoto />
       </main>
       <SiteFooter />
       <BookingBar />

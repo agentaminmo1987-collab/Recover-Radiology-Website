@@ -1,4 +1,4 @@
-import { clinic, REPORT_TURNAROUND } from "@/lib/clinic";
+import { clinic } from "@/lib/clinic";
 import { ButtonLink , CallButton} from "@/components/ui";
 import { GoogleRatingBadge } from "@/components/sections/google-reviews";
 import { HeroLogo } from "@/components/hero-logo";
@@ -82,7 +82,9 @@ export function Hero() {
             up in turn (owner, 30 Nov 2026). Touch, scroll or a key shows it
             all at once (HeroSkip). See .rr-hero-in in globals.css. */}
         <HeroSkip />
-        <div className="max-w-[36rem]">
+        {/* Wider from lg so the longer title (owner, 30 Nov 2026) sits on three
+            lines, not four. */}
+        <div className="max-w-[36rem] lg:max-w-[46rem]">
           <div className="rr-hero-in" style={{ "--d": 0 } as React.CSSProperties}>
             <HeroLogo />
           </div>
@@ -102,9 +104,14 @@ export function Hero() {
             style={{ "--d": 2 } as React.CSSProperties}
             className="rr-hero-in mt-5 text-[clamp(0.8rem,4vw,1.05rem)] font-medium text-fg-muted md:mt-7 md:text-[1.25rem]"
           />
-          <p style={{ "--d": 2 } as React.CSSProperties} className="rr-hero-in mt-3 hidden text-pretty text-fg-muted sm:block sm:text-[1.08rem] sm:leading-[1.5] md:text-[1.3rem]">
-            Most services are bulk billed, and ultrasound reports reach your
-            doctor within {REPORT_TURNAROUND}.
+          {/* Opening hours, fixed under the rotating line, phones and desktop
+              (owner, 30 Nov 2026). Replaces the desktop "Most services are
+              bulk billed..." sentence, which the owner removed. */}
+          <p
+            style={{ "--d": 2 } as React.CSSProperties}
+            className="rr-hero-in mt-1 text-[clamp(0.8rem,3.8vw,1rem)] font-semibold text-fg-muted md:mt-2 md:text-[1.1rem]"
+          >
+            Open {clinic.hours.display}
           </p>
 
           {/* Tablet and desktop only: on phones the fixed BookingBar already
@@ -113,28 +120,16 @@ export function Hero() {
             <ButtonLink href="/contact" size="lg" echo>
               Book a scan
             </ButtonLink>
-            <CallButton variant="ghost" />
+            {/* No call button on desktop (owner, 30 Nov 2026): a computer cannot
+                dial. Tablets keep it. */}
+            <CallButton variant="ghost" className="lg:hidden" />
           </div>
 
-          {/* fg-muted, not fg-subtle. This line sits over the video like the
-              rest, and the subtle token is the lightest on the ramp: it was
-              measuring 4.13 against a 4.5 requirement even at 1440, where
-              everything else passed comfortably. */}
-          {/* Hidden on phones (owner, 30 Nov 2026): the booking bar already
-              carries the number. */}
-          <p style={{ "--d": 3 } as React.CSSProperties} className="rr-hero-in tabular mt-5 hidden text-[0.95rem] text-fg-muted sm:block md:mt-6">
-            Or call{" "}
-            <a
-              href={clinic.phone.href}
-              className="font-medium text-accent hover:underline"
-            >
-              {clinic.phone.display}
-            </a>
-            , {clinic.hours.display}
-          </p>
+          {/* The "Or call" number line was removed (owner, 30 Nov 2026): no
+              phone number in the hero. Phones have it in the booking bar. */}
 
           <div style={{ "--d": 4 } as React.CSSProperties} className="rr-hero-in hidden sm:block">
-            <GoogleRatingBadge className="mt-5 md:mt-6" />
+            <GoogleRatingBadge flyStars className="mt-5 md:mt-6" />
           </div>
         </div>
       </div>
