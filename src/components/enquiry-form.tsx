@@ -277,7 +277,13 @@ export function EnquiryForm() {
   }, []);
 
   useEffect(() => {
-    if (state.ok) successRef.current?.focus();
+    if (!state.ok) return;
+    // Land at the top of the page (owner, 30 Nov 2026): focusing the panel on
+    // its own scrolled it to the middle. Focus still moves to it for screen
+    // readers, without scrolling. Instant under reduced motion.
+    successRef.current?.focus({ preventScroll: true });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   }, [state.ok]);
 
   // A server-side error sends the visitor back to the step that holds it.
