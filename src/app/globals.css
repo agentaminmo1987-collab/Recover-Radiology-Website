@@ -693,3 +693,14 @@ summary {
     display: none;
   }
 }
+
+/* Book a scan journey: each step settles in gently as it appears. */
+@media (prefers-reduced-motion: no-preference) {
+  .rr-journey__step:not([hidden]) {
+    animation: rr-journey-in var(--rr-dur-enter, 420ms) var(--rr-ease, ease) both;
+  }
+}
+@keyframes rr-journey-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}

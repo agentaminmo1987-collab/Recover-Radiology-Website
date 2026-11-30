@@ -318,10 +318,41 @@ test("the enquiry form asks for a preferred date and time", async ({ page }) => 
   await expect(date).toHaveAttribute("max", /^\d{4}-\d{2}-\d{2}$/);
 
   // Time is a fixed set of options, never free text. A typed "10:15am" would
-  // read to the patient as a slot they had secured.
-  const time = page.locator('select[name="preferredTime"]');
-  await expect(time).toBeVisible();
-  expect(await time.locator("option").count()).toBeGreaterThan(3);
+  // read to the patient as a slot they had secured. Since the journey redesign
+  // (30 Nov 2026) these are radio choices, not a select.
+  const time = page.locator('input[type="radio"][name="preferredTime"]');
+  expect(await time.count()).toBeGreaterThan(3);
+});
+
+test("booking is a step-by-step journey: scan, when, details, referral, send", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+  await expect(page.getByText("Step 1 of 5")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What scan are you looking to book?" })).toBeVisible();
+
+  // Picking a scan is the answer, so the journey moves on by itself.
+  await page.locator('label[for="service-ultrasound"]').click();
+  await expect(page.getByText("Step 2 of 5")).toBeVisible();
+
+  // A preferred date is required once that option is chosen.
+  await page.locator('label[for="when-date"]').click();
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await expect(page.locator("#preferredDate-error")).toBeVisible();
+  await page.locator('label[for="when-asap"]').click();
+  await page.getByRole("button", { name: /Continue/ }).click();
+
+  await expect(page.getByText("Step 3 of 5")).toBeVisible();
+  await page.fill('input[name="name"]', "Test Person");
+  await page.fill('input[name="phone"]', "0400000000");
+  await page.getByRole("button", { name: /Continue/ }).click();
+
+  await expect(page.getByText("Step 4 of 5")).toBeVisible();
+  await page.getByRole("button", { name: /Skip/ }).click();
+
+  await expect(page.getByText("Step 5 of 5")).toBeVisible();
+  await expect(page.locator("form dl")).toContainText("As soon as possible");
+  await expect(page.locator("form dl")).toContainText("Bringing it on the day");
 });
 
 test("the referral upload accepts documents and photos, not scripts", async ({
@@ -1018,8 +1049,14 @@ test("the enquiry confirmation sends people somewhere useful", async ({ page }) 
   // The confirmation is the moment a visitor is most engaged, and it used to be
   // a dead end. Rendered here by driving the real form.
   await page.goto("/contact");
+  // Through the booking journey (30 Nov 2026).
+  await page.locator('label[for="service-x-ray"]').click();
+  await page.locator('label[for="when-asap"]').click();
+  await page.getByRole("button", { name: /Continue/ }).click();
   await page.fill('input[name="name"]', "Test Person");
   await page.fill('input[name="phone"]', "0400000000");
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await page.getByRole("button", { name: /Skip/ }).click();
   // The action rejects anything submitted faster than MIN_SUBMIT_MS.
   await page.waitForTimeout(3200);
   await page.click('button[type="submit"]');

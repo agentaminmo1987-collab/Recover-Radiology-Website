@@ -70,37 +70,41 @@ export function Services() {
           >
             <Link
               href={`/${m.slug}`}
-              className="group flex h-full flex-col p-8 transition-colors duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:bg-surface-sunken md:p-10"
+              className="group flex h-full flex-col p-6 transition-colors duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:bg-surface-sunken sm:p-8 lg:p-10"
             >
               {/* No index numbers. They implied an order these four do not
                   have: nobody works through ultrasound to X-ray in sequence,
                   they arrive needing one. Removing them also lets the heading
                   sit flush with the copy and the figures below it, so each card
                   reads down a single left edge. */}
-              {/* Name on the left, billing tag on the right, as on the
-                  Referrers page (owner, 30 Nov 2026). A firm rule per width so
-                  all four cards match: below lg every tag sits under its name;
-                  from lg the tag stays right and a long name wraps instead. */}
-              <div className="flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
-              <h3 className="rr-hl__title inline-flex items-center gap-3 text-[1.5rem] font-semibold tracking-[-0.01em] md:text-[1.75rem] lg:min-w-0">
+              {/* Name on the left, billing tag on the right at every width, as
+                  on the Referrers page (owner, 30 Nov 2026). On phones the
+                  card padding, icon and name step down a size to make room,
+                  and a long name wraps rather than pushing the tag down. */}
+              <div className="flex items-center justify-between gap-3 lg:gap-4">
+              <h3 className="rr-hl__title flex min-w-0 items-center gap-2 text-[1.1rem] font-semibold tracking-[-0.01em] sm:gap-3 sm:text-[1.35rem] lg:text-[1.75rem]">
                 {/* Custom icon per service (owner, 30 Nov 2026). Its own
                     accent colour, so the scroll highlight on the name does not
                     recolour it. */}
                 <span
                   aria-hidden
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-accent md:h-12 md:w-12"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-accent sm:h-11 sm:w-11 lg:h-12 lg:w-12"
                 >
                   {(() => {
                     const Icon = serviceIcons[m.slug];
-                    return <Icon className="h-6 w-6 md:h-[26px] md:w-[26px]" />;
+                    return <Icon className="h-5 w-5 sm:h-6 sm:w-6 lg:h-[26px] lg:w-[26px]" />;
                   })()}
                 </span>
-                {m.name}
-                <span
-                  aria-hidden
-                  className="text-accent transition-transform duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] group-hover:translate-x-1"
-                >
-                  &rarr;
+                {/* Name and arrow wrap together, so the arrow always follows
+                    the last word. */}
+                <span className="min-w-0 [overflow-wrap:anywhere]">
+                  {m.name}
+                  <span
+                    aria-hidden
+                    className="ml-2 hidden text-accent transition-transform duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] group-hover:translate-x-1 lg:inline-block"
+                  >
+                    &rarr;
+                  </span>
                 </span>
               </h3>
 
@@ -108,7 +112,7 @@ export function Services() {
                   outline when fully bulk billed. */}
               <span
                 className={
-                  "inline-flex w-fit shrink-0 rounded-[var(--radius-pill)] border px-3 py-1 text-[0.8rem] font-semibold " +
+                  "inline-flex w-fit max-w-[5.5rem] shrink-0 rounded-[0.9rem] border px-2.5 py-1 text-center text-[0.72rem] font-semibold leading-tight sm:px-3 sm:text-[0.78rem] lg:max-w-none lg:whitespace-nowrap lg:rounded-[var(--radius-pill)] " +
                   (m.bulkBilled === "yes"
                     ? "border-accent text-accent"
                     : "border-[var(--border-strong)] text-fg-muted")

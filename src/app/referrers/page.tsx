@@ -355,30 +355,34 @@ export default function ReferrersPage() {
               <li key={m.slug} style={{ "--i": i, "--hl-to": "var(--fg)" } as React.CSSProperties}>
                 <Link href={`/${m.slug}`} className="group block">
                   <Card className="transition-colors group-hover:border-accent">
-                    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-                      <h3 className="rr-hl__title inline-flex items-center gap-3 text-[1.2rem] font-semibold tracking-[-0.01em]">
+                    {/* Tag on the right at every width (owner, 30 Nov 2026);
+                        a long name wraps instead of pushing it down. */}
+                    <div className="flex items-center justify-between gap-3 sm:gap-6">
+                      <h3 className="rr-hl__title flex min-w-0 items-center gap-2 text-[1.1rem] font-semibold tracking-[-0.01em] sm:gap-3 sm:text-[1.2rem]">
                         {/* Same icons as the home page's service cards
                             (owner, 30 Nov 2026). */}
                         <span
                           aria-hidden
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-accent"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-accent sm:h-10 sm:w-10"
                         >
                           {(() => {
                             const Icon = serviceIcons[m.slug];
-                            return <Icon className="h-[22px] w-[22px]" />;
+                            return <Icon className="h-5 w-5 sm:h-[22px] sm:w-[22px]" />;
                           })()}
                         </span>
-                        {m.name}
-                        <span
-                          aria-hidden
-                          className="ml-2 inline-block text-accent transition-transform group-hover:translate-x-1"
-                        >
-                          &rarr;
+                        <span className="min-w-0 [overflow-wrap:anywhere]">
+                          {m.name}
+                          <span
+                            aria-hidden
+                            className="ml-2 hidden text-accent transition-transform group-hover:translate-x-1 sm:inline-block"
+                          >
+                            &rarr;
+                          </span>
                         </span>
                       </h3>
                       <span
                         className={
-                          "shrink-0 rounded-[var(--radius-pill)] border px-3 py-1 text-[0.8rem] font-semibold " +
+                          "max-w-[5.5rem] shrink-0 rounded-[0.9rem] border px-2.5 py-1 text-center text-[0.72rem] font-semibold leading-tight sm:max-w-none sm:whitespace-nowrap sm:rounded-[var(--radius-pill)] sm:px-3 sm:text-[0.8rem] " +
                           (m.bulkBilled === "yes"
                             ? "border-accent text-accent"
                             : "border-[var(--border-strong)] text-fg-muted")
