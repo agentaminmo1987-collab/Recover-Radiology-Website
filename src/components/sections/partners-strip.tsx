@@ -4,11 +4,13 @@
  *
  * LOGOS. Official files, not redrawn: Philips, Canon and Bayer from Wikimedia
  * Commons (the companies' published marks), Intelerad and Kestral from the
- * companies' own websites. Kestral makes Karisma, the practice's RIS; there is
- * no separate Karisma mark on their site. Stored in public/img/partners.
+ * companies' own websites, and the Medicare Urgent Care Clinic mark from the
+ * Department of Health's Medicare UCC page. Kestral makes Karisma, the
+ * practice's RIS; there is no separate Karisma mark on their site. Stored in
+ * public/img/partners.
  *
- * Shown in one neutral grey so the row reads as a set and no brand colour
- * fights the page (the house palette avoids red, which Canon's mark is).
+ * Full colour (owner, 30 Nov 2026): partner marks keep their own brand
+ * colours, which the house no-red rule does not override.
  *
  * Still to add: the high-level disinfection (HLD) provider, once the owner
  * confirms the company.
@@ -22,6 +24,7 @@ const partners = [
   { name: "Bayer", logo: "/img/partners/bayer.svg", h: "h-14" },
   { name: "Kestral, makers of Karisma", logo: "/img/partners/kestral.svg", h: "h-7" },
   { name: "Intelerad", logo: "/img/partners/intelerad.svg", h: "h-6" },
+  { name: "Medicare Urgent Care Clinic", logo: "/img/partners/medicare-ucc.png", h: "h-10" },
 ];
 
 export function PartnersStrip() {
@@ -51,7 +54,7 @@ export function PartnersStrip() {
                 src={p.logo}
                 alt={i < partners.length ? p.name : ""}
                 decoding="async"
-                className={`${p.h} w-auto max-w-full object-contain opacity-70 grayscale transition-opacity duration-[var(--rr-dur-base)] hover:opacity-100`}
+                className={`${p.h} w-auto max-w-full object-contain`}
               />
             </li>
           ))}

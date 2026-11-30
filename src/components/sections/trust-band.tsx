@@ -122,6 +122,7 @@ export function TrustBand() {
             </li>
           ))}
         </ul>
+
       </div>
     </section>
   );

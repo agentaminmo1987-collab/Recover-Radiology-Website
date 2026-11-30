@@ -28,13 +28,12 @@ export default function Home() {
         <TrustBand />
         <ReceptionPhoto />
         <Services />
-        {/* Reviews straight after the services (owner, 30 Nov 2026). */}
-        <GoogleReviews />
-        {/* Owner's order, 30 Nov 2026: how it works, then cost, then the
-            injury section. */}
-        <HowItWorks />
-        <Billing />
+        {/* Owner's order, 30 Nov 2026 (latest): injury, cost, how it works,
+            then the Google reviews just before booking. */}
         <Recovery />
+        <Billing />
+        <HowItWorks />
+        <GoogleReviews />
         <LocationBook />
       </main>
       <SiteFooter />

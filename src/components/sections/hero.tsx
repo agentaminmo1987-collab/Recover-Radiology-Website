@@ -3,6 +3,8 @@ import { ButtonLink , CallButton} from "@/components/ui";
 import { GoogleRatingBadge } from "@/components/sections/google-reviews";
 import { HeroLogo } from "@/components/hero-logo";
 import { HeroVideo } from "@/components/hero-video";
+import Link from "next/link";
+import { HeroSkip } from "@/components/hero-skip";
 
 /**
  * Hero.
@@ -74,34 +76,51 @@ export function Hero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 py-7 [@media(max-height:620px)]:py-4 sm:py-10 md:px-10 md:py-[var(--rr-space-2xl)]">
+      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 py-7 max-sm:pb-28 [@media(max-height:620px)]:py-4 sm:py-10 md:px-10 md:py-[var(--rr-space-2xl)]">
+        {/* Entrance: the video plays alone for a moment, then each block fades
+            up in turn (owner, 30 Nov 2026). Touch, scroll or a key shows it
+            all at once (HeroSkip). See .rr-hero-in in globals.css. */}
+        <HeroSkip />
         <div className="max-w-[36rem]">
-          <HeroLogo />
+          <div className="rr-hero-in" style={{ "--d": 0 } as React.CSSProperties}>
+            <HeroLogo />
+          </div>
 
-          <h1 className="mt-6 text-balance [@media(max-height:620px)]:mt-4 md:mt-9 text-[clamp(2rem,7.4vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
+          <h1 style={{ "--d": 1 } as React.CSSProperties} className="rr-hero-in mt-6 text-balance [@media(max-height:620px)]:mt-4 md:mt-9 text-[clamp(2rem,7.4vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
             {clinic.heroTitle}
           </h1>
 
           {/* Phones only for now (owner, 30 Nov 2026: mobile first, leave
               desktop; "strip back the text, just list the services"). Bulk
               billing and same day sit in the trust band straight below. */}
-          <ul className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[1.05rem] font-medium text-fg-muted sm:hidden">
-            {["Ultrasound", "CT", "X-ray", "Interventional"].map((s, i) => (
-              <li key={s} className="flex items-center gap-2.5">
+          {/* Each service is a link to its page; on hover it grows a little,
+              goes bolder and turns green (owner, 30 Nov 2026). All sizes. */}
+          <ul style={{ "--d": 2 } as React.CSSProperties} className="rr-hero-in mt-5 flex flex-nowrap items-center gap-x-1.5 whitespace-nowrap text-[clamp(0.8rem,4vw,1.05rem)] font-medium text-fg-muted sm:gap-x-2.5 md:mt-7 md:text-[1.25rem]">
+            {[
+              { name: "Ultrasound", href: "/ultrasound" },
+              { name: "CT", href: "/ct" },
+              { name: "X-ray", href: "/x-ray" },
+              { name: "Interventional", href: "/interventional" },
+            ].map((s, i) => (
+              <li key={s.name} className="flex items-center gap-1.5 sm:gap-2.5">
                 {i > 0 && <span aria-hidden className="text-accent">·</span>}
-                {s}
+                <Link
+                  href={s.href}
+                  className="inline-flex min-h-11 origin-center items-center transition-[transform,color,font-weight] duration-[var(--rr-dur-base)] ease-[var(--rr-ease)] hover:scale-110 hover:font-bold hover:text-accent focus-visible:scale-110 focus-visible:font-bold focus-visible:text-accent"
+                >
+                  {s.name}
+                </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-5 hidden text-pretty text-fg-muted sm:block sm:text-[1.08rem] sm:leading-[1.5] md:mt-7 md:text-[1.3rem]">
-            Ultrasound, CT, X-ray and image guided procedures in{" "}
-            {clinic.address.suburb}. Most services are bulk billed, and your
-            report reaches your doctor within {REPORT_TURNAROUND}.
+          <p style={{ "--d": 2 } as React.CSSProperties} className="rr-hero-in mt-3 hidden text-pretty text-fg-muted sm:block sm:text-[1.08rem] sm:leading-[1.5] md:text-[1.3rem]">
+            Most services are bulk billed, and your report reaches your doctor
+            within {REPORT_TURNAROUND}.
           </p>
 
           {/* Tablet and desktop only: on phones the fixed BookingBar already
               carries Call and Book, so repeating them here doubled up. */}
-          <div className="mt-7 hidden gap-3 [@media(max-height:620px)]:mt-5 sm:flex sm:flex-row sm:items-center md:mt-10">
+          <div style={{ "--d": 3 } as React.CSSProperties} className="rr-hero-in mt-7 hidden gap-3 [@media(max-height:620px)]:mt-5 sm:flex sm:flex-row sm:items-center md:mt-10">
             <ButtonLink href="/contact" size="lg" echo>
               Book a scan
             </ButtonLink>
@@ -114,7 +133,7 @@ export function Hero() {
               everything else passed comfortably. */}
           {/* Hidden on phones (owner, 30 Nov 2026): the booking bar already
               carries the number. */}
-          <p className="tabular mt-5 hidden text-[0.95rem] text-fg-muted sm:block md:mt-6">
+          <p style={{ "--d": 3 } as React.CSSProperties} className="rr-hero-in tabular mt-5 hidden text-[0.95rem] text-fg-muted sm:block md:mt-6">
             Or call{" "}
             <a
               href={clinic.phone.href}
@@ -125,7 +144,19 @@ export function Hero() {
             , {clinic.hours.display.toLowerCase()}
           </p>
 
-          <GoogleRatingBadge className="mt-5 md:mt-6" />
+          <div style={{ "--d": 4 } as React.CSSProperties} className="rr-hero-in hidden sm:block">
+            <GoogleRatingBadge className="mt-5 md:mt-6" />
+          </div>
+        </div>
+      </div>
+
+      {/* Phones: the rating sits smaller, low in the bottom left corner of
+          the hero (owner, 30 Nov 2026). */}
+      <div className="absolute bottom-28 left-6 z-10 origin-bottom-left scale-[0.82] sm:hidden">
+        {/* The entrance animates transform, so it sits on an inner wrapper
+            and cannot undo the scale above. */}
+        <div style={{ "--d": 4 } as React.CSSProperties} className="rr-hero-in">
+          <GoogleRatingBadge />
         </div>
       </div>
     </section>

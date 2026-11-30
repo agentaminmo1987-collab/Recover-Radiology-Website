@@ -704,3 +704,23 @@ summary {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
+
+/* ── Home hero entrance (owner, 30 Nov 2026) ───────────────────────────────
+   The video has the screen to itself for a moment, then the logo, title,
+   services, details and rating fade up one after another (--d is the order).
+   Any touch, click, scroll or key adds .rr-hero-now to <html> and shows it all
+   at once. Reduced motion skips the entrance entirely. Without JavaScript the
+   animation still runs to the end, so nothing can stay hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .rr-hero-in {
+    animation: rr-hero-in 700ms var(--rr-ease, ease) both;
+    animation-delay: calc(1100ms + var(--d, 0) * 160ms);
+  }
+  .rr-hero-now .rr-hero-in {
+    animation: none;
+  }
+}
+@keyframes rr-hero-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}

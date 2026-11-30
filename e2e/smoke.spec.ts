@@ -361,6 +361,30 @@ test("booking is a step-by-step journey: scan, when, details, referral, send", a
   await expect(page.locator("form dl")).toContainText("Bringing it on the day");
 });
 
+test("the hero copy fades in after the video, and a touch shows it at once", async ({
+  page,
+}) => {
+  // Owner, 30 Nov 2026: video first, then the title and services appear;
+  // touching or scrolling shows everything immediately.
+  await page.goto("/");
+  const h1 = page.locator("h1");
+  const early = Number(await h1.evaluate((e) => getComputedStyle(e).opacity));
+  expect(early, "hidden while the video has the screen").toBeLessThan(0.5);
+  await expect
+    .poll(async () => Number(await h1.evaluate((e) => getComputedStyle(e).opacity)), {
+      timeout: 4000,
+    })
+    .toBe(1);
+
+  await page.goto("/");
+  await page.mouse.wheel(0, 10);
+  await expect
+    .poll(async () => Number(await h1.evaluate((e) => getComputedStyle(e).opacity)), {
+      timeout: 400,
+    })
+    .toBe(1);
+});
+
 test("a general enquiry skips the scan questions and needs a message", async ({
   page,
 }) => {
@@ -926,48 +950,14 @@ test("each trust tile is one whole link, with its arrow visible on touch", async
   await desktop.close();
 });
 
-test("the service cards highlight on scroll too", async ({
-  page,
-}) => {
+test("the service cards are static: no scroll lines or reveal", async ({ page }) => {
+  // Owner, 30 Nov 2026: static photos for now.
   await page.goto("/");
-  await page.waitForTimeout(800);
-  const supported = await page.evaluate(() =>
-    CSS.supports("animation-timeline: view()"),
+  await expect(page.locator("#services .rr-hl__rule")).toHaveCount(0);
+  const anims = await page.locator("#services img").evaluateAll((els) =>
+    els.map((e) => (e.parentElement ? getComputedStyle(e.parentElement).animationName : "none")),
   );
-  test.skip(!supported, "no scroll-driven animation support in this browser");
-
-  for (const [label, sel] of [
-    ["service cards", "#services li"],
-    // The cost list left the home page on 30 Nov 2026 (it lives on /billing).
-  ] as const) {
-    const top = await page.evaluate((s) => {
-      const el = document.querySelector(s)!;
-      return el.getBoundingClientRect().top + window.scrollY;
-    }, sel);
-
-    const read = async (y: number) => {
-      await page.evaluate((v) => window.scrollTo(0, v), y);
-      await page.waitForTimeout(450);
-      return page.evaluate(
-        (s) =>
-          [...document.querySelectorAll(s)].map((it) => {
-            const r = it.querySelector(".rr-hl__rule")!;
-            return new DOMMatrixReadOnly(getComputedStyle(r).transform).a;
-          }),
-        sel,
-      );
-    };
-
-    const before = await read(Math.max(0, top - 1400));
-    expect(Math.max(...before), `${label}: dark before it arrives`).toBeLessThan(0.1);
-
-    const mid = await read(top - 520);
-    expect(mid[0], `${label}: first leads`).toBeGreaterThan(mid[mid.length - 1]);
-
-    // Scroll-linked, so going back up must reverse it.
-    const again = await read(Math.max(0, top - 1400));
-    expect(Math.max(...again), `${label}: reverses`).toBeLessThan(0.1);
-  }
+  expect(anims.every((a) => a === "none"), JSON.stringify(anims)).toBe(true);
 });
 
 test("no ancestor of a scroll timeline creates a scroll container", async ({
@@ -1163,11 +1153,10 @@ test("the injury and pain positioning is on the site and reachable", async ({
   // The practice is called Recover and the tagline is about recovery, but a
   // visitor could previously read the whole home page without learning that
   // injury and pain is most of what the clinic does. The name was decorative.
-  // Home carries a short summary and a button (owner, 30 Nov 2026); the detail
-  // is on the injury and pain page, checked below.
+  // Since 30 Nov 2026 the home page section under the tagline is "about us"
+  // (owner); injury and pain is reached from the header, checked below.
   await page.goto("/");
-  await expect(page.locator("#recovery")).toContainText("Work injuries, sporting injuries");
-  await expect(page.locator('#recovery a[href="/injury-and-pain"]')).toBeVisible();
+  await expect(page.locator("#recovery")).toContainText("locally owned imaging practice");
 
   await page.goto("/injury-and-pain");
   const body = await page.locator("main").innerText();

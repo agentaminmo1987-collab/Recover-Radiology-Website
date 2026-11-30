@@ -82,7 +82,7 @@ export function Services() {
                   card padding, icon and name step down a size to make room,
                   and a long name wraps rather than pushing the tag down. */}
               <div className="flex items-center justify-between gap-3 lg:gap-4">
-              <h3 className="rr-hl__title flex min-w-0 items-center gap-2 text-[1.1rem] font-semibold tracking-[-0.01em] sm:gap-3 sm:text-[1.35rem] lg:text-[1.75rem]">
+              <h3 className="flex min-w-0 items-center gap-2 text-[1.1rem] font-semibold tracking-[-0.01em] sm:gap-3 sm:text-[1.35rem] lg:text-[1.75rem]">
                 {/* Custom icon per service (owner, 30 Nov 2026). Its own
                     accent colour, so the scroll highlight on the name does not
                     recolour it. */}
@@ -122,13 +122,10 @@ export function Services() {
               </span>
               </div>
 
-              {/* The highlight. Wipes in beneath the name as the card comes up
-                  the screen, matching the trust band above it. */}
-              <span aria-hidden className="rr-hl__rule mt-4 block h-px w-full" />
-
-              {/* The practice's own room photograph, from the 2026-08-12 shoot. */}
-              <div className="mt-6 aspect-[16/10] overflow-hidden rounded-[var(--radius-md)] bg-surface-sunken">
-                <picture>
+              {/* The practice's own room photograph. Static for now (owner,
+                  30 Nov 2026). */}
+              <div className="mt-6 aspect-[16/10] overflow-clip rounded-[var(--radius-md)] bg-surface-sunken">
+                <picture className="block h-full">
                   <source
                     type="image/avif"
                     srcSet={srcSet(m.slug, "avif")}
