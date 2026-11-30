@@ -428,7 +428,7 @@ export function EnquiryForm() {
           </ul>
           <p className="mt-6 text-[0.9rem] leading-[1.55] text-fg-subtle">
             Been here before?{" "}
-            <a href={clinic.reviewUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">
+            <a href={clinic.writeReviewUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">
               Leave us a review on Google
             </a>
             . It genuinely helps other people in the area find us.

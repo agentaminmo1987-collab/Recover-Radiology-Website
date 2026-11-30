@@ -696,8 +696,9 @@ test("map links point at the practice's own listing, and no rating is quoted", a
     expect(hrefs.length, `${path} should link to Maps`).toBeGreaterThan(0);
     for (const href of hrefs) {
       // cid resolves to the Business Profile, which carries the hours, photos
-      // and directions. A lat/lng search just drops an anonymous pin.
-      expect(href, `${path}: ${href}`).toContain("cid=");
+      // and directions. A lat/lng search just drops an anonymous pin. "Leave
+      // a review" links go to the listing's write-a-review box by Place ID.
+      expect(href, `${path}: ${href}`).toMatch(/cid=|writereview\?placeid=ChIJ/);
     }
   }
 
@@ -1362,7 +1363,8 @@ test("we ask for reviews, and only the home page shows any", async ({ page }) =>
   // service-only Google reviews and the listing score (owner's request); the
   // other pages still quote neither.
   await page.goto("/contact");
-  const link = page.locator('main a[href*="cid="]', { hasText: /review/i });
+  // Straight to Google's write-a-review box (owner, 30 Nov 2026).
+  const link = page.locator('main a[href*="writereview?placeid="]', { hasText: /review/i });
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute("rel", /noopener/);
 

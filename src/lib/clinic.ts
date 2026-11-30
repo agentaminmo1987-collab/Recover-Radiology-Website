@@ -79,6 +79,17 @@ export const clinic = {
    * pack, and this link is what generates that.
    */
   reviewUrl: "https://maps.google.com/?cid=10215540237414592139",
+  /**
+   * Opens Google's "write a review" box for the listing directly (owner,
+   * 30 Nov 2026), for every "leave a review" link. reviewUrl stays for
+   * reading reviews (the rating badge).
+   *
+   * Place ID ChIJp4gcrAUnsWoRi27Ov7jjxI0, built from the listing's feature id
+   * (0x6ab12705ac1c88a7:0x8dc4e3b8bfce6e8b, whose second half is the cid
+   * above) and checked on 30 Nov 2026: Maps opens Recover Radiology for it.
+   * Google asks the visitor to sign in before the review box shows.
+   */
+  writeReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJp4gcrAUnsWoRi27Ov7jjxI0",
 
   phone: { display: "08 7081 3078", href: "tel:+61870813078" },
   fax: { display: "08 7093 7169" },

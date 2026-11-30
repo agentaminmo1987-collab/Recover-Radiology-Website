@@ -61,8 +61,10 @@ export function GoogleReviews() {
       </div>
 
       <div className="mt-10 flex justify-center px-6">
-        <ButtonLink href={clinic.reviewUrl} variant="ghost">
-          Read and leave reviews on Google
+        {/* Straight to Google's write-a-review box (owner, 30 Nov 2026). The
+            badge above still opens the listing to read reviews. */}
+        <ButtonLink href={clinic.writeReviewUrl} variant="ghost">
+          Leave us a review on Google
         </ButtonLink>
       </div>
     </section>

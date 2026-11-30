@@ -143,7 +143,7 @@ export default function ContactPage() {
                 </p>
                 <p className="mt-5">
                   <a
-                    href={clinic.reviewUrl}
+                    href={clinic.writeReviewUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-accent hover:underline"
