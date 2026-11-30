@@ -83,12 +83,16 @@ export function Hero() {
           </h1>
 
           {/* Phones only for now (owner, 30 Nov 2026: mobile first, leave
-              desktop): key roads, bulk billing, same day. "Often" stays on
-              same day: SAME_DAY is "often available", never promised. */}
-          <p className="mt-5 text-pretty text-[1.02rem] leading-[1.45] text-fg-muted sm:hidden">
-            Just off {clinic.keyRoads}. Bulk billing available, and same day
-            appointments are often possible.
-          </p>
+              desktop; "strip back the text, just list the services"). Bulk
+              billing and same day sit in the trust band straight below. */}
+          <ul className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[1.05rem] font-medium text-fg-muted sm:hidden">
+            {["Ultrasound", "CT", "X-ray", "Interventional"].map((s, i) => (
+              <li key={s} className="flex items-center gap-2.5">
+                {i > 0 && <span aria-hidden className="text-accent">·</span>}
+                {s}
+              </li>
+            ))}
+          </ul>
           <p className="mt-5 hidden text-pretty text-fg-muted sm:block sm:text-[1.08rem] sm:leading-[1.5] md:mt-7 md:text-[1.3rem]">
             Ultrasound, CT, X-ray and image guided procedures in{" "}
             {clinic.address.suburb}. Most services are bulk billed, and your
@@ -108,7 +112,9 @@ export function Hero() {
               rest, and the subtle token is the lightest on the ramp: it was
               measuring 4.13 against a 4.5 requirement even at 1440, where
               everything else passed comfortably. */}
-          <p className="tabular mt-5 text-[0.95rem] text-fg-muted md:mt-6">
+          {/* Hidden on phones (owner, 30 Nov 2026): the booking bar already
+              carries the number. */}
+          <p className="tabular mt-5 hidden text-[0.95rem] text-fg-muted sm:block md:mt-6">
             Or call{" "}
             <a
               href={clinic.phone.href}

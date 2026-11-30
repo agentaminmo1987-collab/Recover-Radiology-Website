@@ -1,6 +1,7 @@
 import { clinic } from "@/lib/clinic";
 import { googleReviews } from "@/lib/reviews";
 import { ButtonLink } from "@/components/ui";
+import { CountUp } from "@/components/count-up";
 
 /**
  * Five-star Google reviews, as a slow drifting row (owner's request, after the
@@ -85,9 +86,13 @@ export function GoogleRatingBadge({ className = "" }: { className?: string }) {
       className={`inline-flex items-center gap-2 rounded-full border border-[var(--card-border)] bg-[var(--card-bg)] px-4 py-1.5 text-[0.85rem] font-medium text-fg transition-colors hover:bg-surface-sunken ${className}`}
     >
       <GoogleG />
-      <span className="font-semibold">{clinic.googleRating.score}</span>
+      <span className="font-semibold">
+        <CountUp value={clinic.googleRating.score} />
+      </span>
       <Stars label={`Rated ${clinic.googleRating.score} out of 5`} />
-      <span>Based on {clinic.googleRating.countLabel} Google reviews</span>
+      <span>
+        Based on <CountUp value={clinic.googleRating.countLabel} /> Google reviews
+      </span>
     </a>
   );
 }
