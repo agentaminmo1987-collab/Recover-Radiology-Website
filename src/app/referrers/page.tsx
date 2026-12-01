@@ -470,7 +470,7 @@ export default function ReferrersPage() {
         <StickySection
           label="06"
           title="Where your patients find us"
-          lede={`${clinic.address.line1}, ${clinic.address.suburb}. Parking at the door, next to the pharmacy.`}
+          lede={`${clinic.address.line1}, ${clinic.address.suburb}. Ground floor of Morphett Vale Family Practice, next to Chemist King. Parking at the door.`}
           aside={
             <a
               href={clinic.mapsUrl}

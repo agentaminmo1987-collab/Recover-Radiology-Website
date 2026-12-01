@@ -69,7 +69,7 @@ const rooms = [
     src: "/img/clinic/exterior",
     alt: "Recover Radiology street frontage, with X-ray, CT scan, ultrasound and interventional signage above the entrance",
     title: "Finding us",
-    body: `${clinic.address.full}. Look for the sign above the entrance, next to the pharmacy. Parking is at the door.`,
+    body: `${clinic.address.full}. On the ground floor of Morphett Vale Family Practice, next to Chemist King. Look for the sign above the entrance. Parking is at the door.`,
     wide: true,
   },
 ];
