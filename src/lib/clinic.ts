@@ -475,7 +475,8 @@ export const modalities: Modality[] = [
       { name: "CT Head", detail: "Brain and skull." },
       { name: "CT Spine", detail: "Cervical, thoracic and lumbar spine." },
       { name: "CT Neck", detail: "Soft tissues of the neck." },
-      { name: "CT Abdomen", detail: "Abdominal organs." },
+      // Owner, 1 Dec 2026: chest added.
+      { name: "CT Abdomen and Chest", detail: "Abdominal organs, lungs and chest." },
       { name: "CT Extremity", detail: "Arms, legs, hands and feet." },
     ],
     preparation: [
