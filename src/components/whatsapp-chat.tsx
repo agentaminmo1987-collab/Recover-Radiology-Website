@@ -8,7 +8,8 @@ import { clinic } from "@/lib/clinic";
  * on a computer, with a short greeting ready to send. Nothing renders until
  * clinic.whatsapp.number is set, so it cannot point at a wrong number.
  *
- * Phones only (owner, 1 Dec 2026): a round button bottom right, sitting above
+ * Phones only (owner, 1 Dec 2026): a round button bottom right (44px, the
+ * smallest tap target; owner asked for it smaller than the first 56px), sitting above
  * the booking bar. Desktop visitors are not offered it.
  */
 export function waLink(text = `Hi ${clinic.name}, `) {
@@ -31,9 +32,9 @@ export function WhatsAppChat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-[calc(88px+env(safe-area-inset-bottom,0px))] right-4 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-10px_rgb(0_0_0/0.45)] transition-transform hover:scale-105 sm:hidden"
+      className="fixed bottom-[calc(88px+env(safe-area-inset-bottom,0px))] right-4 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-10px_rgb(0_0_0/0.45)] transition-transform hover:scale-105 sm:hidden"
     >
-      <WhatsAppIcon className="h-7 w-7" />
+      <WhatsAppIcon className="h-6 w-6" />
     </a>
   );
 }
