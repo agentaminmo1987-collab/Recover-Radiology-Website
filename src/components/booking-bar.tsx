@@ -16,11 +16,18 @@ export function BookingBar({ audience = "patient" }: { audience?: "patient" | "r
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
       <div className="flex items-stretch gap-2 p-3">
+        {/* "Call us", not the number (owner, 1 Dec 2026). Tapping dials the
+            practice; screen readers still hear the number. */}
         <a
           href={clinic.phone.href}
-          className="tabular flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--btn-ghost-border)] font-medium text-fg"
+          data-call-us
+          aria-label={`Call us on ${clinic.phone.display}`}
+          className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--btn-ghost-border)] font-semibold text-fg"
         >
-          {clinic.phone.display}
+          <svg aria-hidden viewBox="0 0 24 24" className="h-[1.1em] w-[1.1em] text-accent" fill="currentColor">
+            <path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z" />
+          </svg>
+          Call us
         </a>
         <Link
           href={audience === "referrer" ? "/referrers#enquire" : "/contact"}

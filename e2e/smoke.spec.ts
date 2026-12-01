@@ -485,7 +485,13 @@ test("every phone button carries the number, never just 'call us'", async ({
     await page.goto(path);
     const labels = await page
       .locator('a[href^="tel:"]')
-      .evaluateAll((els) => els.map((e) => (e.textContent ?? "").trim()));
+      // The phone bar's "Call us" is the owner's exception (1 Dec 2026); its
+      // accessible name still carries the number.
+      .evaluateAll((els) =>
+        els.map((e) =>
+          e.hasAttribute("data-call-us") ? (e.getAttribute("aria-label") ?? "") : (e.textContent ?? "").trim(),
+        ),
+      );
 
     expect(labels.length, `${path} should offer a phone link`).toBeGreaterThan(0);
     for (const label of labels) {
