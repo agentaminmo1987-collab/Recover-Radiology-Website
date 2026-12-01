@@ -228,7 +228,7 @@ test("button hover: lift, ghost fill, and an echo that leaves nothing behind", a
   // Samples an animation mid-flight, so it is sensitive to a loaded machine.
   test.setTimeout(60_000);
   await page.goto("/");
-  const cta = page.locator('main a[href="/contact"]').first();
+  const cta = page.locator('main a[href="#book-now"]').first();
   // Selected by the class under test, not by a route. An earlier version of
   // this test named a[href="/x-ray"], which was the hero's ghost button until
   // that CTA changed; the selector then quietly resolved to a plain service
@@ -300,7 +300,7 @@ test("reduced motion removes the lift and the echo, keeps the colour", async ({
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage();
   await page.goto("/");
-  const cta = page.locator('main a[href="/contact"]').first();
+  const cta = page.locator('main a[href="#book-now"]').first();
   await cta.hover();
   await page.waitForTimeout(120);
   const s = await cta.evaluate((e) => ({
@@ -744,7 +744,7 @@ test("the booking CTA is on screen without scrolling, on a phone", async ({
     const r = await page.evaluate(() => {
       const bar = document.querySelector(".fixed.inset-x-0.bottom-0")!;
       const rect = bar.querySelector('a[href="/contact"]')!.getBoundingClientRect();
-      const heroCta = document.querySelector('main section a[href="/contact"]');
+      const heroCta = document.querySelector('main section a[href="#book-now"]');
       const heroShown = !!heroCta && (heroCta as HTMLElement).offsetParent !== null;
       return { top: rect.top, bottom: rect.bottom, heroShown };
     });

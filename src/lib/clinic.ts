@@ -15,12 +15,14 @@ export const clinic = {
   heroTitle: "Radiology Services for Adelaide's southern suburbs",
 
   address: {
-    line1: "Suite 1-3, 1-7 Doctors Road",
+    line1: "1-7 Doctors Road", // no suite number (owner, 1 Dec 2026)
     suburb: "Morphett Vale",
     state: "SA",
     postcode: "5162",
     country: "AU",
-    full: "Suite 1-3, 1-7 Doctors Road, Morphett Vale SA 5162",
+    full: "1-7 Doctors Road, Morphett Vale SA 5162",
+    /** How to find the door (owner, 1 Dec 2026). */
+    landmark: "next to Chemist King",
   },
 
   /**

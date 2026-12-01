@@ -27,7 +27,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main" className="pb-[88px] sm:pb-0">
         <Hero />
-        {/* Phones only: the booking journey, open, right after the hero. */}
+        {/* The booking journey, open, right after the hero (all screen sizes). */}
         <HomeBooking />
         <TrustBand />
         <ReceptionPhoto />

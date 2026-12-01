@@ -22,7 +22,7 @@ const steps = [
     n: "03",
     title: "Come in for your scan",
     // Owner's wording, 30 Nov 2026 (was "most ultrasound ... inside 30 minutes").
-    body: "Follow any preparation on your service page. Most scans are completed within 20 minutes.",
+    body: "Follow the preparation on our services page. Most scans are completed within 20 minutes.",
   },
   {
     n: "04",

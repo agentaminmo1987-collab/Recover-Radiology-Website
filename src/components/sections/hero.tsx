@@ -113,11 +113,28 @@ export function Hero() {
           >
             Open {clinic.hours.display}
           </p>
+          {/* Where we are, under the hours, phones and desktop (owner, 1 Dec
+              2026). Opens the practice's own Google Maps listing. */}
+          <a
+            href={clinic.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ "--d": 2 } as React.CSSProperties}
+            className="rr-hero-in mt-1 inline-flex items-start gap-1.5 text-[clamp(0.8rem,3.8vw,1rem)] font-medium text-fg-muted hover:text-accent hover:underline md:mt-2 md:text-[1.05rem]"
+          >
+            <svg aria-hidden viewBox="0 0 24 24" className="mt-[0.2em] h-[1em] w-[1em] shrink-0 text-accent" fill="currentColor">
+              <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+            </svg>
+            <span>
+              {clinic.address.line1}, {clinic.address.suburb}, {clinic.address.landmark}
+            </span>
+          </a>
 
           {/* Tablet and desktop only: on phones the fixed BookingBar already
               carries Call and Book, so repeating them here doubled up. */}
           <div style={{ "--d": 3 } as React.CSSProperties} className="rr-hero-in mt-7 hidden gap-3 [@media(max-height:620px)]:mt-5 sm:flex sm:flex-row sm:items-center md:mt-10">
-            <ButtonLink href="/contact" size="lg" echo>
+            {/* Jumps to the open booking form just below (owner, 1 Dec 2026). */}
+            <ButtonLink href="#book-now" size="lg" echo>
               Book a scan
             </ButtonLink>
             {/* No call button on desktop (owner, 30 Nov 2026): a computer cannot
