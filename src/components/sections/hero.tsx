@@ -77,7 +77,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 py-7 max-sm:pb-28 [@media(max-height:620px)]:py-4 sm:py-10 md:px-10 md:py-[var(--rr-space-2xl)]">
+      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 py-7 max-sm:pb-10 [@media(max-height:620px)]:py-4 sm:py-10 md:px-10 md:py-[var(--rr-space-2xl)]">
         {/* Entrance: the video plays alone for a moment, then each block fades
             up in turn (owner, 30 Nov 2026). Touch, scroll or a key shows it
             all at once (HeroSkip). See .rr-hero-in in globals.css. */}
@@ -109,7 +109,7 @@ export function Hero() {
               bulk billed..." sentence, which the owner removed. */}
           <p
             style={{ "--d": 2 } as React.CSSProperties}
-            className="rr-hero-in mt-1 text-[clamp(0.8rem,3.8vw,1rem)] font-semibold text-fg-muted md:mt-2 md:text-[1.1rem]"
+            className="rr-hero-in mt-1 text-[clamp(0.8rem,3.8vw,1rem)] font-semibold text-fg-muted max-sm:mt-3 md:mt-2 md:text-[1.1rem]"
           >
             Open {clinic.hours.display}
           </p>
@@ -120,13 +120,16 @@ export function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             style={{ "--d": 2 } as React.CSSProperties}
-            className="rr-hero-in mt-1 inline-flex items-start gap-1.5 text-[clamp(0.8rem,3.8vw,1rem)] font-medium text-fg-muted hover:text-accent hover:underline md:mt-2 md:text-[1.05rem]"
+            className="rr-hero-in mt-1 inline-flex items-start gap-1.5 max-sm:mt-2.5 max-sm:leading-[1.45] text-[clamp(0.8rem,3.8vw,1rem)] font-medium text-fg-muted hover:text-accent hover:underline md:mt-2 md:text-[1.05rem]"
           >
             <svg aria-hidden viewBox="0 0 24 24" className="mt-[0.2em] h-[1em] w-[1em] shrink-0 text-accent" fill="currentColor">
               <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
             </svg>
             <span>
-              {clinic.address.line1}, {clinic.address.suburb}, {clinic.address.landmark}
+              {clinic.address.line1}, {clinic.address.suburb}
+              {/* Own line on phones, so it never breaks mid-phrase. */}
+              <span className="max-sm:hidden">, </span>
+              <span className="max-sm:block max-sm:[&::first-letter]:uppercase">{clinic.address.landmark}</span>
             </span>
           </a>
 
@@ -148,18 +151,18 @@ export function Hero() {
           <div style={{ "--d": 4 } as React.CSSProperties} className="rr-hero-in hidden sm:block">
             <GoogleRatingBadge flyStars className="mt-5 md:mt-6" />
           </div>
-        </div>
-      </div>
 
-      {/* Phones: the rating sits smaller, low in the bottom left corner of
-          the hero (owner, 30 Nov 2026). */}
-      <div className="absolute bottom-28 left-6 z-10 origin-bottom-left scale-[0.82] sm:hidden">
-        {/* The entrance animates transform, so it sits on an inner wrapper
-            and cannot undo the scale above. */}
-        {/* --d 1: arrives with the title, so the stars fly in alongside it
-            (owner, 30 Nov 2026). */}
-        <div style={{ "--d": 1 } as React.CSSProperties} className="rr-hero-in">
-          <GoogleRatingBadge flyStars />
+          {/* Phones: the rating, smaller, in the flow straight under the
+              address. It used to be pinned to the hero's bottom left corner
+              (owner, 30 Nov 2026), but once the address line was added it
+              landed on top of the address (owner, 1 Dec 2026). The scale
+              sits on the outer wrapper, the entrance animation on the inner
+              one, so one cannot undo the other. */}
+          <div className="mt-8 origin-top-left scale-[0.82] sm:hidden">
+            <div style={{ "--d": 3 } as React.CSSProperties} className="rr-hero-in">
+              <GoogleRatingBadge flyStars />
+            </div>
+          </div>
         </div>
       </div>
     </section>
