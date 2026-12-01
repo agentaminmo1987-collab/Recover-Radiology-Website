@@ -21,11 +21,11 @@
  *    clinical judgement. The pages say what can happen and direct the reader to
  *    the radiologist, who takes consent on the day.
  *
- * `signedOff` gates search indexing, NOT the page itself. Until a radiologist
- * at the practice has read a procedure and it is flipped to true, that page
- * renders and is linked from /interventional so it can be reviewed in place,
- * but carries `noindex` and stays out of the sitemap. Unreviewed clinical
- * content should not be accumulating search impressions. See QUESTIONS.md.
+ * `signedOff` gates search indexing, NOT the page itself. All eight are true:
+ * the owner decided on 1 Dec 2026 that these pages are general information and
+ * do not need a radiologist's review, and the old site's injection pages
+ * redirect to them, so they must be indexable. A new procedure can still be
+ * added with false to keep it out of search until it is ready.
  */
 
 export interface Procedure {
@@ -103,7 +103,7 @@ export const procedures: Procedure[] = [
       "Rest the area for the remainder of the day rather than testing it.",
       "Tell your referring doctor if you develop increasing pain, redness, swelling or a fever.",
     ],
-    signedOff: false,
+    signedOff: true,
   },
   {
     slug: "osteoarthritis-injection",
@@ -151,7 +151,7 @@ export const procedures: Procedure[] = [
       "Book the next injection in the series before you leave.",
       "Tell your referring doctor if the joint becomes hot, very swollen or increasingly painful.",
     ],
-    signedOff: false,
+    signedOff: true,
   },
   {
     slug: "hydrodilatation",
@@ -195,7 +195,7 @@ export const procedures: Procedure[] = [
       "Follow up with your physiotherapist. The window this creates is the point of the procedure.",
       "Tell your referring doctor if the shoulder becomes hot, very swollen or increasingly painful.",
     ],
-    signedOff: false,
+    signedOff: true,
   },
   {
     slug: "fine-needle-aspiration-and-core-biopsy",
@@ -238,7 +238,7 @@ export const procedures: Procedure[] = [
       "Results go to your referring doctor rather than to you directly, because the conversation about what they mean belongs with the doctor who knows your history. Ask them how long the laboratory usually takes.",
       "Seek medical attention for bleeding that does not settle with pressure, increasing swelling, fever, or increasing pain.",
     ],
-    signedOff: false,
+    signedOff: true,
   },
   {
     slug: "facet-joint-injection",
@@ -279,7 +279,7 @@ export const procedures: Procedure[] = [
       "Keep a note of how your pain behaves over the first few hours, because the response to the anaesthetic is diagnostically useful and your doctor will ask.",
       "Seek medical attention for a severe headache, fever, or new weakness.",
     ],
-    signedOff: false,
+    signedOff: true,
   },
   {
     slug: "nerve-root-block",
@@ -321,7 +321,7 @@ export const procedures: Procedure[] = [
       "Note when your pain changed and by how much, and tell your referring doctor.",
       "Seek medical attention for weakness that is getting worse rather than better, fever, or loss of bladder or bowel control.",
     ],
-    signedOff: false,
+    signedOff: true,
   },
   {
     slug: "epidural-injection",
@@ -362,7 +362,7 @@ export const procedures: Procedure[] = [
       "Relief from the steroid usually builds over several days rather than arriving at once.",
       "Seek medical attention for a severe or persistent headache, fever, worsening weakness, or loss of bladder or bowel control.",
     ],
-    signedOff: false,
+    signedOff: true,
   },
   {
     slug: "medial-branch-block",
@@ -404,7 +404,7 @@ export const procedures: Procedure[] = [
       "Keep a record of your pain over the hours that follow, on a scale you can describe. This record is the result of the test, and your doctor will ask for it.",
       "Resume normal activity as comfort allows, but avoid testing the area hard while it is numb.",
     ],
-    signedOff: false,
+    signedOff: true,
   },
 ];
 

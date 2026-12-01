@@ -160,6 +160,9 @@ export const clinic = {
   ] as const,
   referrerPortal: "https://pacs.recoverradiology.com.au/Portal/app#/",
   instagram: "https://instagram.com/recoverradiology",
+  // The practice's own pages, read from Facebook and LinkedIn on 1 Dec 2026.
+  facebook: "https://www.facebook.com/profile.php?id=61592203280725",
+  linkedin: "https://www.linkedin.com/company/recover-radiology/",
 } as const;
 
 /** Report turnaround. Owner set 24 hours site-wide on 30 Nov 2026 (was "24 to 48 hours"). */

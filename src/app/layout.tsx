@@ -108,7 +108,7 @@ function StructuredData() {
     // ties this page to the business it already has a record of. The Google
     // Business Profile is the strongest of those signals for a local clinic and
     // it was missing.
-    sameAs: [clinic.instagram, clinic.mapsUrl],
+    sameAs: [clinic.instagram, clinic.facebook, clinic.linkedin, clinic.mapsUrl],
     hasMap: clinic.mapsUrl,
     image: `${SITE_URL}/img/clinic/exterior-1600.avif`,
     logo: `${SITE_URL}/brand/logo-h-colour-tight.png`,

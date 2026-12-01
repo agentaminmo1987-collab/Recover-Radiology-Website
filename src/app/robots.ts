@@ -23,6 +23,7 @@ const AI_AGENTS = [
   "OAI-SearchBot",
   "ChatGPT-User",
   "ClaudeBot",
+  "Claude-SearchBot",
   "Claude-User",
   "PerplexityBot",
   "Perplexity-User",

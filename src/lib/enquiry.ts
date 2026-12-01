@@ -8,9 +8,10 @@ import { z } from "zod";
  * server-side validation only, no client trust, insert-only with no read path,
  * rate limited, honeypot, and nothing personal in logs.
  *
- * Storage sits behind a driver so the Supabase adapter can drop in without
- * touching the form or the action. Supabase is not authenticated yet
- * (QUESTIONS.md item 8), so the local driver is active.
+ * Delivery: every enquiry is emailed to the admin inbox through Resend (owner,
+ * 1 Dec 2026: email first, a database only if needed). Storage sits behind a
+ * driver so Supabase can be switched on later by adding its two env vars,
+ * without touching the form or the actions. See enquiryDriver() below.
  */
 
 /**
@@ -182,10 +183,128 @@ function supabaseConfig(): { url: string; key: string } {
   return { url, key };
 }
 
+function storageDriver(): EnquiryDriver | null {
+  if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) return supabaseDriver;
+  // On Vercel the local driver would write to a throwaway /tmp and the
+  // enquiry would vanish while the visitor is told it was sent. Never there.
+  if (process.env.VERCEL) return null;
+  return localDriver;
+}
+
+/* ------------------------------------------------------------ email alert --- */
+
+/**
+ * Every enquiry is emailed to the practice inbox through Resend (owner,
+ * 1 Dec 2026: "the inquiries ... land in our admin inbox"), with any referral
+ * attached. Plain text only, so nothing a visitor types can render as markup.
+ *
+ * Configured by environment:
+ * - RESEND_API_KEY   the Resend key (server only)
+ * - ENQUIRY_FROM     a sender on a domain verified in Resend, e.g.
+ *                    "Recover Radiology website <bookings@recoverradiology.com.au>"
+ * - ENQUIRY_TO       defaults to admin@recoverradiology.com.au
+ */
+const SERVICE_LABEL: Record<string, string> = {
+  ultrasound: "Ultrasound",
+  ct: "CT",
+  "x-ray": "X-ray",
+  interventional: "Injection or procedure",
+  "not-sure": "Not sure",
+  general: "General enquiry",
+};
+const TIME_LABEL: Record<string, string> = {
+  morning: "Morning",
+  midday: "Middle of the day",
+  afternoon: "Afternoon",
+  any: "As soon as possible",
+};
+
+function emailConfigured(): boolean {
+  return Boolean(process.env.RESEND_API_KEY && process.env.ENQUIRY_FROM);
+}
+
+async function emailEnquiry(
+  e: StoredEnquiry,
+  files: { name: string; bytes: Uint8Array }[],
+): Promise<void> {
+  const referrer = (e.message ?? "").startsWith("[Referrer]");
+  const what = referrer ? "Referrer enquiry" : `Booking: ${SERVICE_LABEL[e.service] ?? e.service}`;
+  const when =
+    e.preferredTime === "any"
+      ? TIME_LABEL.any
+      : [e.preferredDate, e.preferredTime ? TIME_LABEL[e.preferredTime] : ""].filter(Boolean).join(", ");
+  const lines = [
+    `${what}, from the website`,
+    "",
+    `Name: ${e.name}`,
+    `Phone: ${e.phone}`,
+    `Email: ${e.email ?? "not given"}`,
+    `Scan: ${SERVICE_LABEL[e.service] ?? e.service}`,
+    `When: ${when || "not given"}`,
+    "",
+    "Message:",
+    e.message || "(none)",
+    "",
+    files.length ? `Referral attached (${files.length} file${files.length > 1 ? "s" : ""}).` : "No referral attached.",
+    `Received: ${new Date(e.receivedAt).toLocaleString("en-AU", { timeZone: "Australia/Adelaide" })}`,
+  ];
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: process.env.ENQUIRY_FROM,
+      to: [process.env.ENQUIRY_TO || "admin@recoverradiology.com.au"],
+      ...(e.email ? { reply_to: e.email } : {}),
+      // First name only in the subject line, so a preview pane shows little.
+      subject: `${what}: ${e.name.split(/\s+/)[0]}`,
+      text: lines.join("\n"),
+      attachments: files.map((f) => ({
+        filename: f.name,
+        content: Buffer.from(f.bytes).toString("base64"),
+      })),
+    }),
+  });
+  // Status only. The body can echo submitted values.
+  if (!res.ok) throw new Error(`Enquiry email failed with ${res.status}`);
+}
+
+/**
+ * The driver the actions use: stores the enquiry where storage is configured
+ * AND emails it where email is configured. It succeeds if at least one of
+ * them delivered it, and throws if nothing could, so the visitor sees the
+ * "please call us" message instead of a false confirmation.
+ */
 export function enquiryDriver(): EnquiryDriver {
-  return process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
-    ? supabaseDriver
-    : localDriver;
+  const store = storageDriver();
+  const files: { name: string; bytes: Uint8Array }[] = [];
+  return {
+    name: [store?.name, emailConfigured() ? "email" : null].filter(Boolean).join("+") || "none",
+    async saveFile(key, bytes, mime) {
+      if (store) await store.saveFile(key, bytes, mime);
+      const ext = mime === "application/pdf" ? "pdf" : mime.split("/")[1] ?? "bin";
+      files.push({ name: `referral-${files.length + 1}.${ext}`, bytes });
+    },
+    async save(e) {
+      let delivered = false;
+      if (store) {
+        await store.save(e);
+        delivered = true;
+      }
+      if (emailConfigured()) {
+        try {
+          await emailEnquiry(e, files);
+          delivered = true;
+        } catch (err) {
+          if (!delivered) throw err;
+          console.error("[enquiry] email failed, stored only:", err instanceof Error ? err.message : "unknown");
+        }
+      }
+      if (!delivered) throw new Error("No enquiry destination configured");
+    },
+  };
 }
 
 /**

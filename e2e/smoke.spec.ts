@@ -552,17 +552,18 @@ test("the blood thinner warning appears on every procedure page", async ({
   }
 });
 
-test("unreviewed clinical pages stay out of search", async ({ page, request }) => {
-  // procedures.ts ships with signedOff false until a radiologist reads each
-  // page. Until then the page is linked and readable but must not be indexed.
+test("procedure pages are in search", async ({ page, request }) => {
+  // Owner, 1 Dec 2026: the procedure pages are general information and need no
+  // radiologist sign-off, so all of them are indexed. The old site's injection
+  // pages redirect here and must land on indexable pages.
   await page.goto("/interventional/cortisone-injection");
-  const robots = await page
-    .locator('meta[name="robots"]')
-    .getAttribute("content");
-  expect(robots ?? "", "unsigned procedure should be noindex").toContain("noindex");
+  // No robots tag, or one without noindex, both mean indexable.
+  const robots = await page.locator('meta[name="robots"]').evaluateAll((els) => els.map((e) => e.getAttribute("content") ?? "").join(" "));
+  expect(robots, "procedure page should be indexable").not.toContain("noindex");
 
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).not.toContain("/interventional/cortisone-injection");
+  expect(sitemap).toContain("/interventional/cortisone-injection");
+  expect(sitemap).toContain("/interventional/osteoarthritis-injection");
 });
 
 /* --------------------------------------------------------------- navigation */
