@@ -1,4 +1,5 @@
 import { clinic } from "@/lib/clinic";
+import { FindingUsMap } from "@/components/sections/finding-us-map";
 import { Section, H2, ButtonLink, Card , CallButton} from "@/components/ui";
 
 /**
@@ -109,6 +110,9 @@ export function LocationBook() {
           </a>
         </Card>
       </div>
+
+      {/* Our own map, phones and desktop (owner, 1 Dec 2026). */}
+      <FindingUsMap className="mt-12" />
     </Section>
   );
 }

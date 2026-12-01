@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { clinic } from "@/lib/clinic";
+import { FindingUsMap } from "@/components/sections/finding-us-map";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingBar } from "@/components/booking-bar";
@@ -125,54 +126,8 @@ export default function OurClinicPage() {
             ))}
           </div>
 
-          {/* Our own map under Finding us (owner, 1 Dec 2026): Google's pin
-              sits in the wrong spot, so this shows the real door, where
-              Google labels SA Pathology, with Chemist King and the family
-              practice beside it. Drawn from OpenStreetMap data (credit is in
-              the image). Square on phones, wide from tablet up. Opens the
-              practice's Google listing for directions. */}
-          <figure className="mt-8">
-            <a
-              href={clinic.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative -mx-6 block overflow-hidden md:mx-0 md:rounded-[var(--radius-lg)] md:border md:border-[var(--card-border)]"
-            >
-              <picture>
-                <source
-                  media="(min-width: 768px)"
-                  type="image/avif"
-                  srcSet={[800, 1280, 1920, 2560].map((w) => `/img/map/finding-us-wide-${w}.avif ${w}w`).join(", ")}
-                  sizes="(min-width: 1280px) 1200px, 100vw"
-                />
-                <source
-                  media="(min-width: 768px)"
-                  type="image/webp"
-                  srcSet={[800, 1280, 1920, 2560].map((w) => `/img/map/finding-us-wide-${w}.webp ${w}w`).join(", ")}
-                  sizes="(min-width: 1280px) 1200px, 100vw"
-                />
-                <source
-                  type="image/avif"
-                  srcSet={[640, 1000, 1400].map((w) => `/img/map/finding-us-square-${w}.avif ${w}w`).join(", ")}
-                  sizes="100vw"
-                />
-                <img
-                  src="/img/map/finding-us-square-1000.webp"
-                  srcSet={[640, 1000, 1400].map((w) => `/img/map/finding-us-square-${w}.webp ${w}w`).join(", ")}
-                  sizes="100vw"
-                  alt={`Map: Recover Radiology at ${clinic.address.line1}, ${clinic.address.suburb}, near the corner of Main South Road and Doctors Road. Chemist King is in the same building and Morphett Vale Family Practice is next door, with parking off Doctors Road.`}
-                  width={1000}
-                  height={1000}
-                  loading="lazy"
-                  decoding="async"
-                  className="block aspect-square h-auto w-full md:aspect-[16/10]"
-                />
-              </picture>
-              <span className="absolute bottom-4 left-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-4 text-[0.95rem] font-semibold text-accent shadow-[0_2px_10px_rgb(0_0_0/0.15)] group-hover:underline">
-                Get directions <span aria-hidden>&rarr;</span>
-              </span>
-            </a>
-          </figure>
+          {/* Our own map, under Finding us (owner, 1 Dec 2026). */}
+          <FindingUsMap className="mt-8" />
         </Section>
 
         <Section>

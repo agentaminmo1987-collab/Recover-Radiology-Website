@@ -7,6 +7,7 @@ import { BookingBar } from "@/components/booking-bar";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Section, SectionLabel, Card, ButtonLink, CallButton } from "@/components/ui";
 import { PhotoBand } from "@/components/sections/reception-photo";
+import { FindingUsMap } from "@/components/sections/finding-us-map";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -255,6 +256,9 @@ export default function AboutPage() {
             </ButtonLink>
             <CallButton variant="ghost" />
           </div>
+
+          {/* Our own map (owner, 1 Dec 2026). */}
+          <FindingUsMap className="mt-12" />
         </Section>
       </main>
       <SiteFooter />

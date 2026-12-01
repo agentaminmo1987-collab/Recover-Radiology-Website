@@ -19,6 +19,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { StickySection } from "@/components/sticky-section";
 import { Section, SectionLabel, Card, ButtonLink, CallButton } from "@/components/ui";
 import { PhotoBand } from "@/components/sections/reception-photo";
+import { FindingUsMap } from "@/components/sections/finding-us-map";
 
 export const metadata: Metadata = {
   title: "For referring doctors",
@@ -516,6 +517,12 @@ export default function ReferrersPage() {
             </p>
           </Card>
         </StickySection>
+
+        {/* Our own map, full width under "Where your patients find us"
+            (owner, 1 Dec 2026). */}
+        <div className="mx-auto w-full max-w-[1180px] px-6 pb-[var(--rr-space-2xl)] md:px-10">
+          <FindingUsMap />
+        </div>
 
         <PhotoBand name="exterior" alt="Recover Radiology street frontage, with X-ray, CT scan, ultrasound and interventional signage above the entrance" height={1073} />
         {/* 4. Hours and access */}
