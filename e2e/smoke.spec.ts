@@ -392,29 +392,36 @@ test("the hero copy fades in after the video, and a touch shows it at once", asy
     .toBe(1);
 });
 
-test("the hero service line fades to bulk billing, then same day, then back", async ({
-  page,
-}) => {
-  // Owner, 30 Nov 2026: a plain fade (split-flap dropped). Services (as links) for 15s,
-  // then "Bulk billing available", then "Same day appointments available".
-  // The opening hours sit fixed underneath (owner, 30 Nov 2026).
-  test.setTimeout(60_000);
+test("the hero line under the title is a static bulk billing line", async ({ page }) => {
+  // Owner, 1 Dec 2026: with the title rotating, this line stopped rotating.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const board = page.locator("[data-ticker]").locator("..");
-  await expect(board.locator('a[href="/ct"]')).toBeVisible();
-  const oneLine = () => board.evaluate((b) => b.scrollWidth <= b.clientWidth + 1);
-  expect(await oneLine(), "services fit one line").toBe(true);
-
-  await expect(board).toContainText("Bulk billing available", { timeout: 19_000 });
-  expect(await oneLine(), "bulk billing fits one line").toBe(true);
-  await expect(board).toContainText("Same day appointments available", { timeout: 8_000 });
-  expect(await oneLine(), "same day fits one line").toBe(true);
-  await expect(board.locator('a[href="/ct"]')).toBeVisible({ timeout: 8_000 });
+  await expect(page.locator("[data-hero-billing]")).toHaveText("Bulk billing available");
+  await expect(page.locator("[data-ticker]")).toHaveCount(0);
   await expect(page.locator("main").getByText("Open Monday to Friday, 8:30am to 5:30pm").first()).toBeVisible();
+});
 
-  // Screen readers get the message once, quietly, not the moving board.
-  await expect(board.locator(".sr-only")).toContainText("Bulk billing and same day");
+test("the hero title rotates its services without moving the page", async ({ page }) => {
+  // Owner, 1 Dec 2026: "Radiology Services" cycles through the services.
+  test.setTimeout(60_000);
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const h1 = page.locator("h1");
+    await expect(h1).toHaveText(/Radiology Services for Adelaide's southern suburbs/);
+    const phrase = page.locator("[data-hero-phrase]");
+    const height = await h1.evaluate((e) => e.getBoundingClientRect().height);
+    for (const p of ["Ultrasound Scans", "CT Scans", "X-rays", "Pain Management", "Interventional Procedures"]) {
+      await expect(phrase).toHaveText(p, { timeout: 6_000 });
+      await page.waitForTimeout(1_000); // let the roll settle before measuring
+      // Same height every phrase, and never wider than the column.
+      expect(await h1.evaluate((e) => e.getBoundingClientRect().height)).toBeCloseTo(height, 0);
+      expect(
+        await phrase.evaluate((e) => e.getBoundingClientRect().right <= e.parentElement!.getBoundingClientRect().right + 1),
+        `${p} fits at ${width}`,
+      ).toBe(true);
+    }
+  }
 });
 
 test("booking offers just the four scans", async ({ page }) => {

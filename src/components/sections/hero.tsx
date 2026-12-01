@@ -3,9 +3,8 @@ import { ButtonLink , CallButton} from "@/components/ui";
 import { GoogleRatingBadge } from "@/components/sections/google-reviews";
 import { HeroLogo } from "@/components/hero-logo";
 import { HeroVideo } from "@/components/hero-video";
-import Link from "next/link";
 import { HeroSkip } from "@/components/hero-skip";
-import { HeroTicker } from "@/components/hero-ticker";
+import { HeroTitle } from "@/components/hero-title";
 
 /**
  * Hero.
@@ -89,49 +88,47 @@ export function Hero() {
             <HeroLogo />
           </div>
 
-          <h1 style={{ "--d": 1 } as React.CSSProperties} className="rr-hero-in mt-6 text-balance [@media(max-height:620px)]:mt-4 md:mt-9 text-[clamp(2rem,7.4vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-            {clinic.heroTitle}
-          </h1>
-
-          {/* Phones only for now (owner, 30 Nov 2026: mobile first, leave
-              desktop; "strip back the text, just list the services"). Bulk
-              billing and same day sit in the trust band straight below. */}
-          {/* Each service is a link to its page; on hover it grows a little,
-              goes bolder and turns green (owner, 30 Nov 2026). All sizes. */}
-          {/* Split-flap board: services (as links), then bulk billing, then
-              same day appointments (owner, 30 Nov 2026). See HeroTicker. */}
-          <HeroTicker
-            style={{ "--d": 2 } as React.CSSProperties}
-            className="rr-hero-in mt-5 text-[clamp(0.8rem,4vw,1.05rem)] font-medium text-fg-muted md:mt-7 md:text-[1.25rem]"
+          {/* The opening words rotate through the services (owner, 1 Dec
+              2026). See HeroTitle. */}
+          <HeroTitle
+            title={clinic.heroTitle}
+            style={{ "--d": 1 } as React.CSSProperties}
+            className="rr-hero-in mt-6 text-balance [@media(max-height:620px)]:mt-4 md:mt-9 text-[clamp(2rem,7.4vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
           />
-          {/* Opening hours, fixed under the rotating line, phones and desktop
-              (owner, 30 Nov 2026). Replaces the desktop "Most services are
-              bulk billed..." sentence, which the owner removed. */}
-          <p
+
+          {/* Three facts under the title, one even rhythm: the same size,
+              the same line height and the same gap between each (owner,
+              1 Dec 2026: the spacing was uneven). One entrance for all three. */}
+          <div
             style={{ "--d": 2 } as React.CSSProperties}
-            className="rr-hero-in mt-1 text-[clamp(0.8rem,3.8vw,1rem)] font-semibold text-fg-muted max-sm:mt-3 md:mt-2 md:text-[1.1rem]"
+            className="rr-hero-in mt-5 flex flex-col items-start gap-2 text-[clamp(0.85rem,3.9vw,1rem)] leading-[1.5] text-fg-muted md:mt-7 md:text-[1.1rem]"
           >
-            Open {clinic.hours.display}
-          </p>
-          {/* Where we are, under the hours, phones and desktop (owner, 1 Dec
-              2026). Opens the practice's own Google Maps listing. */}
-          <a
-            href={clinic.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ "--d": 2 } as React.CSSProperties}
-            className="rr-hero-in mt-1 inline-flex items-start gap-1.5 max-sm:mt-2.5 max-sm:leading-[1.45] text-[clamp(0.8rem,3.8vw,1rem)] font-medium text-fg-muted hover:text-accent hover:underline md:mt-2 md:text-[1.05rem]"
-          >
-            <svg aria-hidden viewBox="0 0 24 24" className="mt-[0.2em] h-[1em] w-[1em] shrink-0 text-accent" fill="currentColor">
-              <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
-            </svg>
-            <span>
-              {clinic.address.line1}, {clinic.address.suburb}
-              {/* Own line on phones, so it never breaks mid-phrase. */}
-              <span className="max-sm:hidden">, </span>
-              <span className="max-sm:block max-sm:[&::first-letter]:uppercase">{clinic.address.landmark}</span>
-            </span>
-          </a>
+            {/* Static, not rotating: with the title rotating, a second moving
+                line was too much (owner, 1 Dec 2026). */}
+            <p data-hero-billing className="font-semibold text-accent">
+              Bulk billing available
+            </p>
+            <p className="font-semibold">Open {clinic.hours.display}</p>
+            {/* Opens the practice's own Google Maps listing. The padding
+                gives a 44px tap target; the matching negative margin keeps
+                it from widening the gaps. */}
+            <a
+              href={clinic.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="-my-3 inline-flex items-start gap-1.5 py-3 font-medium hover:text-accent hover:underline"
+            >
+              <svg aria-hidden viewBox="0 0 24 24" className="mt-[0.25em] h-[1em] w-[1em] shrink-0 text-accent" fill="currentColor">
+                <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+              </svg>
+              <span>
+                {clinic.address.line1}, {clinic.address.suburb}
+                {/* Own line on phones, so it never breaks mid-phrase. */}
+                <span className="max-sm:hidden">, </span>
+                <span className="max-sm:block max-sm:[&::first-letter]:uppercase">{clinic.address.landmark}</span>
+              </span>
+            </a>
+          </div>
 
           {/* Tablet and desktop only: on phones the fixed BookingBar already
               carries Call and Book, so repeating them here doubled up. */}
@@ -158,7 +155,7 @@ export function Hero() {
               landed on top of the address (owner, 1 Dec 2026). The scale
               sits on the outer wrapper, the entrance animation on the inner
               one, so one cannot undo the other. */}
-          <div className="mt-8 origin-top-left scale-[0.82] sm:hidden">
+          <div className="mt-7 origin-top-left scale-[0.82] sm:hidden">
             <div style={{ "--d": 3 } as React.CSSProperties} className="rr-hero-in">
               <GoogleRatingBadge flyStars />
             </div>
