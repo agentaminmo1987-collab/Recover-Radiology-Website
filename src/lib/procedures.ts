@@ -257,7 +257,6 @@ export const procedures: Procedure[] = [
       "You lie face down and the level to be injected is identified on imaging.",
       "The skin is cleaned with antiseptic.",
       "The needle is advanced towards the joint, with its position checked on imaging as it goes.",
-      "A small volume of contrast may be used to confirm the needle is in the joint before anything else is injected.",
       "The anaesthetic and steroid mixture is injected.",
     ],
     duration: "Usually 20 to 30 minutes, and longer if several levels are treated.",

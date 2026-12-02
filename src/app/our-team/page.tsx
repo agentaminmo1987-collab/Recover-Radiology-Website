@@ -340,16 +340,19 @@ export default function OurTeamPage() {
               <h2 className="text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold tracking-[-0.02em]">
                 Radiography
               </h2>
+              {/* Copy from Marlon (Head of Radiography), website feedback,
+                  2 Dec 2026. */}
               <p className="mt-6 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
-                Radiographers perform your X-ray and CT. Positioning is most of
-                the skill: the same examination can answer the question clearly
-                or not at all depending on how you are placed, and doing it well
-                means using the lowest dose that still produces a diagnostic
-                image.
+                Radiographers perform your X-ray and CT examinations, with a focus on patient care, accurate positioning and radiation safety. They ensure you are positioned correctly to obtain clear, diagnostic images while using the lowest radiation dose necessary. They also guide you through each step of the examination, helping you feel comfortable, safe and supported throughout the process.
               </p>
               <p className="mt-4 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
-                They are also the people who talk you through what is about to
-                happen, and who notice when someone is finding it hard.
+                Our radiographers bring extensive experience from major hospitals and private practice, including working in demanding emergency environments. Their experience means they are confident working with a wide range of patients, from routine examinations to complex and urgent care imaging needs.
+              </p>
+              <p className="mt-4 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
+                They have strong expertise in X-ray and CT imaging, adapting positioning and imaging techniques to suit each patient, particularly when pain, injury or limited mobility makes an examination more challenging. Every examination is approached with careful attention to patient safety, image quality and radiation dose, ensuring we obtain the information needed while minimising unnecessary exposure.
+              </p>
+              <p className="mt-4 max-w-[46ch] text-pretty leading-[1.65] text-fg-muted">
+                Above all, our radiographers take a patient-centred approach. They understand that being sent for imaging can sometimes be stressful or uncomfortable, so they take the time to explain procedures, listen to concerns and make adjustments to help patients feel safe, comfortable and well cared for.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <ButtonLink href="/x-ray" variant="ghost">

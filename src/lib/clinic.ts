@@ -486,7 +486,7 @@ export const modalities: Modality[] = [
       {
         label: "If your scan uses contrast",
         instruction:
-          "You will complete a contrast questionnaire beforehand so we can check for anything that would make contrast unsuitable.",
+          "You need to fast for 2 hours. You will also complete a contrast questionnaire beforehand so we can check for anything that would make contrast unsuitable.",
       },
       {
         label: "Time to allow",
@@ -495,7 +495,7 @@ export const modalities: Modality[] = [
       },
     ],
     mustKnow:
-      "Tell our staff if you have had a reaction to contrast before, or if you have kidney problems, before a CT with contrast. This is the main limitation on CT.",
+      "Tell our staff in advance if you are or might be pregnant. Tell our staff if you have had a reaction to contrast before, or if you have kidney problems, before a CT with contrast.",
   },
   {
     slug: "x-ray",
@@ -504,7 +504,7 @@ export const modalities: Modality[] = [
     faqNoun: { noun: "X-ray", article: "an" },
     summary:
       "Digital X-ray, usually same day. Booking ahead gives you the shortest wait, and we accept walk-ins during business hours.",
-    duration: "5 to 10 minutes, longer for multiple views",
+    duration: "5 to 15 minutes, longer for multiple views",
     bulkBilled: "yes",
     types: [
       {
@@ -531,7 +531,7 @@ export const modalities: Modality[] = [
       },
     ],
     mustKnow:
-      "Tell our staff in advance if you are or might be pregnant. This is the main limitation on X-ray.",
+      "Tell our staff in advance if you are or might be pregnant. Tell our staff about any previous imaging of the area being imaged.",
   },
   {
     slug: "interventional",
@@ -737,9 +737,9 @@ export const team = {
       credentials: ["Chief Radiographer"],
       photo: "/img/team/marlon",
     },
-    // Yasna removed and Brandon added, 29 Nov 2026 (owner). Brandon's title not
-    // yet confirmed, so plain "Radiographer".
-    { name: "Brandon", role: "Radiographer", photo: "/img/team/brandon" },
+    // Yasna removed and Brandon added, 29 Nov 2026 (owner). Senior Radiographer
+    // per Marlon's website feedback, 2 Dec 2026.
+    { name: "Brandon", role: "Senior Radiographer", photo: "/img/team/brandon" },
   ],
   /**
    * Re-confirmed by the practice 2026-08-17 as over 50 years across the five
